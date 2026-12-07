@@ -14,8 +14,10 @@ const internalPaths = inventory
   .split(/\r?\n/)
   .filter((line) => line.startsWith('/'))
   .map((line) => {
-    const path = line.replace(/[\\*?[\]{}()!+@]/g, '\\$&')
-    return path.endsWith('/') ? `**${path}**` : `**${path}`
+    const path = line.replace(/[\\[\]{}()!+@]/g, '\\$&')
+    // Solo las entradas de directorio usan comodines del inventario.
+    if (path.endsWith('/')) return '**' + path + '**'
+    return '**' + path.replace(/[*?]/g, '\\$&')
   })
 
 export default defineConfig({

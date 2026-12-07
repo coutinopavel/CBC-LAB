@@ -1,6 +1,6 @@
 # Archivos internos de CBC-LAB
 
-El inventario operativo está en el bloque «Archivos internos de CBC-LAB» de `.gitignore`. Cada entrada corresponde a un archivo o carpeta identificados durante la revisión. Antes de editarlo, comprueba el seguimiento y las referencias locales de Git. Añade rutas específicas al bloque para incorporar nuevos archivos internos que deban permanecer temporalmente en este árbol.
+El inventario operativo está en el bloque «Archivos internos de CBC-LAB» de `.gitignore`. El inventario enumera los documentos por nombre y cubre las carpetas de exportación de la raíz con su patrón de fecha y hora. El patrón evita versionar identificadores de las exportaciones. Antes de editarlo, comprueba el seguimiento y las referencias locales de Git. Añade rutas específicas al bloque para incorporar nuevos archivos internos que deban permanecer temporalmente en este árbol.
 
 | Material identificado | Situación inicial |
 | --- | --- |
@@ -21,7 +21,7 @@ Rutas relativas a la raíz de `cbc-lab`. El destino requiere permisos restringid
 | --- | --- |
 | Los 10 XLSX y 8 DOCX enumerados en `.gitignore` | `../cbc-lab-privado/fuentes/`, conservando cada nombre de archivo. |
 | Los dos manuales enumerados en `.gitignore` | `../cbc-lab-privado/referencias/`, conservando sus nombres. |
-| La carpeta de exportación enumerada en `.gitignore` | `../cbc-lab-privado/operacion/exportaciones/`, conservando la carpeta y su contenido. |
+| La carpeta de exportación cubierta por el patrón de `.gitignore` | `../cbc-lab-privado/operacion/exportaciones/`, conservando la carpeta y su contenido. |
 | Las dos copias derivadas enumeradas en `.gitignore` | `../cbc-lab-privado/derivados/formatos/`, conservando sus nombres. |
 
 Antes de reubicar, el responsable debe aprobar destino, permisos y plan de respaldo. Mantén el catálogo técnico de decisiones y los ejemplos sintéticos en el repositorio. Conserva la versión, el nombre original y el vínculo a la fuente de cada extracción en el almacenamiento restringido.
