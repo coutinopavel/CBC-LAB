@@ -1,24 +1,39 @@
+import type { RefObject } from 'react'
 import { Bell, ChevronDown, Menu } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
-import { findNavigationItemByPath } from '../../app/config/navigation.ts'
-import { sites, type SiteName } from '../../app/types.ts'
+import { findNavigationItemByPath, sidebarId } from '../../app/config/navigation.ts'
+import { isSiteName, sites, type SiteName } from '../../app/types.ts'
 
 interface TopbarProps {
   selectedSite: SiteName
   onSiteChange: (site: SiteName) => void
+  isMobile: boolean
+  menuButtonRef: RefObject<HTMLButtonElement | null>
+  isMenuOpen: boolean
   onMenuOpen: () => void
 }
 
-export function Topbar({ selectedSite, onSiteChange, onMenuOpen }: TopbarProps) {
+export function Topbar({ selectedSite, onSiteChange, isMobile, menuButtonRef, isMenuOpen, onMenuOpen }: TopbarProps) {
   const { pathname } = useLocation()
   const currentPage = findNavigationItemByPath(pathname)
 
   return (
     <header className="topbar">
       <div className="topbar__title">
-        <button className="icon-button menu-button" type="button" onClick={onMenuOpen} aria-label="Abrir navegación">
-          <Menu size={21} />
-        </button>
+        {isMobile && (
+          <button
+            ref={menuButtonRef}
+            className="icon-button menu-button"
+            type="button"
+            onClick={onMenuOpen}
+            aria-label="Abrir navegación"
+            aria-controls={sidebarId}
+            aria-expanded={isMenuOpen}
+            aria-haspopup="dialog"
+          >
+            <Menu size={21} />
+          </button>
+        )}
         <div>
           <span>Espacio de trabajo</span>
           <strong>{currentPage?.label ?? 'CBC-LAB'}</strong>
@@ -29,7 +44,13 @@ export function Topbar({ selectedSite, onSiteChange, onMenuOpen }: TopbarProps) 
         <label className="site-selector">
           <span>Sede</span>
           <span className="site-selector__control">
-            <select value={selectedSite} onChange={(event) => onSiteChange(event.target.value as SiteName)}>
+            <select
+              value={selectedSite}
+              onChange={(event) => {
+                const site = event.currentTarget.value
+                if (isSiteName(site)) onSiteChange(site)
+              }}
+            >
               {sites.map((site) => (
                 <option key={site} value={site}>{site}</option>
               ))}

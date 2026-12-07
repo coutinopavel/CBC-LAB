@@ -1,61 +1,40 @@
 # CBC-LAB
 
-CBC-LAB es un prototipo en desarrollo para la gestión y digitalización de operaciones de laboratorio. El repositorio se encuentra en una etapa de cimentación técnica y todavía no implementa funcionalidades operativas de laboratorio.
-
-## Stack
-
-- React
-- TypeScript en modo estricto
-- Vite
-- React Router
-- CSS convencional con variables CSS
-- Oxlint
-
-## Requisitos
-
-- Node.js compatible con las dependencias declaradas en `package.json`
-- npm
-
-## Instalación
-
-```bash
-npm install
-```
+Prototipo web en español para la gestión de operaciones de laboratorio. La Fase 1.1 consolida la navegación, la accesibilidad y las pruebas del frontend, y documenta el diseño del futuro motor de formatos.
 
 ## Desarrollo
 
-```bash
+Usa Node.js 24.15 o posterior dentro de la rama 24 y npm. El repositorio también se validó con Node.js 26. Las versiones resueltas están fijadas en `package-lock.json`.
+
+```sh
+npm ci
 npm run dev
 ```
 
-Vite mostrará en la terminal la dirección local del entorno de desarrollo.
+El frontend usa React, TypeScript estricto, Vite, React Router DOM, Lucide, CSS con variables centralizadas y Oxlint. La validación en GitHub Actions usa Node.js 24.
 
-## Validaciones
-
-```bash
+```sh
 npm run lint
 npm run typecheck
+npm run test
 npm run build
+npm audit
 ```
 
-- `lint` analiza el código con Oxlint.
-- `typecheck` valida los proyectos TypeScript sin generar JavaScript.
-- `build` ejecuta la validación de tipos y genera la compilación de producción.
+Para revisar el resultado del build localmente, usa `npm run preview`. Un hosting estático deberá servir `index.html` como fallback para las rutas de la aplicación, dado el uso de `BrowserRouter`.
 
-Para revisar localmente una compilación ya generada:
+## Alcance actual
 
-```bash
-npm run preview
-```
+El Dashboard tiene indicadores simulados. Los 19 módulos son vistas de navegación. La selección de sede se conserva durante la sesión de navegación y se reinicia al recargar. **El selector de sede no representa un control de acceso real.** La separación efectiva de registros entre laboratorios se implementará y verificará en el backend.
 
-## Estructura inicial
+## Documentación
 
-- `src/app`: composición, routing, layouts y páginas estructurales de la aplicación.
-- `src/assets`: contendrá recursos visuales locales cuando sean necesarios.
-- `src/shared`: piezas reutilizables cuando exista un uso compartido real.
-- `src/styles`: variables visuales y estilos globales.
-- `src/modules`: se incorporará progresivamente cuando se implementen dominios funcionales; no se crean módulos vacíos por adelantado.
+- [Estado actual](src/ESTADO_ACTUAL_CBC_LAB.md)
+- [Arquitectura](src/ARQUITECTURA_CBC_LAB.md)
+- [Módulos](src/MODULOS_Y_FUNCIONALIDADES.md)
+- [Hoja de ruta](src/DIAGNOSTICO_TECNICO.md)
+- [Gestión de archivos internos](docs/ARCHIVOS_INTERNOS.md)
+- [Decisión documental de Formatos](docs/formatos/README.md)
+- [Propuesta del motor de formatos](docs/formatos/MOTOR_DE_FORMATOS.md)
 
-## Estado actual
-
-La fase actual proporciona una base frontend mínima, routing y una estrategia centralizada de estilos. No incluye backend, autenticación, permisos, formularios operativos ni módulos de negocio.
+`bash cbc-lab_backup.sh` genera una instantánea de la documentación del proyecto en el directorio actual. Para extraer texto de un Word local, activa un entorno Python con `python-docx==1.2.0` y ejecuta `python volcar.py <archivo.docx>`. Conserva las extracciones en la ubicación de acceso restringido indicada en la estrategia documental.

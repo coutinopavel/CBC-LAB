@@ -1,17 +1,10 @@
 import { ArrowLeft, LayoutTemplate } from 'lucide-react'
-import { Link, Navigate, useParams } from 'react-router-dom'
-import { findModuleById } from '../../../app/config/navigation.ts'
+import { Link } from 'react-router-dom'
+import type { NavigationItem } from '../../../app/config/navigation.ts'
 import { PageHeader } from '../../../shared/components/PageHeader.tsx'
 import { StatusBadge } from '../../../shared/components/StatusBadge.tsx'
 
-export function ModulePlaceholderPage() {
-  const { moduleId } = useParams()
-  const moduleItem = findModuleById(moduleId)
-
-  if (!moduleItem) {
-    return <Navigate to="/ruta-no-encontrada" replace />
-  }
-
+export function ModulePlaceholderPage({ moduleItem }: { moduleItem: NavigationItem }) {
   const Icon = moduleItem.icon
 
   return (

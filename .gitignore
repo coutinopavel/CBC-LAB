@@ -1,24 +1,58 @@
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
 # Logs
-logs
-*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# OS files
+.DS_Store
+Thumbs.db
 
-# Editor directories and files
+# IDE
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+
+# Testing and coverage
+coverage/
+
+# Local databases
+*.sqlite
+*.db
+
+# Archivos internos de CBC-LAB (también usados por Vite)
+/CBC-FOR-COM-005 SOLICITUD DE PAPELERIA.xlsx
+/CBC-FOR-LAB-002-01 Registro de Uso de centrifuga.xlsx
+/CBC-FOR-LAB-002-02 Registro de Uso de centrifuga refrigerada.xlsx
+/CBC-FOR-LAB-005-02 Registro de destino final de crioviales de CMM de acondicionamiento.docx
+/CBC-FOR-LAB-014-01- Preparacion soluciones limpieza.xlsx
+/CBC-LAB-FOR-012 Temperatura ambiental_version_001.xlsx
+/CBC-LAB-FOR-013 Temperatura de refrigeracion_version_001.xlsx
+/CBC-LAB-FOR-014 Temperatura de congelacion_version_001.xlsx
+/CBC-LAB-FOR-015 Temperatura de ultracongelacion_version_001.xlsx
+/CBC-LAB-FOR-018 Temperatura de Incubacion de control microbiologico_version_001.xlsx
+/CBC-LAB-FOR-019 Registro de temperatura de baño maria_version_001.xlsx
+/CBC-LAB-FOR-025_REPORTE INCIDENCIAS_VERSION_001.docx
+/CBC-LAB-FOR-06_USO CABINA_EMISIÓN (8).docx
+/CBCELLS_Documento_Maestro_v3_0_Revision_Legal.docx
+/Ficha_de_lectura_Criopreservacion_FucMSCs.docx
+/Ficha_lectura_Clinical_application_MSCs.docx
+/Ficha_lectura_Effects_of_Storage_Solutions_UCMSCs.docx
+/MAN0019566_RevB.0_Countess 3 Automated Cell Counter_UG_18Jan2021.pdf
+/MAN0019567_RevB.0_Countess 3 FL Automated Cell Counter_UG_28Jan2021.pdf
+/REPORTE CAPACITACION.docx
+/2026-11-18T15-30-27_CV5-HPL2-26JR.210926.16,17,18.09/
+/docs/formatos/CBC-FOR-LAB-005-02.md
+/docs/formatos/CBC-FOR-LAB-005-02.txt

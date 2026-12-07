@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
+import { moduleNavigationItems } from '../config/navigation.ts'
 import { AppLayout } from '../layouts/AppLayout.tsx'
 import { NotFoundPage } from '../pages/NotFoundPage.tsx'
 import { DashboardPage } from '../../modules/dashboard/pages/DashboardPage.tsx'
@@ -9,7 +10,9 @@ export function AppRouter() {
     <Routes>
       <Route element={<AppLayout />}>
         <Route index element={<DashboardPage />} />
-        <Route path="modulos/:moduleId" element={<ModulePlaceholderPage />} />
+        {moduleNavigationItems.map((item) => (
+          <Route key={item.id} path={item.path} element={<ModulePlaceholderPage moduleItem={item} />} />
+        ))}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

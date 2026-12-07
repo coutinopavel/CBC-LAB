@@ -232,7 +232,6 @@
   min-width: 9.75rem;
   padding: 0 1.5rem 0 0;
   border: 0;
-  outline: 0;
   color: var(--color-navy-900);
   background: transparent;
   font-size: var(--font-size-sm);
@@ -325,12 +324,15 @@
 
   .sidebar {
     position: fixed;
+    height: 100dvh;
+    visibility: hidden;
     left: 0;
     transform: translateX(-100%);
     transition: transform 220ms ease;
   }
 
   .sidebar.is-open {
+    visibility: visible;
     transform: translateX(0);
   }
 
@@ -402,5 +404,12 @@
 
   .site-selector select {
     min-width: 8.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .navigation-backdrop {
+    transition: none;
   }
 }
