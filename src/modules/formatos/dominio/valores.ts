@@ -18,7 +18,7 @@ export function normalizar(campo: Campo, valor: Valor | undefined): Valor | unde
   return Number(numero)
 }
 
-function fechaValida(valor: string) {
+export function fechaValida(valor: string) {
   if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(valor) || valor.startsWith('0000')) return false
   const fecha = new Date(valor + 'T00:00:00Z')
   return Number.isFinite(fecha.getTime()) && fecha.toISOString().slice(0, 10) === valor

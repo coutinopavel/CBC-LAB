@@ -1,5 +1,5 @@
 import type { Bloque, Campo, Catalogos, Condicion, Especificacion } from './modelo.ts'
-import { informado, validarValor } from './valores.ts'
+import { fechaValida, informado, validarValor } from './valores.ts'
 
 export interface ProblemaEsquema {
   ruta: string
@@ -277,6 +277,21 @@ export function validarEspecificacion(entrada: unknown, catalogos: Catalogos = {
     }
     for (const clave of ['codigoDocumental', 'versionDocumental']) {
       if (plantilla[clave] != null && !texto(plantilla[clave])) informar('plantilla.' + clave, 'Se esperaba un texto.')
+    }
+    if (plantilla.metadatosDocumentales !== undefined) {
+      const metadatos = plantilla.metadatosDocumentales
+      const ruta = 'plantilla.metadatosDocumentales'
+      if (!esObjeto(metadatos)) {
+        informar(ruta, 'Se esperaban metadatos documentales.')
+      } else {
+        if (!texto(metadatos.referenciaProvisional)) {
+          informar(ruta + '.referenciaProvisional', 'Indica una referencia provisional.')
+        }
+        const fecha = metadatos.fechaAprobacion
+        if (fecha !== null && (typeof fecha !== 'string' || !fechaValida(fecha))) {
+          informar(ruta + '.fechaAprobacion', 'Indica una fecha válida o un valor nulo si está pendiente.')
+        }
+      }
     }
     if (!natural(plantilla.versionEspecificacion) || plantilla.versionEspecificacion === 0) {
       informar('plantilla.versionEspecificacion', 'La versión de especificación debe ser un entero positivo.')

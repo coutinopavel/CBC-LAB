@@ -149,6 +149,7 @@ function FormatosSede({ titulo, selectedSite, registrarConfirmacionSede, reposit
               valores={captura.valores}
               catalogos={catalogosDemostracion}
               ocupado={ocupado}
+              folioSintetico={captura.borrador && 'DEMO-' + captura.borrador.idRegistro}
               onChange={(valores) => setCaptura({ ...captura, valores })}
               onSave={(valores) => { void guardar(valores) }}
             />

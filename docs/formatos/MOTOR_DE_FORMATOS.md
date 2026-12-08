@@ -54,6 +54,10 @@ Las condiciones se aplican a campos, secciones y reglas dependientes. Admiten `i
 
 Al ocultar un campo, se conserva su valor en el estado de edición para que reaparezca si se cumple de nuevo la condición. Mientras está oculto se trata como ausente en las condiciones y se excluye de la validación y del guardado. Las secciones ocultas se excluyen completas. Se valida la captura antes de guardar el borrador.
 
+## Metadatos del piloto
+
+La plantilla sintética de trazabilidad utiliza el bloque opcional `plantilla.metadatosDocumentales` del esquema v1. El bloque contiene una referencia provisional y una fecha de aprobación con formato `YYYY-MM-DD` o `null` para indicar que sigue pendiente. El encabezado común muestra estos valores cuando están declarados. El folio sintético se deriva del ID del borrador tras el primer guardado en memoria y permanece estable al editarlo. El folio documental oficial y las validaciones operativas pertenecen a futuras decisiones. [Informe del piloto](../reports/FASE_1_3_1.md)
+
 ## Filas y borradores
 
 Las secciones repetibles y las tablas agregan y eliminan filas con UUID estable. Cada grupo admite mínimo y máximo de filas. La especificación admite límites explícitos de hasta 1000 filas y las plantillas sintéticas usan máximos de tres y cinco. Comprobar el mínimo y el máximo forma parte de la validación de dominio. Los errores de captura se asocian al UUID, aunque el índice visible de la fila cambie. En pantallas angostas, el desplazamiento horizontal se limita a la tabla, que se puede enfocar con teclado.

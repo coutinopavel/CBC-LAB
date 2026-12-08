@@ -215,3 +215,25 @@ p.formato-errores {
   cursor: default;
   opacity: 0.55;
 }
+
+.formato-metadatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.formato-metadatos dt {
+  color: var(--color-text-soft);
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+}
+
+.formato-metadatos dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

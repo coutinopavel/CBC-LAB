@@ -1,26 +1,24 @@
-# Fase 1.3.0 · Análisis de compatibilidad documental
+# Fase 1.3.1 · Piloto sintético de trazabilidad
 
-**Estado** Análisis completado con la descripción anonimizada. Informe listo para revisión arquitectónica. La Fase 1.3.1 permanece como propuesta.
+**Autorización** Cierre técnico de la Fase 1.3.0 aprobado. Implementación del piloto funcional autorizada para la Fase 1.3.1.
 
-**Alcance autorizado** Evaluar la compatibilidad del motor de Formatos con el primer registro de destino final de crioviales de CMM de acondicionamiento. Identificar capacidades, límites y posibles relaciones sin inferir campos, reglas ni cardinalidades. Entregar un informe anonimizado y una propuesta de Fase 1.3.1.
+**Estado** Piloto implementado. La revisión técnica se registra en el [informe de Fase 1.3.1](reports/FASE_1_3_1.md). Commit pendiente de autorización.
 
-## Acceso a la fuente
+## Alcance
 
-El usuario aportó una descripción estructural anonimizada como única referencia documental autorizada. El original y sus extracciones quedan fuera del alcance del análisis. La matriz distingue la estructura suministrada de las reglas y decisiones pendientes.
+- Crear la tercera plantilla de demostración `DEMO-TRAZABILIDAD-001` a partir de la descripción anonimizada y el [dictamen de compatibilidad](reports/FASE_1_3_0.md).
+- Presentar encabezado documental, nombre, referencia provisional, versión, aprobación por confirmar y folio sintético.
+- Capturar cinco campos por fila repetible con ID estable y observaciones multilínea del registro. Usar el catálogo, renderer y repositorio en memoria existentes para crear, consultar y editar borradores por sede.
+- Extender metadatos de forma genérica y retrocompatible donde sea necesario. Mantener las plantillas existentes y separar el trabajo de los commits documentales de consolidación.
 
 ## Restricciones
 
-- Conservar pendiente la discrepancia `CBC-FOR-LAB-005-02` / `CBC-FOR-LAB-003-02` y esperar la decisión del responsable documental.
-- Mantener los documentos y datos confidenciales fuera de los entregables y del repositorio.
-- Limitar los cambios a documentación. El formulario oficial, el código funcional, el backend y la persistencia están fuera de alcance.
-- Conservar el índice y el historial locales. El commit, el push y el inicio de la Fase 1.3.1 requieren autorización independiente.
+Trabajar con datos sintéticos y mantener excluidos el original, sus extracciones y los borradores preexistentes. El código documental oficial, los requisitos operativos, los catálogos reales, el backend, la identidad, la autorización y la auditoría quedan fuera del alcance. La Fase 1.3.2 es una propuesta. La Fase 1.3.1 permanece en el árbol de trabajo hasta que se autorice su commit.
 
 ## Criterios de aceptación
 
-- Registrar el alcance, la decisión de acceso y el estado de la evaluación.
-- Documentar una matriz en las siete categorías solicitadas. Cotejar los elementos descritos con el código y distinguir viabilidad estructural de garantías operativas.
-- Distinguir evidencia del código, relaciones hipotéticas y decisiones que corresponden al laboratorio.
-- Evaluar si la captura puede declararse sin lógica específica en el renderer y documentar los límites de validación, condiciones, filas y versionado.
-- Presentar una propuesta de Fase 1.3.1 con entregables, riesgos y criterios verificables.
-
-[Informe de Fase 1.3.0](reports/FASE_1_3_0.md) · [Roadmap](ROADMAP.md)
+- Las tres plantillas usan un renderer común. El encabezado distingue referencia provisional, versión, fecha pendiente y folio sintético.
+- El piloto permite agregar y eliminar filas, editar y recuperar borradores, conserva la versión y sede, y confirma el cambio de sede con ediciones pendientes.
+- Los tipos de campo y las observaciones se validan sin imponer reglas operativas no confirmadas.
+- Las 34 pruebas de base y las nuevas pruebas pasan. Lint, TypeScript, build y Git se verifican. Chromium se prueba a 1440×900, 390×844 y 320×700.
+- Los archivos internos quedan excluidos de los cambios, el índice y `dist/`.

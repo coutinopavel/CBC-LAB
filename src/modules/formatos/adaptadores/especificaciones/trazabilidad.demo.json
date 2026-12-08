@@ -1,0 +1,43 @@
+{
+  "versionEsquema": 1,
+  "plantilla": {
+    "idInterno": "demo-trazabilidad-001",
+    "nombre": "CBC-LAB DEMO — Registro de trazabilidad",
+    "descripcion": "Captura eventos ficticios y observaciones generales en un borrador de demostración.",
+    "categoria": "Trazabilidad sintética",
+    "versionEspecificacion": 1,
+    "estado": "borrador",
+    "metadatosDocumentales": {
+      "referenciaProvisional": "DEMO-TRAZABILIDAD-001",
+      "fechaAprobacion": null
+    }
+  },
+  "bloques": [
+    {
+      "id": "eventos",
+      "tipo": "tabla",
+      "titulo": "Eventos de demostración",
+      "campos": [
+        { "id": "unidad", "tipo": "texto", "etiqueta": "Identificador de unidad" },
+        { "id": "contenedor", "tipo": "texto", "etiqueta": "Identificador de contenedor" },
+        {
+          "id": "responsable", "tipo": "selector", "etiqueta": "Responsable de demostración",
+          "opciones": [
+            { "id": "responsable-demo-a", "etiqueta": "Operador de demostración A" },
+            { "id": "responsable-demo-b", "etiqueta": "Operador de demostración B" }
+          ]
+        },
+        { "id": "fecha_evento", "tipo": "fecha", "etiqueta": "Fecha del evento" },
+        { "id": "destino", "tipo": "texto", "etiqueta": "Destino de la unidad" }
+      ]
+    },
+    {
+      "id": "observaciones",
+      "tipo": "seccion",
+      "titulo": "Observaciones generales",
+      "campos": [
+        { "id": "observacion_general", "tipo": "texto_largo", "etiqueta": "Observaciones del registro" }
+      ]
+    }
+  ]
+}

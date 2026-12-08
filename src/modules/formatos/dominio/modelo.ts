@@ -64,6 +64,11 @@ export type Bloque = ConfiguracionBloque & (
   | { tipo: 'seccion_repetible' | 'tabla'; minimoFilas?: number; maximoFilas?: number }
 )
 
+export interface MetadatosDocumentales {
+  referenciaProvisional: string
+  fechaAprobacion: string | null
+}
+
 export interface Especificacion {
   versionEsquema: 1
   plantilla: {
@@ -73,6 +78,7 @@ export interface Especificacion {
     descripcion: string
     categoria: string
     versionDocumental?: string | null
+    metadatosDocumentales?: MetadatosDocumentales
     versionEspecificacion: number
     estado: 'borrador' | 'pendiente_revision' | 'aprobada' | 'rechazada' | 'archivada'
   }

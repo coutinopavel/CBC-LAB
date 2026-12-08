@@ -9,13 +9,14 @@ interface FormRendererProps {
   valores: Valores
   catalogos: Catalogos
   ocupado: boolean
+  folioSintetico?: string
   onChange: (valores: Valores) => void
   onSave: (valores: Valores) => void
 }
 
 const idFilaNueva = () => crypto.randomUUID()
 
-export function FormRenderer({ especificacion, valores, catalogos, ocupado, onChange, onSave }: FormRendererProps) {
+export function FormRenderer({ especificacion, valores, catalogos, ocupado, folioSintetico, onChange, onSave }: FormRendererProps) {
   const id = useId()
   const [intentos, setIntentos] = useState(0)
   const resumen = useRef<HTMLDivElement>(null)
@@ -24,6 +25,10 @@ export function FormRenderer({ especificacion, valores, catalogos, ocupado, onCh
   const validacion = intentos ? validarCaptura(especificacion, valores, catalogos) : undefined
   const problemas = validacion?.problemas ?? []
   const { plantilla } = especificacion
+  const metadatos = plantilla.metadatosDocumentales
+  const tieneObligatorios = especificacion.bloques.some((bloque) =>
+    bloque.campos.some((campo) => campo.obligatorio && !campo.deshabilitado && campo.tipo !== 'solo_lectura'),
+  )
 
   useLayoutEffect(() => {
     if (intentos) resumen.current?.focus()
@@ -149,7 +154,26 @@ export function FormRenderer({ especificacion, valores, catalogos, ocupado, onCh
           {plantilla.codigoDocumental && ' · ' + plantilla.codigoDocumental}
           {plantilla.versionDocumental && ' · Versión documental ' + plantilla.versionDocumental}
         </p>
-        <p className="formato-ayuda">Los campos con * son obligatorios.</p>
+        {metadatos && (
+          <dl className="formato-metadatos" aria-label="Control documental">
+            <div>
+              <dt>Identificador provisional</dt>
+              <dd>{metadatos.referenciaProvisional}</dd>
+            </div>
+            <div>
+              <dt>Fecha de aprobación documental</dt>
+              <dd>{metadatos.fechaAprobacion === null
+                ? 'Pendiente de confirmación'
+                : <time dateTime={metadatos.fechaAprobacion}>{metadatos.fechaAprobacion}</time>}
+              </dd>
+            </div>
+            <div>
+              <dt>Folio sintético</dt>
+              <dd>{folioSintetico ?? 'Se asigna al guardar el borrador'}</dd>
+            </div>
+          </dl>
+        )}
+        {tieneObligatorios && <p className="formato-ayuda">Los campos con * son obligatorios.</p>}
       </header>
       {problemas.length > 0 && (
         <div className="formato-aviso formato-aviso--error" tabIndex={-1} ref={resumen}>
