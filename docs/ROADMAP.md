@@ -11,8 +11,18 @@
 | 1.2.1 · Consolidación e infraestructura de agentes | Consolidada localmente | Consolidar el motor y establecer instrucciones, skills, documentos de gestión e informes. | Fase 1.2 aprobada. Commit local de 1.2, 34 pruebas conservadas, ocho skills verificadas y una fuente clara de autorización. Commit local `2e22ad7`. |
 | 1.3.0 · Análisis de compatibilidad documental | Aprobada y consolidada localmente | Evaluar el ajuste del motor al primer formato oficial y registrar brechas técnicas. | Cotejo anonimizado y commit local `95dbd5e`. [Dictamen y criterios](reports/FASE_1_3_0.md). |
 | 1.3.1 · Piloto sintético de trazabilidad | Aprobada y consolidada localmente | Incorporar una tercera plantilla con encabezado provisional, filas y borradores por sede. | Cierre aprobado de 1.3.0 y commit local `e780e9c`. [Informe y validaciones](reports/FASE_1_3_1.md). |
-| 1.3.2 · Diseño de contratos y persistencia | Diseño documentado, pendiente de revisión | Evaluar arquitectura, API, almacenamiento, versionado, seguridad, auditoría y folios. | Piloto aprobado y 39 pruebas verificadas. [Informe y criterios](reports/FASE_1_3_2.md). |
-| 2.0 · Primera implementación de backend | Propuesta pendiente | Evaluar un incremento con borradores sintéticos, versionado y aislamiento por sede. | Revisión de 1.3.2, decisiones de alcance e infraestructura y autorización independiente. [Propuesta y criterios](reports/FASE_1_3_2.md#propuesta-para-la-fase-20). |
+| 1.3.2 · Diseño de contratos y persistencia | Aprobada y consolidada localmente en `50ff237` | Evaluar arquitectura, API, almacenamiento, versionado, seguridad, auditoría y folios. | Piloto aprobado y 39 pruebas verificadas. [Informe y criterios](reports/FASE_1_3_2.md). |
+| 2.0.0 · Fundación del backend | Implementada, pendiente de consolidación | Workspace Express, configuración, salud local, errores técnicos y validación. | Diseño aprobado de 1.3.2. [Informe](reports/FASE_2_0_0.md). |
+| 2.0.1 · Infraestructura PostgreSQL | Propuesta | Preparar base local reproducible con Docker Compose. | Autorización independiente y revisión de 2.0.0. [Propuesta y criterios](reports/FASE_2_0_0.md#propuesta-para-la-fase-201). |
+| 2.0.2 · Core de dominio | Propuesta | Definir módulos, invariantes y puertos necesarios. | Contratos aprobados y pruebas de dominio. |
+| 2.0.3 · Autenticación | Propuesta | Integrar identidad y sesiones según el proveedor aprobado. | Política de identidad y pruebas de autenticación. |
+| 2.0.4 · Autorización | Propuesta | Aplicar políticas por sede, acción y recurso. | Identidad verificada y pruebas de aislamiento. |
+| 2.0.5 · Infraestructura de auditoría | Propuesta | Establecer escritura transaccional y acceso separado. | Política de evidencia y pruebas de reversión. |
+| 2.1.0 · Persistencia del motor de formatos | Propuesta | Conservar plantillas, versiones y revisiones. | Persistencia aprobada y pruebas de significado histórico. |
+| 2.1.1 · API REST de formatos | Propuesta | Exponer consultas y borradores bajo contratos versionados. | Persistencia y políticas validadas, ETag y pruebas de contrato. |
+| 2.1.2 · Integración frontend-backend | Propuesta | Incorporar el adaptador HTTP del frontend. | API validada, estados de error y pruebas de navegación. |
+| 2.1.3 · Validación integral | Propuesta | Comprobar acceso, concurrencia, recuperación y flujo sintético completo. | Integración validada y aceptación técnica. |
+| 3.0 · Expansión de módulos operativos | Propuesta | Incorporar módulos con invariantes y datos autorizados. | Revisión del incremento anterior y autorización por módulo. |
 
 ## Alcance autorizado de la Fase 1.3.0
 

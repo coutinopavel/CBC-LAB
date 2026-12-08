@@ -6,10 +6,16 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run typecheck && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint src vite.config.ts",
     "typecheck": "tsc -b",
     "preview": "vite preview",
-    "test": "vitest run --environment jsdom"
+    "test": "vitest run --environment jsdom src",
+    "dev:api": "npm run dev --workspace @cbc-lab/api",
+    "build:api": "npm run build --workspace @cbc-lab/api",
+    "typecheck:api": "npm run typecheck --workspace @cbc-lab/api",
+    "lint:api": "npm run lint --workspace @cbc-lab/api",
+    "test:api": "npm run test --workspace @cbc-lab/api",
+    "start:api": "npm run start --workspace @cbc-lab/api"
   },
   "dependencies": {
     "lucide-react": "^1.77.0",
@@ -30,5 +36,8 @@
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
     "vitest": "^5.1.2"
-  }
+  },
+  "workspaces": [
+    "apps/api"
+  ]
 }

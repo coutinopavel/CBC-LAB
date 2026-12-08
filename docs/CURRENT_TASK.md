@@ -1,23 +1,23 @@
-# Fase 1.3.2 · Diseño de contratos y persistencia
+# Fase 2.0.0 · Fundación del backend
 
-**Autorización** La Fase 1.3.1 fue aprobada para consolidación local. La Fase 1.3.2 está autorizada como diseño arquitectónico y documental. La Fase 2.0 permanece como propuesta.
+**Autorización** Diseño de la Fase 1.3.2 aprobado y consolidado localmente en `50ff237`. La implementación autorizada se limita a la fundación técnica de la API. La Fase 2.0.1 permanece como propuesta.
 
-**Base local** Piloto sintético consolidado en `e780e9c`.
-
-**Estado** Diseño documental listo para revisión. Las decisiones de implementación y la consolidación de esta fase quedan pendientes de autorización.
+**Estado** Fundación implementada y validada. La consolidación de la Fase 2.0.0 queda pendiente de autorización.
 
 ## Alcance
 
-- Evaluar el backend futuro como monolito modular con Node.js, Express, TypeScript y PostgreSQL.
-- Diseñar contratos REST preliminares, modelo de datos y alternativas de persistencia. Documentar versionado, migraciones, concurrencia, seguridad, auditoría y folios.
-- Entregar documentación en `docs/backend/` y un [informe de fase](reports/FASE_1_3_2.md) con evidencia, riesgos y propuesta de Fase 2.0.
+- Mantener el frontend en la raíz e incorporar `apps/api` como workspace con Node.js, Express y TypeScript.
+- Crear configuración validada, fábrica de aplicación, escucha solo en loopback, cierre ordenado, seguridad básica, límites de cuerpo, correlación, logging técnico y errores estructurados.
+- Implementar `GET /api/v1/health`, pruebas y CI independientes. Justificar la infraestructura de skills necesaria.
+- Documentar la dirección técnica y la división de fases en el [roadmap](ROADMAP.md).
 
 ## Restricciones
 
-Usar ejemplos sintéticos y mantener fuera del análisis originales, extracciones y datos confidenciales. Conservar el código funcional, las dependencias y los entornos. Servidor, API operativa, base de datos, migraciones ejecutables y controles reales permanecen fuera de alcance. Mantener pendiente el código documental oficial y exclusivamente sintético el folio actual. La autorización de Git cubre únicamente la consolidación local de 1.3.1 y el alcance termina en la documentación de 1.3.2.
+Trabajar exclusivamente con datos sintéticos. Servidor público, PostgreSQL, Docker Compose funcional, migraciones, identidad, autorización, auditoría de negocio, API operativa, persistencia y conexión del frontend permanecen fuera del alcance. Conservar las tres plantillas, la discrepancia documental y los archivos internos. La autorización de Git cubre únicamente el commit local de 1.3.2. El trabajo de 2.0.0 permanece en el árbol de trabajo y la fase siguiente requiere autorización independiente.
 
 ## Criterios de aceptación
 
-- Contratos, modelo y arquitectura coherentes con la plantilla exacta y el repositorio actual.
-- Estrategias de persistencia, concurrencia, autorización y auditoría comparadas con casos verificables y decisiones pendientes explícitas.
-- Lint, TypeScript, 39 pruebas y build satisfactorios. Índice vacío y entregables exclusivamente documentales.
+- Lint, TypeScript, pruebas y build de frontend y API. Conservar las 39 pruebas del frontend.
+- Verificar respuesta de salud local, errores sin contenido sensible, límites de cuerpo y arranque y cierre del proceso.
+- Verificar la skill del backend, las exclusiones de archivos internos, el historial local y el índice.
+- Registrar evidencia, decisiones, limitaciones y propuesta de 2.0.1 en el [informe técnico](reports/FASE_2_0_0.md).

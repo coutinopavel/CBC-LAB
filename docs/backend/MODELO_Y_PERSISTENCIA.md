@@ -1,6 +1,6 @@
 # Modelo conceptual y estrategia de persistencia
 
-**Estado** Recomendación para revisión. El modelo híbrido es la opción preferente de esta evaluación. Motor de base de datos, esquema y políticas operativas requieren aprobación antes de implementarse.
+**Estado** PostgreSQL con modelo híbrido relacional y JSONB es la dirección aprobada. El modelo físico y la ejecución de infraestructura, esquema y migraciones requieren autorización de fases posteriores.
 
 ## Alternativas
 

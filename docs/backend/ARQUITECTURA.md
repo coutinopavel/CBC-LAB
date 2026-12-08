@@ -1,6 +1,6 @@
 # Arquitectura propuesta del backend de CBC-LAB
 
-**Estado** Diseño de Fase 1.3.2. El monolito modular es la dirección aprobada del proyecto. La selección de stack, la distribución interna y los contratos siguientes son recomendaciones para una implementación futura.
+**Estado** Dirección aprobada de monolito modular con Node.js, Express, TypeScript y PostgreSQL. La Fase 2.0.0 incorporó la [fundación local](FUNDACION.md). Las capas y los contratos operativos siguientes orientan implementaciones posteriores.
 
 ## Arquitectura y dependencias
 
@@ -40,8 +40,8 @@ Las dependencias integran casos de uso mediante puertos públicos. La coordinaci
 
 ## Evaluación del stack
 
-- **Node.js y TypeScript.** Facilitan reutilizar lenguaje y lógica del motor. Seleccionar una versión soportada al autorizar implementación. Fijar límites de cuerpo y complejidad para mantener acotadas las validaciones.
-- **Express.** Ofrece un adaptador HTTP delgado con routers y middleware explícitos. Centralizar 404, validación y errores. Confirmar la versión soportada y la semántica asíncrona del middleware al seleccionar versión. [Guía de errores de Express](https://expressjs.com/en/guide/error-handling/)
+- **Node.js y TypeScript.** Facilitan reutilizar lenguaje y lógica del motor. La fundación usa Node 24 como referencia de CI y TypeScript 7.0.2 del repositorio. Fijar límites de cuerpo y complejidad para mantener acotadas las validaciones.
+- **Express.** Ofrece un adaptador HTTP delgado con routers y middleware explícitos. Centralizar 404, validación y errores. La fundación utiliza Express 5.3.0 y el middleware final traduce errores HTTP técnicos. [Guía de errores de Express](https://expressjs.com/en/guide/error-handling/)
 - **PostgreSQL.** Encaja con las relaciones de sede, revisión y folio, y admite JSONB para capturas versionadas. La estrategia de almacenamiento se compara en [Modelo y persistencia](MODELO_Y_PERSISTENCIA.md).
 
 ## Puertos y configuración

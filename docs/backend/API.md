@@ -1,6 +1,6 @@
 # Contrato REST preliminar de CBC-LAB
 
-**Estado** Propuesta documental bajo `/api/v1`. Los ejemplos son sintéticos. El contrato distingue el piloto de borradores de las decisiones operativas posteriores.
+**Estado** Dirección REST aprobada bajo `/api/v1`. La Fase 2.0.0 implementa únicamente la [ruta de salud](FUNDACION.md#contrato-vigente). Los recursos operativos y los ejemplos sintéticos de este documento siguen como contratos preliminares.
 
 ## Convenciones
 

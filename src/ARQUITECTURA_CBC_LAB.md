@@ -1,6 +1,6 @@
 # Arquitectura de CBC-LAB
 
-La aplicación actual es un frontend React con TypeScript estricto y Vite. El backend futuro se diseñará como un monolito modular, con Node.js, Express, PostgreSQL y API REST como stack contemplado.
+El frontend usa React con TypeScript estricto y Vite. El workspace `apps/api` contiene la fundación local de Express y Node.js bajo la dirección de monolito modular. PostgreSQL y los contratos REST operativos corresponden a fases posteriores.
 
 | Ubicación | Responsabilidad actual |
 | --- | --- |
@@ -11,6 +11,7 @@ La aplicación actual es un frontend React con TypeScript estricto y Vite. El ba
 | `src/styles/` | Tokens CSS, estilos globales y reglas responsive. |
 | `src/modules/formatos/` | Motor TypeScript, renderer React, catálogos sintéticos y repositorio de borradores en memoria. |
 | `src/components/formularios/`, `src/formatos/specs/` | Archivos reservados del borrador inicial de Formatos. |
+| `apps/api/` | Fundación HTTP local y pruebas independientes. [Detalle](../docs/backend/FUNDACION.md) |
 | `public/` | Recursos visuales públicos que Vite copia durante el build. |
 | `docs/` | Documentación técnica y decisiones del proyecto. |
 

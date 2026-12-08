@@ -1,6 +1,6 @@
 # CBC-LAB
 
-Prototipo web en español para la gestión de operaciones de laboratorio. La Fase 1.2 incorpora un motor demostrativo de formularios dinámicos con dos plantillas sintéticas.
+Prototipo web en español para la gestión de operaciones de laboratorio. Incluye un motor demostrativo con tres plantillas sintéticas y una API local de salud.
 
 ## Desarrollo
 
@@ -22,6 +22,10 @@ npm audit
 ```
 
 Para revisar el resultado del build localmente, usa `npm run preview`. Un hosting estático deberá servir `index.html` como fallback para las rutas de la aplicación, dado el uso de `BrowserRouter`.
+
+## API local
+
+Desde la raíz, ejecuta `npm run dev:api` y consulta `http://127.0.0.1:3001/api/v1/health`. El frontend se ejecuta de forma independiente. [Configuración, comandos y alcance](docs/backend/FUNDACION.md)
 
 ## Alcance actual
 
