@@ -6,6 +6,7 @@ CBC-LAB digitaliza operaciones de laboratorio. El frontend actual es demostrativ
 - Usa solo datos sintéticos. Mantén originales, derivados, exportaciones, credenciales y datos operativos fuera del código, las pruebas, el índice y el build. Conserva archivos y nomenclatura oficiales. Procesar, mover o modificar ese material requiere autorización expresa. Consulta [Archivos internos](docs/ARCHIVOS_INTERNOS.md).
 - Para la API localizada en `apps/api`, usa [cbc-lab-backend](.agents/skills/cbc-lab-backend/SKILL.md) y los [comandos de fundación](docs/backend/FUNDACION.md). Mantén la fábrica independiente del proceso de escucha.
 - Para roles, pool, transacciones, migraciones o Compose de PostgreSQL, usa [cbc-lab-database](.agents/skills/cbc-lab-database/SKILL.md) y el [manual local](docs/backend/POSTGRESQL.md).
+- Para el proveedor OIDC, la vinculación y el ciclo de sesión, usa [cbc-lab-identity](.agents/skills/cbc-lab-identity/SKILL.md) y el [diseño de identidad](docs/backend/IDENTIDAD.md).
 - Conserva el trabajo local. Para un commit autorizado, agrega rutas individuales y revisa el índice antes de crearlo. Publicar, reescribir historial o realizar operaciones destructivas requiere autorización específica.
 
 ## Ejecución de fases

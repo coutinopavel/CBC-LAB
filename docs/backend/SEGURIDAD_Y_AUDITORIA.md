@@ -4,6 +4,8 @@
 
 ## Identidad y acceso del lado servidor
 
+La Fase 2.0.3.0 desarrolla las propuestas de [identidad y sesiones](IDENTIDAD.md) y su [modelo de amenazas](AMENAZAS_IDENTIDAD.md). La selección del proveedor y los controles de autorización y auditoría requieren autorizaciones independientes.
+
 Preferir un proveedor de identidad administrado y estándares de federación si la organización dispone de uno. Evaluar sesión de servidor mediante cookie `HttpOnly`, `Secure` y política `SameSite` explícita para despliegue en el mismo origen. Aplicar protección CSRF a mutaciones con cookie. Si se autoriza un cliente separado, evaluar tokens de corta duración, audiencias, revocación y rotación. Definir autenticación reforzada para funciones privilegiadas según riesgo y política institucional.
 
 | Control | Diseño candidato |

@@ -2,7 +2,7 @@
 
 ## Base técnica
 
-El motor de Formatos de Fase 1.2 quedó consolidado localmente en `431dd64`, con la Fase 1.1 como base en `33fc62b`. La infraestructura de agentes quedó consolidada en `2e22ad7` y el dictamen aprobado de la Fase 1.3.0 en `95dbd5e`. El piloto de Fase 1.3.1 quedó consolidado en `e780e9c`. El diseño de 1.3.2 quedó aprobado y consolidado en `50ff237`. La fundación del backend quedó consolidada en `26d2199`. La infraestructura PostgreSQL quedó consolidada localmente en `b3e491f`. El núcleo organizacional de la Fase 2.0.2 queda en el árbol de trabajo. Consulta [CURRENT_TASK.md](CURRENT_TASK.md) para el alcance autorizado y [ROADMAP.md](ROADMAP.md) para el estado de las fases.
+El motor de Formatos de Fase 1.2 quedó consolidado localmente en `431dd64`, con la Fase 1.1 como base en `33fc62b`. La infraestructura de agentes quedó consolidada en `2e22ad7` y el dictamen aprobado de la Fase 1.3.0 en `95dbd5e`. El piloto de Fase 1.3.1 quedó consolidado en `e780e9c`. El diseño de 1.3.2 quedó aprobado y consolidado en `50ff237`. La fundación del backend quedó consolidada en `26d2199`. La infraestructura PostgreSQL quedó consolidada localmente en `b3e491f`. El núcleo organizacional de la Fase 2.0.2 quedó aprobado y consolidado localmente en `8ad2768`. La Fase 2.0.3.0 completa el diseño documental de identidad, pendiente de decisión. Consulta [CURRENT_TASK.md](CURRENT_TASK.md) para el alcance autorizado y [ROADMAP.md](ROADMAP.md) para el estado de las fases.
 
 | Área | Estado actual |
 | --- | --- |
@@ -12,6 +12,7 @@ El motor de Formatos de Fase 1.2 quedó consolidado localmente en `431dd64`, con
 | Validación | Lint, TypeScript y build separados. 39 pruebas de frontend, 14 de API y 12 de integración contra PostgreSQL real. El workflow versionado usa Node 24. La Fase 1.2 comprobó sus pasos localmente y recorrió los tamaños de pantalla acordados en Chromium. |
 | Backend | Workspace `apps/api` con Express, liveness, readiness, pool, transacciones y migración técnica. [PostgreSQL](backend/POSTGRESQL.md) El frontend sigue operando con el repositorio en memoria. [Fundación y comandos](backend/FUNDACION.md) · [Contratos futuros](backend/API.md) |
 | Organización | Laboratorios, áreas, usuarios internos y asignaciones persistentes con casos de uso internos y rol PostgreSQL acotado. [Modelo](backend/ORGANIZACION.md) |
+| Identidad | Evaluación de alternativas y diseño de OIDC y sesiones web. Keycloak es candidato principal y Auth0 respaldo. La selección y la implementación requieren autorización. [Diseño](backend/IDENTIDAD.md) |
 | Documentos | Los archivos internos y los derivados quedan fuera del código, Git y build actuales. El primer formato oficial sigue pendiente de confirmación documental. |
 
 ## Límites y riesgos
