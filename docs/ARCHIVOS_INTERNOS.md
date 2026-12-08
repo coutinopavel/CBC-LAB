@@ -9,7 +9,7 @@ El inventario operativo está en el bloque «Archivos internos de CBC-LAB» de `
 | Una carpeta de exportación de equipo con 6 archivos | Sin seguimiento. Tratar como material operativo de acceso restringido. |
 | `docs/formatos/CBC-FOR-LAB-005-02.md` y `.txt` | Sin seguimiento. Copias derivadas de un documento interno. |
 
-La revisión de los archivos versionados y de los nombres presentes en las referencias locales de Git no encontró los elementos del inventario. Este alcance comprende las referencias disponibles en esta copia del repositorio.
+La revisión de las referencias locales de Git no encontró los archivos del inventario como rutas versionadas. Una versión anterior de `.gitignore` sí contenía el nombre completo de una carpeta de exportación. El punto de restauración de la Fase 1.1 lo reemplazó por un patrón. La referencia anterior permanece en el historial.
 
 Las reglas de Git reducen el riesgo de una inclusión accidental. Vite reutiliza el inventario en `server.fs.deny` y conserva los patrones predeterminados para secretos. Mantén los documentos fuera de `public/`, de los imports del frontend y de cualquier ruta de despliegue. El servidor dev debe permanecer en loopback. Las reglas del frontend se complementarán con permisos de almacenamiento y controles del backend cuando se incorporen documentos operativos.
 

@@ -544,7 +544,7 @@ Estas decisiones todavía no deben considerarse aprobadas:
 
 ## 20. Próxima decisión
 
-Revisar los resultados de la Fase 1.2 antes de autorizar el alcance de la Fase 1.3. El responsable documental debe resolver la discrepancia CBC-FOR-LAB-005-02 / CBC-FOR-LAB-003-02 antes de digitalizar el formato oficial.
+Consultar docs/ROADMAP.md y docs/CURRENT_TASK.md. La Fase 1.3.0 se propone para análisis de compatibilidad y requiere autorización expresa, incluido el acceso a material interno. El responsable documental debe resolver la discrepancia CBC-FOR-LAB-005-02 / CBC-FOR-LAB-003-02 antes de digitalizar el formato oficial.
 
 ---
 
@@ -554,7 +554,8 @@ Revisar los resultados de la Fase 1.2 antes de autorizar el alcance de la Fase 1
 - Consolidación de navegación, accesibilidad, pruebas y protección de archivos internos en Fase 1.1.
 - Selector de sede visual. El aislamiento efectivo y la auditoría corresponden al backend futuro.
 - Documentos fuente y exportaciones locales bajo la estrategia de docs/ARCHIVOS_INTERNOS.md. Su traslado requiere autorización.
-- Motor de formatos implementado en Fase 1.2 para captura sintética. Los borradores se pierden al recargar. El respaldo documenta el proyecto a partir del texto de este script.
+- Motor de formatos implementado en Fase 1.2 para captura sintética. Los borradores se pierden al recargar.
+- La Fase 1.2.1 documenta las instrucciones de agentes en AGENTS.md y el estado de fases en docs/PROJECT_STATE.md. El respaldo recoge el contexto de este script.
 
 BACKUP_EOF
 
