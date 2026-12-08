@@ -1,21 +1,21 @@
-# Fase 2.0.1 · Infraestructura PostgreSQL
+# Fase 2.0.2 · Core de dominio organizacional
 
-**Autorización** Fase 2.0.0 aprobada y consolidada en `26d2199`. La autorización actual abarca la infraestructura PostgreSQL inicial de desarrollo y pruebas.
+**Autorización** Fase 2.0.1 aprobada funcionalmente contra PostgreSQL real y consolidada en `b3e491f`. La ejecución en Docker, la compatibilidad efectiva en ambas arquitecturas y CI remoto siguen pendientes.
 
 ## Alcance
 
-- PostgreSQL 18.7 con Compose local. Base de desarrollo persistente y clúster sintético de pruebas separado.
-- Configuración tipada, roles técnicos, pool, tiempos de espera, transacciones, migración técnica inicial y readiness.
-- Integración contra PostgreSQL real, validación del frontend y de la API, CI y comandos de operación.
-- Skill de base de datos y [evidencia de cierre](reports/FASE_2_0_1.md).
+- Laboratorio, área, usuario interno y asignación con UUID, integridad referencial y estado administrativo.
+- Casos de uso internos para altas, consultas y cambios de estado. Repositorios y adaptadores PostgreSQL, reutilizando pool y transacciones.
+- Migración ascendente, separación de roles técnicos, fixtures sintéticos y pruebas unitarias e integración en PostgreSQL real.
+- Actualizar el [modelo organizacional](backend/ORGANIZACION.md) y elaborar el [informe](reports/FASE_2_0_2.md) con la propuesta de identidad de la Fase 2.0.3.
 
 ## Restricciones
 
-Usar solo datos sintéticos. Mantener fuera del alcance entidades de negocio, identidad, autorización de recursos, auditoría de negocio, persistencia de formatos, folios oficiales, movimientos, endpoints operativos e integración HTTP del frontend. Conservar las tres plantillas, la discrepancia documental, los borradores y los archivos internos. El commit local autorizado cubre solo 2.0.0. La Fase 2.0.1 queda en el árbol de trabajo y 2.0.2 requiere autorización independiente.
+Mantener fuera del alcance identidad autenticada, contraseñas, sesiones, JWT, roles de negocio, autorización efectiva, auditoría, rutas de administración, persistencia de formatos e integración HTTP con el frontend. Conservar originales, extracciones, borradores, discrepancia y plantillas. Usar solo datos ficticios. El commit autorizado cubre 2.0.1. La consolidación de 2.0.2 y el inicio de 2.0.3 requieren autorización independiente.
 
 ## Criterios de aceptación
 
-- Conservar las 48 pruebas previas y validar lint, tipos y build de ambos paquetes.
-- Comprobar conexión parametrizada, disponibilidad y fallos, commit, rollback, liberación, privilegios, destino de pruebas y repetición de migraciones en PostgreSQL real.
-- Conservar liveness de la API y responder readiness con 200 o 503 sin revelar conexión ni credenciales.
-- Registrar el estado de Compose, CI, Git, confidencialidad y el descubrimiento de la skill. Distinguir las verificaciones locales de las pendientes.
+- Conservar las 58 pruebas previas y validar lint, tipos y build.
+- Comprobar persistencia, integridad, duplicados, consultas acotadas, estado y transacciones con PostgreSQL real.
+- Probar migración limpia y actualización desde la infraestructura anterior. Verificar privilegios del rol de aplicación.
+- Registrar alcance, evidencias, estado de Git, riesgos y decisiones pendientes.

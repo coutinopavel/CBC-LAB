@@ -2,15 +2,16 @@
 
 ## Base técnica
 
-El motor de Formatos de Fase 1.2 quedó consolidado localmente en `431dd64`, con la Fase 1.1 como base en `33fc62b`. La infraestructura de agentes quedó consolidada en `2e22ad7` y el dictamen aprobado de la Fase 1.3.0 en `95dbd5e`. El piloto de Fase 1.3.1 quedó consolidado en `e780e9c`. El diseño de 1.3.2 quedó aprobado y consolidado en `50ff237`. La fundación del backend quedó consolidada en `26d2199`. La Fase 2.0.1 incorpora la infraestructura técnica PostgreSQL en el árbol de trabajo. Consulta [CURRENT_TASK.md](CURRENT_TASK.md) para el alcance autorizado y [ROADMAP.md](ROADMAP.md) para el estado de las fases.
+El motor de Formatos de Fase 1.2 quedó consolidado localmente en `431dd64`, con la Fase 1.1 como base en `33fc62b`. La infraestructura de agentes quedó consolidada en `2e22ad7` y el dictamen aprobado de la Fase 1.3.0 en `95dbd5e`. El piloto de Fase 1.3.1 quedó consolidado en `e780e9c`. El diseño de 1.3.2 quedó aprobado y consolidado en `50ff237`. La fundación del backend quedó consolidada en `26d2199`. La infraestructura PostgreSQL quedó consolidada localmente en `b3e491f`. El núcleo organizacional de la Fase 2.0.2 queda en el árbol de trabajo. Consulta [CURRENT_TASK.md](CURRENT_TASK.md) para el alcance autorizado y [ROADMAP.md](ROADMAP.md) para el estado de las fases.
 
 | Área | Estado actual |
 | --- | --- |
 | Aplicación | Dashboard, 19 rutas de módulo, 404, navegación adaptable y contexto visual de sede. Dieciocho módulos conservan la vista genérica. |
 | Formatos | Tres especificaciones sintéticas usan el mismo renderer, validación declarativa, condiciones, grupos repetibles y tablas. Los borradores se asocian a plantilla, versión y sede. El piloto muestra metadatos documentales provisionales y un folio sintético al guardar. |
 | Simulación | Dashboard, perfil, catálogos y registros de demostración. La sede filtra visualmente los registros y los borradores en memoria se pierden al recargar. |
-| Validación | Lint, TypeScript y build separados. 39 pruebas de frontend, 12 de API y 7 de integración contra PostgreSQL real. El workflow versionado usa Node 24. La Fase 1.2 comprobó sus pasos localmente y recorrió los tamaños de pantalla acordados en Chromium. |
+| Validación | Lint, TypeScript y build separados. 39 pruebas de frontend, 14 de API y 12 de integración contra PostgreSQL real. El workflow versionado usa Node 24. La Fase 1.2 comprobó sus pasos localmente y recorrió los tamaños de pantalla acordados en Chromium. |
 | Backend | Workspace `apps/api` con Express, liveness, readiness, pool, transacciones y migración técnica. [PostgreSQL](backend/POSTGRESQL.md) El frontend sigue operando con el repositorio en memoria. [Fundación y comandos](backend/FUNDACION.md) · [Contratos futuros](backend/API.md) |
+| Organización | Laboratorios, áreas, usuarios internos y asignaciones persistentes con casos de uso internos y rol PostgreSQL acotado. [Modelo](backend/ORGANIZACION.md) |
 | Documentos | Los archivos internos y los derivados quedan fuera del código, Git y build actuales. El primer formato oficial sigue pendiente de confirmación documental. |
 
 ## Límites y riesgos
@@ -18,6 +19,6 @@ El motor de Formatos de Fase 1.2 quedó consolidado localmente en `431dd64`, con
 - El cambio de sede y el repositorio en memoria tienen alcance demostrativo. La persistencia de formatos, el aislamiento efectivo, la autorización, las firmas y la auditoría corresponden al backend futuro.
 - Los originales permanecen localmente junto al frontend. La reubicación requiere autorización. El nombre anterior de una carpeta de exportación permanece en el historial previo al punto `33fc62b`. Los informes evitan repetir ese identificador.
 - La captura estructural del piloto anonimizado encaja en el motor. El encabezado con metadatos oficiales, la trazabilidad operativa y el código documental dependen de decisiones pendientes. [Informe de Fase 1.3.0](reports/FASE_1_3_0.md)
-- La ejecución de Compose en Docker y la validación remota de CI siguen pendientes. Las diferencias entre otras superficies o versiones de Codex requieren verificación en su entorno respectivo.
+- La ejecución de Compose en Docker, la compatibilidad efectiva en ARM64 y AMD64 y la validación remota de CI siguen pendientes. Las diferencias entre otras superficies o versiones de Codex requieren verificación en su entorno respectivo.
 
 Detalles en [estado del frontend](../src/ESTADO_ACTUAL_CBC_LAB.md), [motor de formatos](formatos/MOTOR_DE_FORMATOS.md) y [archivos internos](ARCHIVOS_INTERNOS.md).

@@ -1,6 +1,6 @@
 # Modelo conceptual y estrategia de persistencia
 
-**Estado** PostgreSQL con modelo híbrido relacional y JSONB es la dirección aprobada. La Fase 2.0.1 implementa [infraestructura y una migración técnica](POSTGRESQL.md). El modelo físico y las migraciones operativas requieren autorización de fases posteriores.
+**Estado** PostgreSQL con modelo híbrido relacional y JSONB es la dirección aprobada. La Fase 2.0.1 implementa [infraestructura y una migración técnica](POSTGRESQL.md). El [modelo organizacional](ORGANIZACION.md) es el primer esquema relacional de dominio desde 2.0.2. Las migraciones de los demás módulos requieren autorización de sus fases.
 
 ## Alternativas
 

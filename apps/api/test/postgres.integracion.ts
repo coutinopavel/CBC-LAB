@@ -8,6 +8,7 @@ import { crearAplicacion } from '../src/app.ts'
 import { leerConfiguracionPostgres } from '../src/postgres/configuracion.ts'
 import { crearPoolPostgres, postgresDisponible } from '../src/postgres/pool.ts'
 import { enTransaccion } from '../src/postgres/transaccion.ts'
+import { registrarPruebasOrganizacion } from './organizacion.postgres.ts'
 
 assert.equal(process.env.CBC_PG_ENTORNO, 'pruebas', 'La integración exige CBC_PG_ENTORNO=pruebas.')
 const variables = { ...process.env, CBC_PG_POOL_MAX: '1' }
@@ -77,10 +78,13 @@ test('acota la espera de readiness al saturar el pool y recupera al liberar', as
 
 test('ejecuta migraciones y comprueba su registro y reaplicación idempotente', async () => {
   const pendientes = await aplicarMigraciones(migraciones)
-  assert.ok(pendientes === 0 || pendientes === 1)
+  assert.ok(pendientes >= 0 && pendientes <= 2)
   assert.equal(await aplicarMigraciones(migraciones), 0)
-  const registro = await migraciones.query('SELECT name FROM cbc_infra.migraciones')
-  assert.deepEqual(registro.rows, [{ name: '202612080001_infraestructura' }])
+  const registro = await migraciones.query('SELECT name FROM cbc_infra.migraciones ORDER BY id')
+  assert.deepEqual(registro.rows, [
+    { name: '202612080001_infraestructura' },
+    { name: '202612080002_organizacion' },
+  ])
   const version = await app.query('SELECT version FROM cbc_infra.version_infraestructura')
   assert.deepEqual(version.rows, [{ version: 1 }])
 })
@@ -140,3 +144,5 @@ test('descarta una conexión perdida aun cuando falla ROLLBACK', async (contexto
   assert.equal(migraciones.waitingCount, 0)
   assert.equal(await postgresDisponible(migraciones), true)
 })
+
+registrarPruebasOrganizacion(app, migraciones)

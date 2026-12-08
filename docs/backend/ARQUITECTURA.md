@@ -1,6 +1,6 @@
 # Arquitectura propuesta del backend de CBC-LAB
 
-**Estado** Dirección aprobada de monolito modular con Node.js, Express, TypeScript y PostgreSQL. La Fase 2.0.0 incorporó la [fundación local](FUNDACION.md). La Fase 2.0.1 integra [PostgreSQL técnico](POSTGRESQL.md) en el arranque de la API. Las capas y los contratos operativos siguientes orientan implementaciones posteriores.
+**Estado** Dirección aprobada de monolito modular con Node.js, Express, TypeScript y PostgreSQL. La Fase 2.0.0 incorporó la [fundación local](FUNDACION.md). La Fase 2.0.1 integra [PostgreSQL técnico](POSTGRESQL.md) en el arranque de la API. La Fase 2.0.2 incorpora el [dominio organizacional](ORGANIZACION.md) con consumo interno. Las capas y contratos operativos siguientes orientan implementaciones posteriores.
 
 ## Arquitectura y dependencias
 
@@ -28,8 +28,8 @@ El navegador conserva su renderer y validación para retroalimentación inmediat
 
 | Módulo propuesto | Datos y operaciones propias | Dependencias permitidas |
 | --- | --- | --- |
-| Organización | Laboratorios, áreas y su vigencia. | Consulta de asignaciones de Identidad cuando se expone un recurso; reglas organizativas aisladas. |
-| Identidad y acceso | Usuarios, asignaciones, roles, permisos y política de acceso. | Lee alcance de Organización mediante un contrato de consulta. La dependencia con Organización se mantiene en la composición de casos de uso, sin importaciones circulares del dominio. |
+| Organización | Laboratorios, áreas, usuarios internos, asignaciones y estados administrativos. | Dominio puro. Casos internos mediante puertos de persistencia. |
+| Identidad y acceso | Identidad autenticada, sesiones, roles, permisos y política de acceso. | Vincula la identidad autenticada a un usuario interno y consulta Organización a través de sus contratos. |
 | Equipos | Identidad, sede y área del equipo. | Referencias de Organización. |
 | Plantillas | Identidad estable, publicación y consulta de versiones. | Organización y políticas de acceso para disponibilidad. |
 | Registros y folios | Borrador, estado, revisiones y eventual asignación de folio. | Versiones de Plantillas, ámbito de Organización y política de Identidad. |
