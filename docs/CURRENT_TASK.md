@@ -1,24 +1,23 @@
-# Fase 1.3.1 · Piloto sintético de trazabilidad
+# Fase 1.3.2 · Diseño de contratos y persistencia
 
-**Autorización** Cierre técnico de la Fase 1.3.0 aprobado. Implementación del piloto funcional autorizada para la Fase 1.3.1.
+**Autorización** La Fase 1.3.1 fue aprobada para consolidación local. La Fase 1.3.2 está autorizada como diseño arquitectónico y documental. La Fase 2.0 permanece como propuesta.
 
-**Estado** Piloto implementado. La revisión técnica se registra en el [informe de Fase 1.3.1](reports/FASE_1_3_1.md). Commit pendiente de autorización.
+**Base local** Piloto sintético consolidado en `e780e9c`.
+
+**Estado** Diseño documental listo para revisión. Las decisiones de implementación y la consolidación de esta fase quedan pendientes de autorización.
 
 ## Alcance
 
-- Crear la tercera plantilla de demostración `DEMO-TRAZABILIDAD-001` a partir de la descripción anonimizada y el [dictamen de compatibilidad](reports/FASE_1_3_0.md).
-- Presentar encabezado documental, nombre, referencia provisional, versión, aprobación por confirmar y folio sintético.
-- Capturar cinco campos por fila repetible con ID estable y observaciones multilínea del registro. Usar el catálogo, renderer y repositorio en memoria existentes para crear, consultar y editar borradores por sede.
-- Extender metadatos de forma genérica y retrocompatible donde sea necesario. Mantener las plantillas existentes y separar el trabajo de los commits documentales de consolidación.
+- Evaluar el backend futuro como monolito modular con Node.js, Express, TypeScript y PostgreSQL.
+- Diseñar contratos REST preliminares, modelo de datos y alternativas de persistencia. Documentar versionado, migraciones, concurrencia, seguridad, auditoría y folios.
+- Entregar documentación en `docs/backend/` y un [informe de fase](reports/FASE_1_3_2.md) con evidencia, riesgos y propuesta de Fase 2.0.
 
 ## Restricciones
 
-Trabajar con datos sintéticos y mantener excluidos el original, sus extracciones y los borradores preexistentes. El código documental oficial, los requisitos operativos, los catálogos reales, el backend, la identidad, la autorización y la auditoría quedan fuera del alcance. La Fase 1.3.2 es una propuesta. La Fase 1.3.1 permanece en el árbol de trabajo hasta que se autorice su commit.
+Usar ejemplos sintéticos y mantener fuera del análisis originales, extracciones y datos confidenciales. Conservar el código funcional, las dependencias y los entornos. Servidor, API operativa, base de datos, migraciones ejecutables y controles reales permanecen fuera de alcance. Mantener pendiente el código documental oficial y exclusivamente sintético el folio actual. La autorización de Git cubre únicamente la consolidación local de 1.3.1 y el alcance termina en la documentación de 1.3.2.
 
 ## Criterios de aceptación
 
-- Las tres plantillas usan un renderer común. El encabezado distingue referencia provisional, versión, fecha pendiente y folio sintético.
-- El piloto permite agregar y eliminar filas, editar y recuperar borradores, conserva la versión y sede, y confirma el cambio de sede con ediciones pendientes.
-- Los tipos de campo y las observaciones se validan sin imponer reglas operativas no confirmadas.
-- Las 34 pruebas de base y las nuevas pruebas pasan. Lint, TypeScript, build y Git se verifican. Chromium se prueba a 1440×900, 390×844 y 320×700.
-- Los archivos internos quedan excluidos de los cambios, el índice y `dist/`.
+- Contratos, modelo y arquitectura coherentes con la plantilla exacta y el repositorio actual.
+- Estrategias de persistencia, concurrencia, autorización y auditoría comparadas con casos verificables y decisiones pendientes explícitas.
+- Lint, TypeScript, 39 pruebas y build satisfactorios. Índice vacío y entregables exclusivamente documentales.

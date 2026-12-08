@@ -2,14 +2,15 @@
 
 ## Base técnica
 
-El motor de Formatos de Fase 1.2 quedó consolidado localmente en `431dd64`, con la Fase 1.1 como base en `33fc62b`. La infraestructura de agentes quedó consolidada en `2e22ad7` y el dictamen aprobado de la Fase 1.3.0 en `95dbd5e`. La Fase 1.3.1 añade un piloto sintético y permanece en el árbol de trabajo. Consulta [CURRENT_TASK.md](CURRENT_TASK.md) para el alcance autorizado y [ROADMAP.md](ROADMAP.md) para el estado de las fases.
+El motor de Formatos de Fase 1.2 quedó consolidado localmente en `431dd64`, con la Fase 1.1 como base en `33fc62b`. La infraestructura de agentes quedó consolidada en `2e22ad7` y el dictamen aprobado de la Fase 1.3.0 en `95dbd5e`. El piloto de Fase 1.3.1 quedó consolidado en `e780e9c`. La Fase 1.3.2 documenta el diseño futuro del backend y permanece en el árbol de trabajo. Consulta [CURRENT_TASK.md](CURRENT_TASK.md) para el alcance autorizado y [ROADMAP.md](ROADMAP.md) para el estado de las fases.
 
 | Área | Estado actual |
 | --- | --- |
 | Aplicación | Dashboard, 19 rutas de módulo, 404, navegación adaptable y contexto visual de sede. Dieciocho módulos conservan la vista genérica. |
 | Formatos | Tres especificaciones sintéticas usan el mismo renderer, validación declarativa, condiciones, grupos repetibles y tablas. Los borradores se asocian a plantilla, versión y sede. El piloto muestra metadatos documentales provisionales y un folio sintético al guardar. |
 | Simulación | Dashboard, perfil, catálogos y registros de demostración. La sede filtra visualmente los registros y los borradores en memoria se pierden al recargar. |
-| Validación | Lint, TypeScript, 39 pruebas y build en la Fase 1.3.1. El workflow versionado usa Node 24. La Fase 1.2 comprobó sus pasos localmente y recorrió los tamaños de pantalla acordados en Chromium. |
+| Validación | Lint, TypeScript, 39 pruebas y build en la consolidación de 1.3.1 y el cierre de 1.3.2. El workflow versionado usa Node 24. La Fase 1.2 comprobó sus pasos localmente y recorrió los tamaños de pantalla acordados en Chromium. |
+| Backend | Diseño preliminar, pendiente de revisión. El frontend sigue operando con el repositorio en memoria. [Arquitectura propuesta](backend/ARQUITECTURA.md) · [API preliminar](backend/API.md) |
 | Documentos | Los archivos internos y los derivados quedan fuera del código, Git y build actuales. El primer formato oficial sigue pendiente de confirmación documental. |
 
 ## Límites y riesgos

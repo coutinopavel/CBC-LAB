@@ -10,8 +10,9 @@
 | 1.2 · Motor de formatos | Aprobada y consolidada localmente | Compartir renderer y motor en dos plantillas sintéticas con borradores temporales. | Fase 1.1. Validación independiente de React, versión exacta por registro, sede visual, condiciones y filas repetibles. Punto de restauración `431dd64`. |
 | 1.2.1 · Consolidación e infraestructura de agentes | Consolidada localmente | Consolidar el motor y establecer instrucciones, skills, documentos de gestión e informes. | Fase 1.2 aprobada. Commit local de 1.2, 34 pruebas conservadas, ocho skills verificadas y una fuente clara de autorización. Commit local `2e22ad7`. |
 | 1.3.0 · Análisis de compatibilidad documental | Aprobada y consolidada localmente | Evaluar el ajuste del motor al primer formato oficial y registrar brechas técnicas. | Cotejo anonimizado y commit local `95dbd5e`. [Dictamen y criterios](reports/FASE_1_3_0.md). |
-| 1.3.1 · Piloto sintético de trazabilidad | Implementado, commit pendiente de autorización | Incorporar una tercera plantilla con encabezado provisional, filas y borradores por sede. | Cierre aprobado de 1.3.0. [Informe y validaciones](reports/FASE_1_3_1.md). |
-| 1.3.2 · Revisión del piloto y contrato operativo | Propuesta pendiente | Validar decisiones documentales y diseñar las garantías futuras de identidad, folios y eventos. | Revisión del piloto y autorización independiente. [Propuesta y criterios](reports/FASE_1_3_1.md#propuesta-para-la-fase-132). |
+| 1.3.1 · Piloto sintético de trazabilidad | Aprobada y consolidada localmente | Incorporar una tercera plantilla con encabezado provisional, filas y borradores por sede. | Cierre aprobado de 1.3.0 y commit local `e780e9c`. [Informe y validaciones](reports/FASE_1_3_1.md). |
+| 1.3.2 · Diseño de contratos y persistencia | Diseño documentado, pendiente de revisión | Evaluar arquitectura, API, almacenamiento, versionado, seguridad, auditoría y folios. | Piloto aprobado y 39 pruebas verificadas. [Informe y criterios](reports/FASE_1_3_2.md). |
+| 2.0 · Primera implementación de backend | Propuesta pendiente | Evaluar un incremento con borradores sintéticos, versionado y aislamiento por sede. | Revisión de 1.3.2, decisiones de alcance e infraestructura y autorización independiente. [Propuesta y criterios](reports/FASE_1_3_2.md#propuesta-para-la-fase-20). |
 
 ## Alcance autorizado de la Fase 1.3.0
 
