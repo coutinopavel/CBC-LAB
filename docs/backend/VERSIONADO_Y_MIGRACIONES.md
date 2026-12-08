@@ -20,6 +20,8 @@
 
 ## Estrategia futura de migraciones
 
+El procedimiento actual de migración técnica está en el [manual de PostgreSQL](POSTGRESQL.md#migraciones-y-transacciones). Esta estrategia orienta cambios futuros del esquema operativo.
+
 1. Inventariar dependencias, volumen y contratos que deberán coexistir. Definir migraciones versionadas, responsables, ventana, objetivos de recuperación y verificaciones en una copia sintética.
 2. Expandir de manera compatible. Agregar la estructura nueva y preparar lectura o escritura compatible. Medir bloqueos y el costo de índices y restricciones. Una operación de índice concurrente requiere un plan separado de la transacción ordinaria. [PostgreSQL CREATE INDEX](https://www.postgresql.org/docs/current/sql-createindex.html)
 3. Transformar o rellenar por lotes reanudables con puntos de avance, límites de carga y verificación de integridad. Evitar doble escritura sin una política comprobable. Comparar cantidades, vínculos y muestras sintéticas con su versión exacta.

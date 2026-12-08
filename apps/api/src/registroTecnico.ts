@@ -3,7 +3,7 @@ type EventoTecnico =
   | { evento: 'error_http'; idCorrelacion: string; estado: number; codigo: string }
   | { evento: 'api_en_escucha'; puerto: number }
   | { evento: 'configuracion_invalida'; mensaje: string }
-  | { evento: 'cierre_completado' | 'cierre_agotado' | 'error_cierre' | 'error_servidor' }
+  | { evento: 'cierre_completado' | 'cierre_agotado' | 'error_cierre' | 'error_servidor' | 'error_postgres' }
 
 export type Registrar = (evento: EventoTecnico) => void
 

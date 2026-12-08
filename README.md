@@ -25,7 +25,7 @@ Para revisar el resultado del build localmente, usa `npm run preview`. Un hostin
 
 ## API local
 
-Desde la raíz, ejecuta `npm run dev:api` y consulta `http://127.0.0.1:3001/api/v1/health`. El frontend se ejecuta de forma independiente. [Configuración, comandos y alcance](docs/backend/FUNDACION.md)
+La API local ofrece liveness en `/api/v1/health` y readiness de PostgreSQL en `/api/v1/ready`. El frontend se ejecuta de forma independiente. [Arranque de la API](docs/backend/FUNDACION.md) · [PostgreSQL local y pruebas](docs/backend/POSTGRESQL.md)
 
 ## Alcance actual
 

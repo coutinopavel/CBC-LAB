@@ -9,6 +9,7 @@ import type { Registrar } from './registroTecnico.ts'
 export function crearAplicacion(
   configuracion: Pick<ConfiguracionApi, 'limiteJsonBytes'>,
   registrar: Registrar = registrarTecnico,
+  comprobarDisponibilidad: () => Promise<boolean> = async () => false,
 ) {
   const app = express()
   app.disable('x-powered-by')
@@ -51,6 +52,13 @@ export function crearAplicacion(
 
   app.get('/api/v1/health', (_solicitud, respuesta) => {
     respuesta.json({ estado: 'ok' })
+  })
+
+  app.get('/api/v1/ready', async (_solicitud, respuesta) => {
+    const disponible = await comprobarDisponibilidad().catch(() => false)
+    respuesta.status(disponible ? 200 : 503).json({
+      estado: disponible ? 'ok' : 'no_disponible',
+    })
   })
 
   app.use((_solicitud, _respuesta, siguiente) => {

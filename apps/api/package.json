@@ -10,14 +10,19 @@
     "dev": "node --watch --env-file-if-exists=.env src/server.ts",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json",
-    "lint": "oxlint -c ../../.oxlintrc.json src test",
+    "lint": "oxlint -c ../../.oxlintrc.json src test scripts migraciones",
     "test": "node --test test/*.test.ts",
-    "start": "node --env-file-if-exists=.env dist/server.js"
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "migrate": "node --env-file-if-exists=.env.migraciones scripts/migrar.ts",
+    "test:integration": "node --test test/*.integracion.ts"
   },
   "dependencies": {
-    "express": "5.3.0"
+    "express": "5.3.0",
+    "pg": "8.23.1"
   },
   "devDependencies": {
-    "@types/express": "5.0.6"
+    "@types/express": "5.0.6",
+    "@types/pg": "8.23.1",
+    "node-pg-migrate": "9.0.1"
   }
 }

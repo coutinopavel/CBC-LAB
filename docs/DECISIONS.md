@@ -12,6 +12,7 @@
 | Encabezado provisional del piloto | La extensión es optativa y retrocompatible con el esquema v1. El folio sintético se deriva del ID del borrador al guardar. [Informe de Fase 1.3.1](reports/FASE_1_3_1.md) |
 | Dirección del backend | Node.js, Express y TypeScript en monolito modular. PostgreSQL híbrido, REST `/api/v1`, OpenAPI 3.1, ETag e If-Match, auditoría transaccional y Docker Compose local son direcciones técnicas aprobadas. [Diseño](reports/FASE_1_3_2.md) |
 | Fundación de Fase 2.0.0 | Workspace `apps/api` con un lockfile común y el frontend en la raíz. Health en loopback y Node 24 como referencia de CI. [Fundación](backend/FUNDACION.md) |
+| Infraestructura de Fase 2.0.1 | Fijar PostgreSQL 18.7 multiarch, usar `pg` y `node-pg-migrate`, segregar clústeres y roles y ejecutar solo migraciones ascendentes de infraestructura. Decisiones locales de implementación. [Manual](backend/POSTGRESQL.md) |
 | Conservación de documentos | Originales y extracciones permanecen en su ubicación. Los inventarios de exclusión protegen el árbol de desarrollo y el build. [Archivos internos](ARCHIVOS_INTERNOS.md) |
 
 ## Pendientes o propuestas
@@ -20,7 +21,7 @@
 | --- | --- |
 | Código y versión documental del primer formato | El responsable del laboratorio debe resolver la discrepancia `CBC-FOR-LAB-005-02` / `CBC-FOR-LAB-003-02`. [Decisión documental](formatos/README.md) |
 | Metadatos e integración del piloto | Quedan por confirmar la aprobación documental, el folio oficial, las referencias, los catálogos y las reglas operativas. [Informe de Fase 1.3.0](reports/FASE_1_3_0.md) |
-| Persistencia y contratos operativos | Quedan pendientes versiones de PostgreSQL y Compose, esquema físico, contratos operativos y autorización de implementación. [Modelo](backend/MODELO_Y_PERSISTENCIA.md) · [API](backend/API.md) |
+| Persistencia y contratos operativos | Quedan pendientes esquema físico operativo, contratos, configuración de despliegue y autorización de implementación. [Modelo](backend/MODELO_Y_PERSISTENCIA.md) · [API](backend/API.md) |
 | Ubicación definitiva de los anexos | Requiere aprobar destino, permisos y respaldo antes de trasladar archivos. [Archivos internos](ARCHIVOS_INTERNOS.md) |
-| Integración operativa | Autenticación, políticas de acceso, auditoría, folios, migraciones y vínculo con trazabilidad real siguen pendientes de aprobación. [Informe](reports/FASE_1_3_2.md) |
-| Puntos de restauración y publicación | El punto `50ff237` consolida 1.3.2 localmente. Los cambios de 2.0.0 permanecen en el árbol de trabajo. [Informe de Fase 2.0.0](reports/FASE_2_0_0.md) |
+| Integración operativa | Autenticación, políticas de acceso, auditoría, folios, migraciones de negocio y vínculo con trazabilidad real siguen pendientes de aprobación. [Informe](reports/FASE_1_3_2.md) |
+| Puntos de restauración y publicación | El punto `50ff237` consolida 1.3.2 localmente. El punto `26d2199` consolida 2.0.0 localmente. Los cambios de 2.0.1 permanecen en el árbol de trabajo. [Informe](reports/FASE_2_0_1.md) |

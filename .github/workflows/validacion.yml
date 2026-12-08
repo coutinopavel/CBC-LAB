@@ -25,3 +25,11 @@ jobs:
       - run: npm run typecheck:api
       - run: npm run test:api
       - run: npm run build:api
+      - name: Iniciar PostgreSQL aislado
+        run: docker compose -f infrastructure/postgres/compose.yaml up -d --wait postgres-pruebas
+      - name: Ejecutar integración PostgreSQL
+        env:
+          CBC_PG_ENTORNO: pruebas
+          CBC_PG_APP_PASSWORD: cbc-demo-app-pruebas
+          CBC_PG_MIGRACIONES_PASSWORD: cbc-demo-mig-pruebas
+        run: npm run test:api:integration

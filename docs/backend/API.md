@@ -1,6 +1,6 @@
 # Contrato REST preliminar de CBC-LAB
 
-**Estado** Dirección REST aprobada bajo `/api/v1`. La Fase 2.0.0 implementa únicamente la [ruta de salud](FUNDACION.md#contrato-vigente). Los recursos operativos y los ejemplos sintéticos de este documento siguen como contratos preliminares.
+**Estado** Dirección REST aprobada bajo `/api/v1`. La API local ofrece [liveness y readiness](POSTGRESQL.md#operación). Los recursos operativos y los ejemplos sintéticos de este documento siguen como contratos preliminares.
 
 ## Convenciones
 

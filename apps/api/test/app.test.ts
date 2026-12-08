@@ -128,3 +128,13 @@ test('el middleware central traduce errores inesperados sin exponer mensajes ni 
   assert.equal(eventos.length, 1)
   assert.doesNotMatch(JSON.stringify([cuerpo, eventos]), /credencial-sintetica|ruta-de-prueba|stack/i)
 })
+
+test('readiness devuelve 503 sin diagnóstico interno y liveness sigue disponible', async (contexto) => {
+  const url = await escuchar(contexto, crearAplicacion({ limiteJsonBytes: 64 }, silencio, async () => {
+    throw new Error('detalle-sintetico-privado')
+  }))
+  const readiness = await fetch(url + '/api/v1/ready')
+  assert.equal(readiness.status, 503)
+  assert.deepEqual(await readiness.json(), { estado: 'no_disponible' })
+  assert.equal((await fetch(url + '/api/v1/health')).status, 200)
+})

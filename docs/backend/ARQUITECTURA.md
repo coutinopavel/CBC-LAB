@@ -1,6 +1,6 @@
 # Arquitectura propuesta del backend de CBC-LAB
 
-**Estado** Dirección aprobada de monolito modular con Node.js, Express, TypeScript y PostgreSQL. La Fase 2.0.0 incorporó la [fundación local](FUNDACION.md). Las capas y los contratos operativos siguientes orientan implementaciones posteriores.
+**Estado** Dirección aprobada de monolito modular con Node.js, Express, TypeScript y PostgreSQL. La Fase 2.0.0 incorporó la [fundación local](FUNDACION.md). La Fase 2.0.1 integra [PostgreSQL técnico](POSTGRESQL.md) en el arranque de la API. Las capas y los contratos operativos siguientes orientan implementaciones posteriores.
 
 ## Arquitectura y dependencias
 

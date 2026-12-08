@@ -1,23 +1,21 @@
-# Fase 2.0.0 · Fundación del backend
+# Fase 2.0.1 · Infraestructura PostgreSQL
 
-**Autorización** Diseño de la Fase 1.3.2 aprobado y consolidado localmente en `50ff237`. La implementación autorizada se limita a la fundación técnica de la API. La Fase 2.0.1 permanece como propuesta.
-
-**Estado** Fundación implementada y validada. La consolidación de la Fase 2.0.0 queda pendiente de autorización.
+**Autorización** Fase 2.0.0 aprobada y consolidada en `26d2199`. La autorización actual abarca la infraestructura PostgreSQL inicial de desarrollo y pruebas.
 
 ## Alcance
 
-- Mantener el frontend en la raíz e incorporar `apps/api` como workspace con Node.js, Express y TypeScript.
-- Crear configuración validada, fábrica de aplicación, escucha solo en loopback, cierre ordenado, seguridad básica, límites de cuerpo, correlación, logging técnico y errores estructurados.
-- Implementar `GET /api/v1/health`, pruebas y CI independientes. Justificar la infraestructura de skills necesaria.
-- Documentar la dirección técnica y la división de fases en el [roadmap](ROADMAP.md).
+- PostgreSQL 18.7 con Compose local. Base de desarrollo persistente y clúster sintético de pruebas separado.
+- Configuración tipada, roles técnicos, pool, tiempos de espera, transacciones, migración técnica inicial y readiness.
+- Integración contra PostgreSQL real, validación del frontend y de la API, CI y comandos de operación.
+- Skill de base de datos y [evidencia de cierre](reports/FASE_2_0_1.md).
 
 ## Restricciones
 
-Trabajar exclusivamente con datos sintéticos. Servidor público, PostgreSQL, Docker Compose funcional, migraciones, identidad, autorización, auditoría de negocio, API operativa, persistencia y conexión del frontend permanecen fuera del alcance. Conservar las tres plantillas, la discrepancia documental y los archivos internos. La autorización de Git cubre únicamente el commit local de 1.3.2. El trabajo de 2.0.0 permanece en el árbol de trabajo y la fase siguiente requiere autorización independiente.
+Usar solo datos sintéticos. Mantener fuera del alcance entidades de negocio, identidad, autorización de recursos, auditoría de negocio, persistencia de formatos, folios oficiales, movimientos, endpoints operativos e integración HTTP del frontend. Conservar las tres plantillas, la discrepancia documental, los borradores y los archivos internos. El commit local autorizado cubre solo 2.0.0. La Fase 2.0.1 queda en el árbol de trabajo y 2.0.2 requiere autorización independiente.
 
 ## Criterios de aceptación
 
-- Lint, TypeScript, pruebas y build de frontend y API. Conservar las 39 pruebas del frontend.
-- Verificar respuesta de salud local, errores sin contenido sensible, límites de cuerpo y arranque y cierre del proceso.
-- Verificar la skill del backend, las exclusiones de archivos internos, el historial local y el índice.
-- Registrar evidencia, decisiones, limitaciones y propuesta de 2.0.1 en el [informe técnico](reports/FASE_2_0_0.md).
+- Conservar las 48 pruebas previas y validar lint, tipos y build de ambos paquetes.
+- Comprobar conexión parametrizada, disponibilidad y fallos, commit, rollback, liberación, privilegios, destino de pruebas y repetición de migraciones en PostgreSQL real.
+- Conservar liveness de la API y responder readiness con 200 o 503 sin revelar conexión ni credenciales.
+- Registrar el estado de Compose, CI, Git, confidencialidad y el descubrimiento de la skill. Distinguir las verificaciones locales de las pendientes.

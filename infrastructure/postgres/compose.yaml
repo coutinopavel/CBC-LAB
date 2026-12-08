@@ -1,0 +1,46 @@
+name: cbc-lab-postgres
+
+x-postgres: &postgres
+  image: postgres:18.7-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
+  command: [postgres, -c, log_min_error_statement=panic]
+  healthcheck:
+    test: [CMD-SHELL, 'pg_isready -q -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+    interval: 2s
+    timeout: 2s
+    retries: 30
+  volumes:
+    - ./inicializar.sql:/docker-entrypoint-initdb.d/010-cbc-lab.sql:ro
+
+services:
+  postgres-dev:
+    <<: *postgres
+    environment:
+      POSTGRES_DB: cbc_lab_dev
+      POSTGRES_USER: cbc_admin
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_PASSWORD: ${CBC_PG_DEV_ADMIN_PASSWORD:-cbc-demo-admin-desarrollo}
+      CBC_PG_APP_PASSWORD: ${CBC_PG_DEV_APP_PASSWORD:-cbc-demo-app-desarrollo}
+      CBC_PG_MIGRACIONES_PASSWORD: ${CBC_PG_DEV_MIGRACIONES_PASSWORD:-cbc-demo-mig-desarrollo}
+    ports:
+      - "127.0.0.1:${CBC_PG_DEV_PORT:-55432}:5432"
+    volumes:
+      - ./inicializar.sql:/docker-entrypoint-initdb.d/010-cbc-lab.sql:ro
+      - postgres-dev:/var/lib/postgresql
+
+  postgres-pruebas:
+    <<: *postgres
+    profiles: [pruebas]
+    environment:
+      POSTGRES_DB: cbc_lab_pruebas
+      POSTGRES_USER: cbc_admin
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_PASSWORD: ${CBC_PG_TEST_ADMIN_PASSWORD:-cbc-demo-admin-pruebas}
+      CBC_PG_APP_PASSWORD: ${CBC_PG_TEST_APP_PASSWORD:-cbc-demo-app-pruebas}
+      CBC_PG_MIGRACIONES_PASSWORD: ${CBC_PG_TEST_MIGRACIONES_PASSWORD:-cbc-demo-mig-pruebas}
+    ports:
+      - "127.0.0.1:${CBC_PG_TEST_PORT:-55433}:5432"
+    tmpfs:
+      - /var/lib/postgresql
+
+volumes:
+  postgres-dev:

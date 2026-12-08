@@ -12,7 +12,7 @@ export class ErrorConfiguracion extends Error {
   }
 }
 
-function entero(
+export function entero(
   entorno: Readonly<NodeJS.ProcessEnv>,
   variable: string,
   predeterminado: number,
