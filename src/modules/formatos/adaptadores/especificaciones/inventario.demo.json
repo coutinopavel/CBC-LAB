@@ -1,0 +1,67 @@
+{
+  "versionEsquema": 1,
+  "plantilla": {
+    "idInterno": "demo-inventario",
+    "nombre": "CBC-LAB DEMO — Registro de inventario",
+    "descripcion": "Registra artículos y ubicaciones inventados en una tabla de demostración.",
+    "categoria": "Inventario sintético",
+    "versionEspecificacion": 1,
+    "estado": "borrador"
+  },
+  "bloques": [
+    {
+      "id": "identificacion",
+      "tipo": "seccion",
+      "titulo": "Identificación",
+      "campos": [
+        { "id": "referencia", "tipo": "texto", "etiqueta": "Referencia ficticia", "obligatorio": true, "longitudMaxima": 30 },
+        { "id": "tipo_registro", "tipo": "solo_lectura", "etiqueta": "Origen", "predeterminado": "Ejercicio sintético" }
+      ]
+    },
+    {
+      "id": "articulos",
+      "tipo": "tabla",
+      "titulo": "Artículos ficticios",
+      "minimoFilas": 1,
+      "maximoFilas": 5,
+      "campos": [
+        {
+          "id": "articulo", "tipo": "selector", "etiqueta": "Artículo", "obligatorio": true,
+          "opciones": [{ "id": "fichas", "etiqueta": "Fichas imaginarias" }, { "id": "cubos", "etiqueta": "Cubos de muestra" }]
+        },
+        { "id": "cantidad", "tipo": "entero", "etiqueta": "Cantidad", "obligatorio": true, "minimo": 0, "maximo": 99, "unidad": "unidades" },
+        {
+          "id": "marcas", "tipo": "selector_multiple", "etiqueta": "Marcas",
+          "opciones": [{ "id": "azul", "etiqueta": "Azul" }, { "id": "verde", "etiqueta": "Verde" }]
+        },
+        { "id": "reservado", "tipo": "casilla", "etiqueta": "Reservado" },
+        {
+          "id": "motivo", "tipo": "texto", "etiqueta": "Motivo de reserva", "obligatorio": true, "longitudMaxima": 50,
+          "visibleSi": { "operador": "igual", "referencia": { "ambito": "fila", "campo": "reservado" }, "valor": true },
+          "reglas": [
+            {
+              "cuando": { "operador": "contiene", "referencia": { "ambito": "fila", "campo": "marcas" }, "valor": "azul" },
+              "cumplir": { "operador": "mayor", "referencia": { "ambito": "fila", "campo": "cantidad" }, "valor": 0 },
+              "mensaje": "Para este ejercicio, una reserva Azul requiere una cantidad mayor que cero."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ubicaciones",
+      "tipo": "seccion_repetible",
+      "titulo": "Ubicaciones adicionales",
+      "maximoFilas": 3,
+      "campos": [
+        { "id": "ubicacion", "tipo": "texto", "etiqueta": "Ubicación ficticia", "obligatorio": true, "longitudMaxima": 40 }
+      ]
+    },
+    {
+      "id": "observaciones",
+      "tipo": "seccion",
+      "titulo": "Observaciones",
+      "campos": [{ "id": "comentario", "tipo": "texto_largo", "etiqueta": "Observación del inventario", "longitudMaxima": 180 }]
+    }
+  ]
+}

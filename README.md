@@ -1,6 +1,6 @@
 # CBC-LAB
 
-Prototipo web en español para la gestión de operaciones de laboratorio. La Fase 1.1 consolida la navegación, la accesibilidad y las pruebas del frontend, y documenta el diseño del futuro motor de formatos.
+Prototipo web en español para la gestión de operaciones de laboratorio. La Fase 1.2 incorpora un motor demostrativo de formularios dinámicos con dos plantillas sintéticas.
 
 ## Desarrollo
 
@@ -25,7 +25,7 @@ Para revisar el resultado del build localmente, usa `npm run preview`. Un hostin
 
 ## Alcance actual
 
-El Dashboard tiene indicadores simulados. Los 19 módulos son vistas de navegación. La selección de sede se conserva durante la sesión de navegación y se reinicia al recargar. **El selector de sede no representa un control de acceso real.** La separación efectiva de registros entre laboratorios se implementará y verificará en el backend.
+El Dashboard tiene indicadores simulados. El menú conserva 19 módulos. Formatos permite crear, consultar y editar borradores sintéticos en memoria, que se pierden al recargar. La selección de sede se conserva durante la sesión de navegación y se reinicia al recargar. **El selector de sede no representa un control de acceso real.** La separación efectiva de registros entre laboratorios se implementará y verificará en el backend.
 
 ## Documentación
 
@@ -35,6 +35,6 @@ El Dashboard tiene indicadores simulados. Los 19 módulos son vistas de navegaci
 - [Hoja de ruta](src/DIAGNOSTICO_TECNICO.md)
 - [Gestión de archivos internos](docs/ARCHIVOS_INTERNOS.md)
 - [Decisión documental de Formatos](docs/formatos/README.md)
-- [Propuesta del motor de formatos](docs/formatos/MOTOR_DE_FORMATOS.md)
+- [Motor de formatos y contratos](docs/formatos/MOTOR_DE_FORMATOS.md)
 
 `bash cbc-lab_backup.sh` genera una instantánea de la documentación del proyecto en el directorio actual. Para extraer texto de un Word local, activa un entorno Python con `python-docx==1.2.0` y ejecuta `python volcar.py <archivo.docx>`. Conserva las extracciones en la ubicación de acceso restringido indicada en la estrategia documental.

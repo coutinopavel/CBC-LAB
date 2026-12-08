@@ -8,6 +8,6 @@ Los originales y las extracciones existentes se conservan en su ubicación. El i
 
 ## Estado técnico
 
-La ruta `/modulos/formatos` muestra la vista de módulo en desarrollo. `FormRenderer.tsx` y el archivo JSON bajo `src/formatos/specs/` son borradores vacíos. El nombre del JSON refleja el nombre local de la fuente y carece de valor como asignación oficial. Los borradores quedan fuera de la carga de plantillas.
+La ruta `/modulos/formatos` ofrece dos plantillas sintéticas y permite capturar y editar borradores temporales por sede. El [motor de formatos](MOTOR_DE_FORMATOS.md) documenta los contratos, reglas y límites de la demostración.
 
-Las copias derivadas permanecen excluidas de Git y de Vite según la [estrategia de archivos internos](../ARCHIVOS_INTERNOS.md). El [diseño del motor](MOTOR_DE_FORMATOS.md) usa ejemplos sintéticos y reserva la implementación para la Fase 1.2.
+El borrador oficial bajo `src/formatos/specs/` y su renderer inicial vacío bajo `src/components/formularios/` permanecen sin cambios. El módulo funcional está en `src/modules/formatos/` y carga exclusivamente las especificaciones sintéticas de su adaptador. Las copias derivadas permanecen excluidas según la [estrategia de archivos internos](../ARCHIVOS_INTERNOS.md).

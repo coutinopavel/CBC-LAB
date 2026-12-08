@@ -1,157 +1,79 @@
-# Propuesta técnica del motor de formatos
+# Motor de formatos de CBC-LAB
 
-Diseño para revisión en Fase 1.1. La implementación se reserva para la Fase 1.2, previa autorización. La primera prueba usará una plantilla sintética con nombres ajenos a los formatos oficiales.
+La Fase 1.2 conecta la ruta `/modulos/formatos` a un renderer común, un catálogo de plantillas sintéticas y un repositorio temporal. El motor ejecuta en TypeScript puro la lectura del esquema, la gestión de valores, las reglas de visibilidad y la validación de la captura.
 
-## Responsabilidades y ubicación propuesta
+## Responsabilidades
 
-| Ubicación futura | Responsabilidad |
-| --- | --- |
-| `src/modules/formatos/dominio/` | Tipos de especificación y valores. Lectura desde JSON, validación de estructura, evaluación de condiciones y validación de registros. TypeScript puro. |
-| `src/modules/formatos/aplicacion/` | Contratos para consultar plantillas y catálogos, preparar borradores y solicitar el guardado o una transición de estado. |
-| `src/modules/formatos/ui/` | Renderer React, mapa de controles por tipo y presentación accesible de secciones, filas y errores. |
-| `src/modules/formatos/adaptadores/` | Especificaciones declarativas y catálogos sintéticos durante la prueba. En una fase posterior, cliente del API REST. |
-
-La aplicación entrega al renderer una especificación previamente validada, los valores, los errores por campo y los catálogos permitidos. El renderer emite cambios por ruta de campo o fila. El núcleo evalúa visibilidad y devuelve problemas sin importar React ni acceder a red, navegador o almacenamiento. Agregar una plantilla consiste en proporcionar otro JSON compatible. Un control React nuevo se reserva para ampliar los tipos disponibles en el motor.
-
-## Contratos TypeScript propuestos
-
-```ts
-type EstadoPlantilla = 'borrador' | 'en_revision' | 'aprobada' | 'retirada'
-type EstadoRegistro = 'borrador' | 'en_revision' | 'aprobado' | 'devuelto'
-
-interface IdentidadPlantilla {
-  idInterno: string
-  codigoDocumental: string | null
-  nombre: string
-  versionDocumental: string | null
-  versionEspecificacion: number
-  estado: EstadoPlantilla
-}
-
-type Escalar = string | number | boolean | null
-type Comparacion =
-  | { operador: 'igual' | 'distinto'; campo: string; valor: Escalar }
-  | { operador: 'informado'; campo: string }
-
-type Condicion = Comparacion & { ambito: 'registro' | 'fila' }
-
-interface BaseCampo {
-  id: string
-  etiqueta: string
-  obligatorio?: boolean
-  visibleSi?: Condicion
-}
-
-interface Opcion {
-  id: string
-  etiqueta: string
-}
-
-type Campo = BaseCampo & (
-  | { tipo: 'texto'; longitudMinima?: number; longitudMaxima?: number }
-  | { tipo: 'numero'; minimo?: number; maximo?: number; entero?: boolean }
-  | { tipo: 'fecha' | 'hora' | 'fecha_hora'; desde?: string; hasta?: string }
-  | { tipo: 'selector'; opciones: readonly Opcion[] }
-  | { tipo: 'casilla'; requiereConfirmacion?: boolean }
-  | { tipo: 'referencia'; catalogo: string }
-)
-
-interface BloqueBase {
-  id: string
-  titulo: string
-  visibleSi?: Condicion
-  campos: readonly Campo[]
-}
-
-type Bloque = BloqueBase & (
-  | { tipo: 'seccion' }
-  | { tipo: 'seccion_repetible' | 'tabla'; minimoFilas?: number; maximoFilas?: number }
-)
-
-interface Especificacion {
-  versionEsquema: 1
-  plantilla: IdentidadPlantilla
-  bloques: readonly Bloque[]
-}
-
-interface Fila {
-  idFila: string
-  valores: Readonly<Record<string, Escalar>>
-}
-
-interface Valores {
-  campos: Readonly<Record<string, Escalar>>
-  filasPorBloque: Readonly<Record<string, readonly Fila[]>>
-}
-
-interface ProblemaValidacion {
-  bloque: string
-  idFila?: string
-  campo?: string
-  codigo: string
-  mensaje: string
-}
-
-interface ContextoCaptura {
-  idLaboratorio: string
-}
-
-interface Borrador {
-  contexto: ContextoCaptura
-  plantilla: Pick<IdentidadPlantilla, 'idInterno' | 'versionEspecificacion'>
-  valores: Valores
-}
-
-interface Registro extends Borrador {
-  idRegistro: string
-  revision: number
-  estado: EstadoRegistro
-  creadoPor: string
-  creadoEn: string
-  actualizadoPor: string
-  actualizadoEn: string
-}
-
-interface EventoAuditoria {
-  idRegistro: string
-  idLaboratorio: string
-  revision: number
-  actorId: string
-  ocurridoEn: string
-  accion: 'creacion' | 'edicion' | 'envio_revision' | 'aprobacion' | 'devolucion'
-}
-
-interface Catalogos {
-  listar(clave: string, contexto: ContextoCaptura): Promise<readonly Opcion[]>
-}
-
-interface Registros {
-  crear(borrador: Borrador): Promise<Registro>
-  actualizar(idRegistro: string, revisionEsperada: number, valores: Valores): Promise<Registro>
-  transicionar(
-    idRegistro: string,
-    revisionEsperada: number,
-    destino: EstadoRegistro,
-  ): Promise<Registro>
-}
+```mermaid
+flowchart TD
+    JSON["Especificaciones JSON sintéticas"] --> Registro["Registro de plantillas y validación del esquema"]
+    Catalogos["Adaptador de catálogos sintéticos"] --> Registro
+    Registro --> Pagina["FormatosPage y contexto de sede"]
+    Pagina --> Renderer["FormRenderer y registro de controles"]
+    Catalogos --> Renderer
+    Renderer --> Captura["Estado, condiciones y validación TypeScript"]
+    Captura -->|Valores válidos y depurados| Pagina
+    Pagina --> Contrato["RepositorioRegistros"]
+    Contrato --> Memoria["Adaptador en memoria"]
 ```
 
-## Reglas propuestas
-
-- **Carga.** Validar el JSON como dato desconocido. Rechazar versiones de esquema desconocidas, claves de bloque o campo duplicadas, referencias a campos inexistentes, comparaciones incompatibles, límites invertidos y ciclos de dependencias. El ámbito de fila solo es válido dentro del bloque repetible correspondiente. La especificación contiene reglas declarativas y mensajes en español.
-- **Valores.** Guardar IDs de opción o entidad. Distinguir ausencia de valor, cero y falso. Usar fechas de calendario `YYYY-MM-DD`, horas `HH:mm` y fecha-hora con zona explícita. Usar IDs de fila estables para que altas, bajas y reordenamientos mantengan los errores asociados a su fila.
-- **Validación.** Evaluar condiciones con un conjunto cerrado de operadores. Validar obligatoriedad y límites de los campos visibles. Los valores que pierdan visibilidad pueden mantenerse durante la edición, pero se excluyen de la carga enviada. Distinguir los errores de definición de los errores de captura.
-- **Versiones.** Distinguir la versión del documento oficial, la versión de la especificación de cada plantilla y la versión del esquema que interpreta el motor. Un registro referencia la versión exacta con la que se creó. Una especificación aprobada queda inmutable y cualquier cambio crea otra versión. El código documental queda vacío hasta su confirmación.
-- **Revisión y auditoría.** El backend futuro define las transiciones permitidas, asigna el actor y la fecha, valida de nuevo la plantilla y los datos, verifica la sede y controla concurrencia mediante la revisión esperada. El acceso a los catálogos de referencia también se valida por sede. El frontend prototipo trabaja con catálogos sintéticos explícitos.
-
-## Plan de Fase 1.2
-
-| Paso | Trabajo y criterio de aceptación |
+| Ubicación | Contrato y responsabilidad |
 | --- | --- |
-| 1. Delimitar | Aprobar el alcance y elegir una plantilla sintética. Confirmar semántica de fechas, obligatoriedad, valores ocultos y estados de la prueba. El formato institucional sigue pendiente de la decisión documental. |
-| 2. Construir el núcleo | Implementar la carga desde JSON, diagnóstico por ruta, modelo de valores y validaciones del primer conjunto de campos. Las pruebas unitarias cubren casos válidos, incompatibilidades, IDs duplicados, límites y condiciones. |
-| 3. Construir el renderer | Mapear tipos a controles accesibles con etiquetas y errores. Añadir secciones, repetición y tabla. Probar altas y bajas de filas, actualización de campos condicionales y recorrido por teclado. |
-| 4. Integrar el prototipo | Conectar la plantilla sintética al módulo de Formatos mediante un adaptador local en memoria. Verificar dos especificaciones sintéticas usando el mismo renderer y el mismo núcleo, con catálogos simulados. |
-| 5. Verificar y documentar | Ejecutar lint, tipos, pruebas y build. Revisar en escritorio y móvil. Documentar un ejemplo declarativo, casos de error y las decisiones todavía pendientes para backend, permisos, versiones oficiales y auditoría. |
+| `dominio/modelo.ts` | `Especificacion`, `Bloque`, `Campo`, `Condicion`, `Valores`, `Fila`, `RutaCampo`, `ProblemaCaptura` y `Catalogos`. |
+| `dominio/esquema.ts` | `validarEspecificacion(entrada, catalogos)` recibe JSON o datos desconocidos y devuelve una especificación o diagnósticos por ruta. |
+| `dominio/RegistroPlantillas.ts` | Registra, enumera y consulta por ID interno y versión. Rechaza pares duplicados y guarda una copia inmutable de cada versión. |
+| `dominio/condiciones.ts`, `captura.ts`, `valores.ts` | Evalúan visibilidad, inicializan y editan el estado, y validan los datos. Producen valores depurados y problemas asociados a bloque, campo e ID de fila. |
+| `aplicacion/registros.ts` | `Borrador`, `Registro` y `RepositorioRegistros`. El contrato asíncrono permite reemplazar el adaptador por un cliente REST. |
+| `adaptadores/` | Carga los JSON desde `especificaciones/`, proporciona catálogos sintéticos y guarda los registros en memoria. Un JSON rechazado se presenta como diagnóstico en el catálogo y las demás plantillas siguen disponibles. |
+| `ui/` | El renderer recibe la plantilla, el estado y las opciones. `FieldRegistry` asocia tipos con controles. `FormatosPage` coordina la captura y el repositorio. |
 
-El criterio de salida propuesto es un único renderer capaz de cargar dos especificaciones sintéticas por el mismo contrato, validar la captura y mostrar los errores por campo y por fila. La digitalización de un formato oficial requiere la aprobación de su identidad, su versión y su flujo documental.
+Todas las rutas de la tabla se refieren a `src/modules/formatos/`. Los borradores vacíos previos permanecen fuera del módulo. La carga incluye únicamente JSON con sufijo `.demo.json` del directorio del adaptador.
+
+## Especificación y versionado
+
+Cada documento JSON tiene `versionEsquema`, `plantilla` y `bloques`. La versión de esquema soportada es **1**. Cada plantilla tiene ID interno, nombre, descripción, categoría, estado y una versión positiva de especificación. El código y la versión documentales son opcionales e independientes. La consulta de registros usa el par exacto de ID y versión de especificación. Si una versión falta, la edición informa el problema.
+
+La validación comprueba la estructura, los valores predeterminados, los tipos, los límites, el ámbito de las referencias, las opciones, los catálogos y los ciclos de visibilidad. Los campos tienen IDs únicos por plantilla, y cada tabla o sección repetible aplica esos mismos campos a instancias de fila independientes. Los errores de esquema señalan la ruta afectada. El catálogo conserva plantillas válidas aunque otra falle.
+
+La validación es propia y acotada a los tipos y operadores de esta fase. No añadió dependencias de ejecución. Las condiciones son datos interpretados mediante operadores conocidos.
+
+## Controles, reglas y valores
+
+| Tipos | Validación |
+| --- | --- |
+| Texto corto y largo | Obligatoriedad y longitud mínima o máxima en caracteres. |
+| Entero y decimal | Números finitos, entero seguro si corresponde, unidad opcional y límites. Se admite punto o coma decimal en la captura. |
+| Fecha y hora | Calendario válido con año, mes y día, y hora de 24 horas en minutos. |
+| Selector simple y múltiple | IDs presentes en las opciones declaradas o en el catálogo. Un selector múltiple rechaza IDs duplicados. |
+| Casilla | Booleano. `false` es un valor informado. |
+| Solo lectura | Valor escalar de presentación derivado de la especificación. |
+
+Un campo admite etiqueta, descripción, valor predeterminado, obligatoriedad, deshabilitación, visibilidad y mensajes de validación cuando corresponda. `0` y `false` son valores informados. Una cadena en blanco, un valor nulo o ausente y una selección múltiple vacía se consideran sin captura, conservando su representación hasta que se genere la carga válida.
+
+Las condiciones se aplican a campos, secciones y reglas dependientes. Admiten `igual`, `diferente`, `mayor`, `menor`, `contiene`, `existe`, `y` y `o`. Las comparaciones de orden son numéricas. Una referencia de registro apunta a un campo de sección simple. Una referencia de fila apunta a un campo de la misma fila. La visibilidad de una sección se determina mediante campos de registro.
+
+Al ocultar un campo, se conserva su valor en el estado de edición para que reaparezca si se cumple de nuevo la condición. Mientras está oculto se trata como ausente en las condiciones y se excluye de la validación y del guardado. Las secciones ocultas se excluyen completas. Se valida la captura antes de guardar el borrador.
+
+## Filas y borradores
+
+Las secciones repetibles y las tablas agregan y eliminan filas con UUID estable. Cada grupo admite mínimo y máximo de filas. La especificación admite límites explícitos de hasta 1000 filas y las plantillas sintéticas usan máximos de tres y cinco. Comprobar el mínimo y el máximo forma parte de la validación de dominio. Los errores de captura se asocian al UUID, aunque el índice visible de la fila cambie. En pantallas angostas, el desplazamiento horizontal se limita a la tabla, que se puede enfocar con teclado.
+
+Cada registro asocia un ID interno, el laboratorio, el par de plantilla y versión, los valores, la revisión, el estado y fechas locales de creación y modificación. Las referencias opcionales a usuario quedan reservadas. `RepositorioRegistros` ofrece `crear`, `consultar`, `listar` por sede y `actualizar` por ID y revisión esperada. El adaptador en memoria opera únicamente con borradores, conserva la sede y la versión al editar y detecta revisiones desactualizadas. El reloj y los IDs se pueden inyectar en pruebas.
+
+Cuando hay cambios pendientes, el selector pide confirmación. Cancelar conserva la edición en la sede actual. Aceptar descarta los cambios desde el último guardado y abre el catálogo de la sede nueva. Volver al catálogo también pide confirmación si hay cambios pendientes. Al navegar a otro módulo, la edición que aún no se guardó se descarta. Al recargar, desaparecen todos los borradores guardados en memoria. El filtrado por sede es visual y los datos de la demostración son sintéticos. Autorización, aislamiento, cambios oficiales de estado, firmas y auditoría corresponden a una integración futura validada en el backend.
+
+## Plantillas y cobertura
+
+| Especificación | Demuestra |
+| --- | --- |
+| [Temperatura](../../src/modules/formatos/adaptadores/especificaciones/temperatura.demo.json) | Fecha, hora, catálogo sintético, decimal, unidad y observación condicional. |
+| [Inventario](../../src/modules/formatos/adaptadores/especificaciones/inventario.demo.json) | Identificación, solo lectura, selectores, cantidades enteras, tabla, grupo repetible y validación dependiente por fila. |
+
+Las pruebas de dominio se ejecutan en Node sin montar React. Las pruebas de integración recorren captura, validación, guardado, edición, cambio de sede, fallos y teclado. El workflow de la Fase 1.1 conserva los mismos pasos y ejecuta ambas suites mediante `npm run test`.
+
+## Propuesta para la Fase 1.3
+
+1. Confirmar el alcance de integración y qué artefactos sintéticos se usarán para validar el contrato REST. Resolver por separado la decisión documental del primer formato oficial.
+2. Definir identidad de sede y usuario, autorización en servidor y contrato de revisión optimista. Acordar errores de conflicto, versiones ausentes y acceso a catálogos.
+3. Diseñar persistencia de versiones de plantilla y borradores con pruebas de aislamiento por sede, recuperación y concurrencia. Conservar la referencia exacta de versión en todos los registros.
+4. Acordar cuándo se habilitarán estados oficiales, firma y auditoría. Aceptar el incremento cuando el backend valide valores, sede y permisos, y las pruebas cubran los rechazos correspondientes.

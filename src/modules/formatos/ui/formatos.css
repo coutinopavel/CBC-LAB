@@ -1,0 +1,217 @@
+.formatos-pagina,
+.formatos-apilado,
+.formato-captura {
+  min-inline-size: 0;
+}
+
+.formatos-apilado,
+.formato-captura {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.formato-captura,
+.formato-fila {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.formato-captura > .button {
+  justify-self: start;
+}
+
+.formato-panel {
+  padding: clamp(var(--space-3), 3vw, var(--space-6));
+}
+
+.formato-aviso,
+.formato-fila {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-accent);
+  padding: var(--space-3) var(--space-4);
+}
+
+.formato-aviso--error {
+  background: var(--color-red-soft);
+}
+
+.formato-barra,
+.formato-elemento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.formato-elemento > div {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+}
+
+.formatos-pagina h3,
+.formatos-pagina p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.formato-elemento h3 + p,
+.formatos-pagina header h2 + p {
+  margin-block-start: var(--space-2);
+}
+
+.formatos-listado {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.formatos-listado li + li {
+  border-block-start: 1px solid var(--color-border);
+  padding-block-start: var(--space-3);
+}
+
+.formatos-cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.formato-campo {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.formato-campo label,
+.formato-fila legend {
+  font-weight: 650;
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.formato-campo :is(input, textarea, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: max(1rem, var(--font-size-base));
+}
+
+.formato-campo [readonly],
+.formato-campo :disabled {
+  background: var(--color-surface-subtle);
+}
+
+.formato-campo textarea {
+  resize: vertical;
+}
+
+.formato-campo input[type='checkbox'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: var(--space-2) 0;
+  accent-color: var(--color-teal);
+}
+
+.formato-campo [aria-invalid='true'] {
+  border-color: var(--color-red);
+}
+
+.formato-ayuda,
+.formato-errores {
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.formato-ayuda {
+  color: var(--color-text-soft);
+}
+
+.formato-errores {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  color: var(--color-red);
+}
+
+p.formato-errores {
+  padding-inline-start: 0;
+}
+
+.formato-fila {
+  min-inline-size: 0;
+  background: var(--color-surface-subtle);
+}
+
+.formato-fila > button {
+  margin-block-start: var(--space-3);
+}
+
+.formato-panel > .button {
+  justify-self: start;
+}
+
+.formato-tabla-scroll {
+  position: relative;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.formato-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.formato-tabla th,
+.formato-tabla td {
+  padding: var(--space-2);
+  border-block-end: 1px solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.formato-tabla th {
+  background: var(--color-surface-subtle);
+}
+
+.formato-tabla td:has(.formato-campo) {
+  min-inline-size: 8.5rem;
+}
+
+.formato-tabla .formato-campo label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.formatos-pagina .button--secondary {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-navy-900);
+}
+
+.formatos-pagina .button--secondary:hover:not(:disabled) {
+  background: var(--color-surface-accent);
+}
+
+.formatos-pagina button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}

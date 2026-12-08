@@ -8,6 +8,6 @@
 | Administración y logística | Órdenes, Administración, Ventas, Empaque, Traslados y Distribución. |
 | Documentación | Documentación. |
 
-Las 19 rutas de módulo se derivan del catálogo de `src/app/config/navigation.ts`. Cada una muestra el nombre y la descripción del módulo y un enlace al Dashboard. Los accesos rápidos enlazan a esas mismas rutas.
+Las 19 rutas de módulo se derivan del catálogo de `src/app/config/navigation.ts`. Dieciocho muestran el nombre y la descripción del módulo y un enlace al Dashboard. La ruta de Formatos ofrece el catálogo y la captura de demostración. Los accesos rápidos enlazan a esas mismas rutas.
 
-El Dashboard y el cambio de sede son demostrativos. Formatos tiene una propuesta arquitectónica para la siguiente fase. Los flujos de captura, almacenamiento, revisión y aprobación siguen pendientes.
+El Dashboard y el cambio de sede son demostrativos. Formatos permite capturar, validar, guardar y editar borradores sintéticos en memoria. El guardado operativo, la revisión oficial y la aprobación siguen pendientes.

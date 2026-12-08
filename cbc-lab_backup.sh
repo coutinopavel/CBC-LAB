@@ -446,7 +446,7 @@ Crear una interfaz inicial con datos ficticios:
 Mejorar navegación, accesibilidad, protección local de archivos y cobertura automatizada. Documentar la arquitectura del motor y las decisiones documentales pendientes.
 
 ### Fase 1.2 — Primer incremento del motor de formatos
-Tras la autorización, probar el modelo declarativo y el renderer con una plantilla sintética. Consultar docs/formatos/MOTOR_DE_FORMATOS.md.
+El motor declarativo y el renderer común permiten capturar dos plantillas sintéticas y conservar borradores en memoria. Consultar docs/formatos/MOTOR_DE_FORMATOS.md.
 
 ### Fase 2 — Núcleo del sistema
 Laboratorios, configuración, usuarios, roles, permisos y servicios centrales.
@@ -544,7 +544,7 @@ Estas decisiones todavía no deben considerarse aprobadas:
 
 ## 20. Próxima decisión
 
-Autorizar el alcance de la Fase 1.2 y confirmar el flujo inicial con una plantilla sintética. El responsable documental debe resolver la discrepancia CBC-FOR-LAB-005-02 / CBC-FOR-LAB-003-02 antes de digitalizar el formato oficial.
+Revisar los resultados de la Fase 1.2 antes de autorizar el alcance de la Fase 1.3. El responsable documental debe resolver la discrepancia CBC-FOR-LAB-005-02 / CBC-FOR-LAB-003-02 antes de digitalizar el formato oficial.
 
 ---
 
@@ -554,7 +554,7 @@ Autorizar el alcance de la Fase 1.2 y confirmar el flujo inicial con una plantil
 - Consolidación de navegación, accesibilidad, pruebas y protección de archivos internos en Fase 1.1.
 - Selector de sede visual. El aislamiento efectivo y la auditoría corresponden al backend futuro.
 - Documentos fuente y exportaciones locales bajo la estrategia de docs/ARCHIVOS_INTERNOS.md. Su traslado requiere autorización.
-- Motor de formatos diseñado como propuesta para Fase 1.2. El respaldo documenta el proyecto a partir del texto de este script.
+- Motor de formatos implementado en Fase 1.2 para captura sintética. Los borradores se pierden al recargar. El respaldo documenta el proyecto a partir del texto de este script.
 
 BACKUP_EOF
 

@@ -15,6 +15,17 @@ export function AppLayout() {
   const menuButton = useRef<HTMLButtonElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
   const restoreMenuFocus = useRef(false)
+  const confirmacionSede = useRef<(() => boolean) | null>(null)
+  const registrarConfirmacionSede = useCallback((confirmar: () => boolean) => {
+    confirmacionSede.current = confirmar
+    return () => {
+      if (confirmacionSede.current === confirmar) confirmacionSede.current = null
+    }
+  }, [])
+
+  function cambiarSede(sede: SiteName) {
+    if (sede !== selectedSite && (confirmacionSede.current?.() ?? true)) setSelectedSite(sede)
+  }
 
   useLayoutEffect(() => {
     if (isMobileMenuOpen) {
@@ -27,7 +38,7 @@ export function AppLayout() {
     }
   }, [isMobile, isMobileMenuOpen])
 
-  const outletContext: AppOutletContext = { selectedSite }
+  const outletContext: AppOutletContext = { selectedSite, registrarConfirmacionSede }
 
   return (
     <div className="app-shell">
@@ -40,7 +51,7 @@ export function AppLayout() {
       <div className="app-workspace" inert={isMobileMenuOpen}>
         <Topbar
           selectedSite={selectedSite}
-          onSiteChange={setSelectedSite}
+          onSiteChange={cambiarSede}
           isMobile={isMobile}
           menuButtonRef={menuButton}
           isMenuOpen={isMobileMenuOpen}

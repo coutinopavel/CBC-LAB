@@ -1,0 +1,56 @@
+{
+  "versionEsquema": 1,
+  "plantilla": {
+    "idInterno": "demo-temperatura",
+    "nombre": "CBC-LAB DEMO — Registro de temperatura",
+    "descripcion": "Captura una lectura de un equipo ficticio y registra una observación si corresponde.",
+    "categoria": "Monitoreo sintético",
+    "versionEspecificacion": 1,
+    "estado": "borrador"
+  },
+  "bloques": [
+    {
+      "id": "lectura",
+      "tipo": "seccion",
+      "titulo": "Lectura de demostración",
+      "campos": [
+        { "id": "fecha", "tipo": "fecha", "etiqueta": "Fecha", "obligatorio": true },
+        { "id": "hora", "tipo": "hora", "etiqueta": "Hora", "obligatorio": true },
+        { "id": "equipo", "tipo": "selector", "etiqueta": "Equipo ficticio", "catalogo": "equipos_demo", "obligatorio": true },
+        {
+          "id": "temperatura", "tipo": "decimal", "etiqueta": "Temperatura (°C)", "unidad": "°C",
+          "obligatorio": true, "minimo": -40, "maximo": 80, "descripcion": "Intervalo ficticio de −40 a 80 para probar validación.",
+          "fallas": { "limite": "La lectura de demostración debe estar entre −40 y 80 °C." }
+        },
+        { "id": "notar", "tipo": "casilla", "etiqueta": "Agregar una observación", "predeterminado": false }
+      ]
+    },
+    {
+      "id": "observacion",
+      "tipo": "seccion",
+      "titulo": "Observaciones",
+      "visibleSi": {
+        "operador": "o",
+        "condiciones": [
+          { "operador": "igual", "referencia": { "ambito": "registro", "campo": "notar" }, "valor": true },
+          {
+            "operador": "y",
+            "condiciones": [
+              { "operador": "existe", "referencia": { "ambito": "registro", "campo": "equipo" } },
+              {
+                "operador": "o",
+                "condiciones": [
+                  { "operador": "mayor", "referencia": { "ambito": "registro", "campo": "temperatura" }, "valor": 30 },
+                  { "operador": "menor", "referencia": { "ambito": "registro", "campo": "temperatura" }, "valor": 0 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "campos": [
+        { "id": "nota", "tipo": "texto_largo", "etiqueta": "Observación de la lectura", "obligatorio": true, "longitudMinima": 3, "longitudMaxima": 180 }
+      ]
+    }
+  ]
+}

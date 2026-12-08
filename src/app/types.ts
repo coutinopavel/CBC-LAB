@@ -2,6 +2,13 @@ export const sites = ['Puerto Vallarta', 'ITESO', 'Periférico', 'Tijuana'] as c
 
 export type SiteName = (typeof sites)[number]
 
+export const siteIds: Record<SiteName, string> = {
+  'Puerto Vallarta': 'puerto-vallarta',
+  ITESO: 'iteso',
+  Periférico: 'periferico',
+  Tijuana: 'tijuana',
+}
+
 export const defaultSite: SiteName = sites[0]
 
 export function isSiteName(value: string): value is SiteName {
@@ -10,4 +17,5 @@ export function isSiteName(value: string): value is SiteName {
 
 export interface AppOutletContext {
   selectedSite: SiteName
+  registrarConfirmacionSede: (confirmar: () => boolean) => () => void
 }
