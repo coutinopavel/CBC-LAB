@@ -71,9 +71,9 @@ Cuando hay cambios pendientes, el selector pide confirmación. Cancelar conserva
 
 Las pruebas de dominio se ejecutan en Node sin montar React. Las pruebas de integración recorren captura, validación, guardado, edición, cambio de sede, fallos y teclado. El workflow de la Fase 1.1 conserva los mismos pasos y ejecuta ambas suites mediante `npm run test`.
 
-## Análisis documental propuesto e integración futura
+## Análisis documental e integración futura
 
-La Fase 1.3.0 se propone como un análisis de compatibilidad entre el motor y el primer formato oficial. Su alcance y autorización pendiente están en el [roadmap](../ROADMAP.md). Los temas siguientes corresponden a etapas de integración posteriores y requieren decisiones propias.
+La Fase 1.3.0 autoriza el análisis de compatibilidad entre el motor y el primer formato oficial. El cotejo de la descripción anonimizada está listo para revisión arquitectónica. Consulta el [dictamen de compatibilidad](../reports/FASE_1_3_0.md). Los temas siguientes corresponden a etapas de integración posteriores y requieren decisiones propias.
 
 1. Confirmar el alcance de integración y qué artefactos sintéticos se usarán para validar el contrato REST. Resolver por separado la decisión documental del primer formato oficial.
 2. Definir identidad de sede y usuario, autorización en servidor y contrato de revisión optimista. Acordar errores de conflicto, versiones ausentes y acceso a catálogos.

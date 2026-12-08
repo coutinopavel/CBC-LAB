@@ -544,7 +544,7 @@ Estas decisiones todavía no deben considerarse aprobadas:
 
 ## 20. Próxima decisión
 
-Consultar docs/ROADMAP.md y docs/CURRENT_TASK.md. La Fase 1.3.0 se propone para análisis de compatibilidad y requiere autorización expresa, incluido el acceso a material interno. El responsable documental debe resolver la discrepancia CBC-FOR-LAB-005-02 / CBC-FOR-LAB-003-02 antes de digitalizar el formato oficial.
+Consultar docs/ROADMAP.md y docs/CURRENT_TASK.md. La Fase 1.3.0 autoriza el análisis de compatibilidad. El cotejo de la descripción estructural anonimizada está listo para revisión arquitectónica. El tratamiento de material interno queda fuera de ese alcance. El responsable documental debe resolver la discrepancia CBC-FOR-LAB-005-02 / CBC-FOR-LAB-003-02 antes de digitalizar el formato oficial.
 
 ---
 
