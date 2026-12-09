@@ -1,3 +1,11 @@
+import { decodeProtectedHeader } from 'jose'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import { crearCierreFederado } from '../src/identidad/aplicacion/cierreFederado.ts'
+import { rutaCierreFederado } from '../src/identidad/http/cierreFederado.ts'
+import { crearValidadorLogout } from '../src/identidad/infraestructura/logoutToken.ts'
+import { verificarCierresKeycloak } from './cierreFederado.keycloak.ts'
+import type { RegistroCierrePrueba } from './cierreFederado.keycloak.ts'
 import assert from 'node:assert/strict'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
@@ -10,7 +18,7 @@ import { rutasDeIdentidad } from '../src/identidad/http/rutas.ts'
 import { crearProveedorOidc } from '../src/identidad/infraestructura/oidc.ts'
 import { repositoriosIdentidadPostgres } from '../src/identidad/infraestructura/postgres.ts'
 import { leerConfiguracionPostgres } from '../src/postgres/configuracion.ts'
-import { crearPoolPostgres } from '../src/postgres/pool.ts'
+import { crearPoolPostgres, postgresDisponible } from '../src/postgres/pool.ts'
 import type { Registrar } from '../src/registroTecnico.ts'
 import { aplicarMigraciones } from '../scripts/migraciones.ts'
 
@@ -60,8 +68,9 @@ async function ingresoKeycloak(autorizacion: URL, clave: string) {
   return new URL(ubicacion)
 }
 
-test('Express, Keycloak y PostgreSQL reales completan identidad y ciclo de sesi√≥n', { timeout: 90000 }, async (contexto) => {
+test('Express, Keycloak y PostgreSQL reales completan identidad y ciclo de sesi√≥n', { timeout: 180000 }, async (contexto) => {
   assert.equal(process.env.CBC_PG_ENTORNO, 'pruebas')
+  const federadas = process.env.CBC_OIDC_PRUEBAS_FEDERADAS === 'true'
   const config = leerConfiguracionIdentidad({
     CBC_OIDC_ISSUER: emisor,
     CBC_OIDC_CLIENT_ID: 'cbc-lab-web-local',
@@ -69,6 +78,7 @@ test('Express, Keycloak y PostgreSQL reales completan identidad y ciclo de sesi√
     CBC_OIDC_REDIRECT_URI: origen + rutasIdentidad.retorno,
     CBC_OIDC_ORIGIN: origen + '/',
     CBC_OIDC_HTTP_LOCAL: 'true',
+    CBC_OIDC_BACKCHANNEL: federadas ? 'sid' : undefined,
   })
   const clave = process.env.CBC_ID_DEMO_PASSWORD
   assert.ok(config && clave)
@@ -90,9 +100,31 @@ test('Express, Keycloak y PostgreSQL reales completan identidad y ciclo de sesi√
     },
   }, repositorios, repositorios, repositorios, config)
   const registros: Parameters<Registrar>[0][] = []
+  const entregas: RegistroCierrePrueba[] = []
+  let ultimoLogout: string | undefined
+  let retrasoEntrega = 0
+  const cierre = crearCierreFederado(crearValidadorLogout(config, oidc.obtenerJwks), repositorios)
+  const federada = federadas ? rutaCierreFederado(async (token) => {
+    const evento: RegistroCierrePrueba = { recibido: performance.now() }
+    entregas.push(evento)
+    ultimoLogout = token
+    if (retrasoEntrega) {
+      const espera = retrasoEntrega
+      retrasoEntrega = 0
+      await new Promise(resolve => setTimeout(resolve, espera))
+    }
+    await cierre(token)
+    evento.confirmado = performance.now()
+  }, (evento) => registros.push(evento)) : undefined
   const api = crearAplicacion({ limiteJsonBytes: 16384 }, (evento) => registros.push(evento),
-    async () => true, rutasDeIdentidad(config, identidad))
+    () => postgresDisponible(appPool), rutasDeIdentidad(config, identidad), federada)
   const servidor = createServer(api)
+  const respuestasFederadas: number[] = []
+  servidor.prependListener('request', (req, res) => {
+    if (req.method === 'POST' && req.url === rutasIdentidad.cierreFederado) {
+      res.once('finish', () => respuestasFederadas.push(res.statusCode))
+    }
+  })
   contexto.after(async () => {
     await new Promise<void>((resolve) => servidor.close(() => resolve()))
     await migraciones.query('DELETE FROM cbc_infra.identidad_sesiones WHERE usuario_id = $1', [usuarioId])
@@ -100,10 +132,16 @@ test('Express, Keycloak y PostgreSQL reales completan identidad y ciclo de sesi√
     await migraciones.query('DELETE FROM cbc_infra.organizacion_usuarios WHERE id = $1', [usuarioId])
     await Promise.all([poolCerrado ? undefined : appPool.end(), migraciones.end()])
   })
-  await new Promise<void>((resolve, reject) => {
-    servidor.once('error', reject)
-    servidor.listen(3101, '127.0.0.1', resolve)
-  })
+  async function reanudar() {
+    await new Promise<void>((resolve, reject) => {
+      servidor.once('error', reject)
+      servidor.listen(3101, '127.0.0.1', () => {
+        servidor.off('error', reject)
+        resolve()
+      })
+    })
+  }
+  await reanudar()
 
   async function iniciar() {
     const inicio = await solicitar(origen + rutasIdentidad.inicio)
@@ -253,6 +291,66 @@ test('Express, Keycloak y PostgreSQL reales completan identidad y ciclo de sesi√
     await migraciones.query("UPDATE cbc_infra.identidad_vinculos SET estado = 'activo' WHERE usuario_id = $1", [usuarioId])
     assert.equal((await actual(activa)).status, 401)
     activa = leerCookie(await entrar(303), 'cbc_sesion')
+  })
+
+  if (federadas) await contexto.test('entrega real Back-Channel Logout desde Keycloak', async (escenarios) => {
+    let acceso: string | undefined
+    let identidadToken: string | undefined
+    const normal = globalThis.fetch
+    globalThis.fetch = async (...args) => {
+      const respuesta = await normal(...args)
+      if (String(args[0]) === emisor + '/protocol/openid-connect/token' && respuesta.ok) {
+        const tokens = await respuesta.clone().json() as { access_token?: string; id_token?: string }
+        acceso = tokens.access_token
+        identidadToken = tokens.id_token
+      }
+      return respuesta
+    }
+    try {
+      await verificarCierresKeycloak(escenarios, {
+        emisor, registros: entregas, respuestasFederadas, consultar: actual, solicitar, reanudar,
+        readiness: async () => (await solicitar(origen + '/api/v1/ready')).status,
+        pausar: () => new Promise<void>((resolve) => servidor.close(() => resolve())),
+        infraestructura: process.env.CBC_ID_CONTROL_PRUEBAS ? async (accion) => {
+          try {
+            await promisify(execFile)(process.env.CBC_ID_CONTROL_PRUEBAS!, [accion], { timeout: 60000 })
+          } catch {
+            throw new Error('Fall√≥ la operaci√≥n de infraestructura sint√©tica solicitada por el ensayo.')
+          }
+        } : undefined,
+        firmaUltima: () => ultimoLogout ? decodeProtectedHeader(ultimoLogout).kid : undefined,
+        retrasarEntrega: (ms) => { retrasoEntrega = ms },
+        async reenviar() {
+          assert.ok(ultimoLogout)
+          return solicitar(origen + rutasIdentidad.cierreFederado, {
+            method: 'POST', body: new URLSearchParams({ logout_token: ultimoLogout }),
+          })
+        },
+        async restante(cookie) {
+          const consulta = await migraciones.query<{ ms: number }>(`
+            SELECT floor(extract(epoch FROM expira_en-clock_timestamp())*1000)::integer AS ms
+            FROM cbc_infra.identidad_sesiones WHERE sesion_hash=$1
+          `, [huella(cookie)])
+          return consulta.rows[0]?.ms ?? 0
+        },
+        async acotarVencimiento(cookie) {
+          await migraciones.query(`
+            UPDATE cbc_infra.identidad_sesiones
+            SET expira_en = statement_timestamp() + interval '250 milliseconds',
+                inactiva_en = statement_timestamp() + interval '250 milliseconds'
+            WHERE sesion_hash = $1
+          `, [huella(cookie)])
+        },
+        async entrar() {
+          const cookie = leerCookie(await entrar(303), 'cbc_sesion')
+          const sid = verificada?.oidc?.sid
+          assert.ok(sid && verificada && acceso && identidadToken)
+          return { cookie, sid, sujeto: verificada.sujeto, acceso, identidad: identidadToken }
+        },
+      })
+    } finally {
+      globalThis.fetch = normal
+    }
   })
 
   await contexto.test('fallo real del repositorio devuelve 503 sin tokens, credenciales ni detalles', async () => {

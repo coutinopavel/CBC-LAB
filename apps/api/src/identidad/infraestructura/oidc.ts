@@ -1,7 +1,7 @@
 import * as oidc from 'openid-client'
 import type { ProveedorOidc } from '../aplicacion/puertos.ts'
 import type { ConfiguracionIdentidad } from '../configuracion.ts'
-import { ErrorIdentidad } from '../dominio/modelo.ts'
+import { ErrorIdentidad, identificadorOidc } from '../dominio/modelo.ts'
 
 class ProveedorNoDisponible extends Error {}
 
@@ -11,7 +11,7 @@ function indisponible(error: unknown): boolean {
   return error instanceof Error && error.cause !== undefined && indisponible(error.cause)
 }
 
-export function crearProveedorOidc(config: ConfiguracionIdentidad): ProveedorOidc {
+export function crearProveedorOidc(config: ConfiguracionIdentidad): ProveedorOidc & { obtenerJwks: () => Promise<URL> } {
   const descubrimiento = config.emisor.href + '/.well-known/openid-configuration'
   let configurado: Promise<oidc.Configuration> | undefined
 
@@ -73,6 +73,7 @@ export function crearProveedorOidc(config: ConfiguracionIdentidad): ProveedorOid
   }
 
   return {
+    async obtenerJwks() { return new URL((await conexion()).serverMetadata().jwks_uri!) },
     async preparar(estado, nonce, verificador) {
       return oidc.buildAuthorizationUrl(await conexion(), {
         redirect_uri: config.retorno.href,
@@ -107,7 +108,12 @@ export function crearProveedorOidc(config: ConfiguracionIdentidad): ProveedorOid
           (Array.isArray(identidad.aud) && identidad.aud.length > 1 && identidad.azp !== config.cliente)) {
           throw new ErrorIdentidad('solicitud_identidad_invalida')
         }
-        return { emisor: identidad.iss, sujeto: identidad.sub, autenticarHasta: new Date(identidad.exp * 1000) }
+        const sid = identidad.sid
+        if (sid !== undefined && !identificadorOidc(sid)) throw new ErrorIdentidad('solicitud_identidad_invalida')
+        return {
+          emisor: identidad.iss, sujeto: identidad.sub, autenticarHasta: new Date(identidad.exp * 1000),
+          oidc: { cliente: config.cliente, sid, emitidoEn: new Date(identidad.iat * 1000) },
+        }
       } catch (error) {
         if (indisponible(error) || (error instanceof oidc.ResponseBodyError && error.error === 'invalid_client')) {
           throw new ErrorIdentidad('identidad_no_disponible')

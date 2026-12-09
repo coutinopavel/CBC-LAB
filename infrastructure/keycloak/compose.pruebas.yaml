@@ -11,6 +11,7 @@ services:
     environment:
       KC_HOSTNAME: http://127.0.0.1:18081
       CBC_ID_WEB_ORIGIN: http://127.0.0.1:3101
+      CBC_ID_BACKCHANNEL_URL: http://host.lima.internal:3101/api/v1/identidad/backchannel-logout
     ports: !override
       - "127.0.0.1:18081:8080"
 

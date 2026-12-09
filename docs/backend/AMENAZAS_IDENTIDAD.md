@@ -25,3 +25,11 @@ Los criterios anteriores se apoyan en el uso de MFA y limitación de intentos, d
 | Pérdida de trazabilidad administrativa | Correlación técnica mínima hoy. Auditoría de negocio futura con actor y cambios verificables, retención y acceso aprobados. | En 2.0.5, verificar consistencia transaccional y control de lectura. La Fase 2.0.3.2 verifica los controles de autenticación sin presumir esas garantías. |
 
 [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [Diseño de auditoría](SEGURIDAD_Y_AUDITORIA.md) · [Contratos de identidad](IDENTIDAD.md#contratos-http-candidatos)
+
+## Límites del cierre federado
+
+Un Logout Token válido y entregado revoca solo el alcance resuelto en PostgreSQL. El cliente piloto exige SID para reducir el alcance por dispositivo. Cuando se habilita el modo por sujeto, el ámbito incluye emisor, cliente, vínculo y corte temporal. La marca se confirma con la deduplicación y condiciona callbacks concurrentes. Una notificación descartada por el proveedor, por transporte o por indisponibilidad conserva la ventana residual de la sesión local hasta su vencimiento o revocación independiente.
+
+Los reintentos de Keycloak dependen del evento y del entorno. Una observación acotada sin reintentos no equivale a una garantía de entrega o a una caracterización de todas las versiones. Validar en un despliegue autorizado conectividad TLS, claves, tiempos, capacidad del bloqueo por ámbito y señales de fallos sin registrar claims, tokens, cookies ni referencias de sesión. [Resultados del piloto y límites](../reports/FASE_2_0_3_2_B.md)
+
+El receptor de B usa un manejador de errores propio. Las respuestas por solicitud inválida siguen el formato OAuth y las de fallos internos omiten el cuerpo. Los diagnósticos separan causas operativas de tokens inválidos y registran una categoría cerrada y el ID de correlación. El estado de readiness conserva su contrato independiente. [Respuesta de Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html#BCResponse)

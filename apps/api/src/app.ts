@@ -12,6 +12,7 @@ export function crearAplicacion(
   registrar: Registrar = registrarTecnico,
   comprobarDisponibilidad: () => Promise<boolean> = async () => false,
   rutasIdentidad?: Router,
+  cierreFederado?: Router,
 ) {
   const app = express()
   app.disable('x-powered-by')
@@ -39,6 +40,8 @@ export function crearAplicacion(
     })
     siguiente()
   })
+
+  if (cierreFederado) app.use(cierreFederado)
 
   app.use((solicitud, _respuesta, siguiente) => {
     const longitud = Number(solicitud.headers['content-length'] ?? 0)

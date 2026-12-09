@@ -1,3 +1,4 @@
+import { registrarPruebasCierreFederado } from './cierreFederado.postgres.ts'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { after, before, test } from 'node:test'
@@ -17,6 +18,7 @@ const configMigraciones = leerConfiguracionPostgres(variables, 'migraciones')
 const silencio = () => {}
 const app = crearPoolPostgres(configApp, silencio)
 const migraciones = crearPoolPostgres(configMigraciones, silencio)
+const appCierres = crearPoolPostgres({ ...configApp, max: 4 }, silencio)
 
 async function destino(pool: Pool) {
   const resultado = await pool.query(
@@ -32,7 +34,7 @@ before(async () => {
 })
 
 after(async () => {
-  await Promise.all([app.end(), migraciones.end()])
+  await Promise.all([app.end(), migraciones.end(), appCierres.end()])
 })
 
 test('conecta por TCP a PostgreSQL 18 y conserva parámetros como valores literales', async () => {
@@ -78,13 +80,14 @@ test('acota la espera de readiness al saturar el pool y recupera al liberar', as
 
 test('ejecuta migraciones y comprueba su registro y reaplicación idempotente', async () => {
   const pendientes = await aplicarMigraciones(migraciones)
-  assert.ok(pendientes >= 0 && pendientes <= 3)
+  assert.ok(pendientes >= 0 && pendientes <= 4)
   assert.equal(await aplicarMigraciones(migraciones), 0)
   const registro = await migraciones.query('SELECT name FROM cbc_infra.migraciones ORDER BY id')
   assert.deepEqual(registro.rows, [
     { name: '202612080001_infraestructura' },
     { name: '202612080002_organizacion' },
     { name: '202612090001_identidad' },
+    { name: '202612090002_cierre_federado' },
   ])
   const version = await app.query('SELECT version FROM cbc_infra.version_infraestructura')
   assert.deepEqual(version.rows, [{ version: 1 }])
@@ -147,3 +150,5 @@ test('descarta una conexión perdida aun cuando falla ROLLBACK', async (contexto
 })
 
 registrarPruebasOrganizacion(app, migraciones)
+
+registrarPruebasCierreFederado(appCierres, migraciones)

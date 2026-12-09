@@ -1,9 +1,16 @@
-import type { Pool } from 'pg'
+import type { Pool, PoolClient } from 'pg'
 import { enTransaccion } from '../../postgres/transaccion.ts'
-import type { RepositorioIdentidades, RepositorioPrelogin, RepositorioSesiones, VinculoActivo } from '../aplicacion/puertos.ts'
+import type { RepositorioCierresFederados, RepositorioIdentidades, RepositorioPrelogin, RepositorioSesiones, VinculoActivo } from '../aplicacion/puertos.ts'
 import type { Prelogin, SesionAutenticada } from '../dominio/modelo.ts'
 
-export function repositoriosIdentidadPostgres(pool: Pool): RepositorioIdentidades & RepositorioPrelogin & RepositorioSesiones {
+// El orden de ingreso y cierre se serializa por emisor y cliente, incluso si todavía no existe la sesión.
+function bloquearAmbito(cliente: Pick<PoolClient, 'query'>, emisor: string, clienteOidc: string) {
+  return cliente.query('SELECT pg_advisory_xact_lock(hashtextextended(json_build_array($1::text,$2::text)::text, 22032))',
+    [emisor, clienteOidc])
+}
+
+export function repositoriosIdentidadPostgres(pool: Pool):
+RepositorioIdentidades & RepositorioPrelogin & RepositorioSesiones & RepositorioCierresFederados {
   return {
     async guardarPrelogin(datos, vidaSegundos) {
       await pool.query(`
@@ -22,7 +29,7 @@ export function repositoriosIdentidadPostgres(pool: Pool): RepositorioIdentidade
       const resultado = await pool.query<Prelogin>(`
         DELETE FROM cbc_infra.identidad_prelogin
         WHERE navegador_hash = $1 AND estado_hash = $2 AND expira_en > clock_timestamp()
-        RETURNING navegador_hash AS "navegadorHash", estado_hash AS "estadoHash", nonce, verificador
+        RETURNING navegador_hash AS "navegadorHash", estado_hash AS "estadoHash", nonce, verificador, creado_en AS "creadoEn"
       `, [navegadorHash, estadoHash])
       return resultado.rows[0]
     },
@@ -39,6 +46,18 @@ export function repositoriosIdentidadPostgres(pool: Pool): RepositorioIdentidade
 
     async crearSesion(datos) {
       return enTransaccion(pool, async (cliente) => {
+        const oidc = datos.federada
+        if (oidc) {
+          await bloquearAmbito(cliente, oidc.emisor, oidc.cliente)
+          const bloqueo = await cliente.query(`
+            SELECT 1 FROM cbc_infra.identidad_cierres_oidc
+            WHERE emisor = $1 AND cliente = $2 AND (
+              (sid = $3 AND (sujeto IS NULL OR sujeto = $4))
+              OR (sid IS NULL AND sujeto = $4 AND emitido_en >= date_trunc('second', $5::timestamptz))
+            ) LIMIT 1
+          `, [oidc.emisor, oidc.cliente, oidc.sid ?? null, oidc.sujeto, oidc.origenEn])
+          if (bloqueo.rowCount) return false
+        }
         const creada = await cliente.query(`
           WITH candidata AS (
             SELECT v.id, u.id AS usuario_id, u.generacion_identidad AS generacion_usuario,
@@ -50,12 +69,14 @@ export function repositoriosIdentidadPostgres(pool: Pool): RepositorioIdentidade
               AND u.generacion_identidad = $7 AND v.generacion_identidad = $8
           )
           INSERT INTO cbc_infra.identidad_sesiones
-            (sesion_hash, vinculo_id, usuario_id, generacion_usuario, generacion_vinculo, csrf, expira_en, inactiva_en)
+            (sesion_hash, vinculo_id, usuario_id, generacion_usuario, generacion_vinculo, csrf, expira_en, inactiva_en,
+              emisor_oidc, cliente_oidc, sid_oidc, origen_oidc_en)
           SELECT $1, id, usuario_id, generacion_usuario, generacion_vinculo, $3, expira_en,
-            LEAST(expira_en, statement_timestamp() + $6 * interval '1 second')
+            LEAST(expira_en, statement_timestamp() + $6 * interval '1 second'), $9, $10, $11, $12
           FROM candidata WHERE expira_en > statement_timestamp()
         `, [datos.sesionHash, datos.vinculo.id, datos.csrf, datos.autenticarHasta,
-          datos.absolutoSegundos, datos.inactividadSegundos, datos.vinculo.generacionUsuario, datos.vinculo.generacionVinculo])
+          datos.absolutoSegundos, datos.inactividadSegundos, datos.vinculo.generacionUsuario, datos.vinculo.generacionVinculo,
+          oidc?.emisor ?? null, oidc?.cliente ?? null, oidc?.sid ?? null, oidc?.origenEn ?? null])
         if (creada.rowCount !== 1) return false
 
         if (datos.sesionAnteriorHash) {
@@ -65,6 +86,49 @@ export function repositoriosIdentidadPostgres(pool: Pool): RepositorioIdentidade
           `, [datos.sesionAnteriorHash])
         }
         return true
+      })
+    },
+
+    async revocarFederada(evento) {
+      return enTransaccion(pool, async (cliente) => {
+        const { emisor, cliente: clienteOidc, jtiHash, emitidoEn, sid, sujeto } = evento
+        await bloquearAmbito(cliente, emisor, clienteOidc)
+        await cliente.query(`
+          DELETE FROM cbc_infra.identidad_cierres_oidc
+          WHERE emisor = $1 AND cliente = $2 AND jti_hash IN (
+            SELECT jti_hash FROM cbc_infra.identidad_cierres_oidc
+            WHERE emisor = $1 AND cliente = $2 AND recibido_en < statement_timestamp() - interval '24 hours'
+            ORDER BY recibido_en LIMIT 100
+          )
+        `, [emisor, clienteOidc])
+
+        const registro = await cliente.query(`
+          INSERT INTO cbc_infra.identidad_cierres_oidc (emisor, cliente, jti_hash, sid, sujeto, emitido_en)
+          SELECT $1, $2, $3, $4, $5, $6 WHERE NOT EXISTS (
+            SELECT 1 FROM cbc_infra.identidad_sesiones s
+            JOIN cbc_infra.identidad_vinculos v ON v.id = s.vinculo_id
+            WHERE s.emisor_oidc = $1 AND s.cliente_oidc = $2 AND s.sid_oidc = $4
+              AND $5::text IS NOT NULL AND v.sujeto <> $5
+          )
+          ON CONFLICT DO NOTHING
+        `, [emisor, clienteOidc, jtiHash, sid ?? null, sujeto ?? null, emitidoEn])
+        if (!registro.rowCount) {
+          const duplicado = await cliente.query(`
+            SELECT 1 FROM cbc_infra.identidad_cierres_oidc WHERE emisor = $1 AND cliente = $2 AND jti_hash = $3
+          `, [emisor, clienteOidc, jtiHash])
+          return duplicado.rowCount ? 'duplicado' : 'inconsistente'
+        }
+        await cliente.query(`
+          UPDATE cbc_infra.identidad_sesiones s SET revocada_en = clock_timestamp()
+          FROM cbc_infra.identidad_vinculos v
+          WHERE v.id = s.vinculo_id AND s.emisor_oidc = $1 AND s.cliente_oidc = $2
+            AND s.revocada_en IS NULL AND ($4::text IS NULL OR v.sujeto = $4)
+            AND (
+              ($3::text IS NOT NULL AND s.sid_oidc = $3) OR
+              ($3 IS NULL AND date_trunc('second', s.origen_oidc_en) <= $5)
+            )
+        `, [emisor, clienteOidc, sid ?? null, sujeto ?? null, emitidoEn])
+        return 'aplicado'
       })
     },
 

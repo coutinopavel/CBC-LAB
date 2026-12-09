@@ -50,6 +50,13 @@ export function crearIdentidad(
       sesionHash: hash(sesion),
       sesionAnteriorHash: sesionAnterior ? hash(sesionAnterior) : undefined,
       vinculo,
+      federada: externa.oidc && transaccion.creadoEn ? {
+        emisor: externa.emisor,
+        sujeto: externa.sujeto,
+        cliente: externa.oidc.cliente,
+        sid: externa.oidc.sid,
+        origenEn: new Date(Math.min(externa.oidc.emitidoEn.getTime(), transaccion.creadoEn.getTime())),
+      } : undefined,
       csrf: secreto(),
       autenticarHasta: externa.autenticarHasta,
       inactividadSegundos: duraciones.inactividadSegundos,

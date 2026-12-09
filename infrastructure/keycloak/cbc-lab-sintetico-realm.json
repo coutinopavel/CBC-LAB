@@ -17,6 +17,7 @@
       "clientAuthenticatorType": "client-secret",
       "secret": "${CBC_ID_OIDC_SECRET}",
       "standardFlowEnabled": true,
+      "frontchannelLogout": false,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
@@ -30,6 +31,8 @@
         "oauth2.device.authorization.grant.enabled": "false",
         "oidc.ciba.grant.enabled": "false",
         "standard.token.exchange.enabled": "false",
+        "backchannel.logout.url": "${CBC_ID_BACKCHANNEL_URL}",
+        "backchannel.logout.session.required": "true",
         "use.refresh.tokens": "false"
       }
     }

@@ -85,3 +85,11 @@ La prueba de aplicación se ejecuta con `npm run test:oidc:integration` desde la
 ## Alternativas de validación
 
 Si falta motor Docker, usar una distribución oficial temporal de Keycloak y un JDK 21 corregido sobre macOS ARM64 con un clúster PostgreSQL exclusivo de pruebas, configurando todas las escuchas en loopback. Esto valida el proveedor y su persistencia sin certificar el contenedor. Para cerrar Compose en ambos sistemas, usar un equipo ARM64 con motor autorizado y un runner Linux AMD64 aislado, o un equipo remoto ya administrado. La prueba debe incluir el digest fijado, inicio ordenado, healthcheck, red interna, importación del realm, reinicio y persistencia del volumen de desarrollo.
+
+## Piloto de cierre federado
+
+El realm sintético declara Back-Channel Logout con SID requerido, cliente confidencial, cierre por el canal del navegador desactivado y `use.refresh.tokens=false`. Compose inyecta la URI de destino. En el perfil de Colima validado, el contenedor alcanza a Express por `host.lima.internal`. Desarrollo usa el puerto de API 3001 y pruebas el 3101. El emisor y el retorno OIDC conservan sus orígenes registrados. La aplicación habilita el receptor mediante `CBC_OIDC_BACKCHANNEL=sid`.
+
+La importación de Keycloak no reconfigura un realm persistente que ya exista. Para actualizar uno anterior, verificar por separado su cliente sintético y aplicar la configuración autorizada por el canal administrativo. Mantener los volúmenes de desarrollo y utilizar un proyecto efímero para el ensayo. Otros motores Docker requieren prevalidar la conectividad y ajustar la URI interna de forma explícita.
+
+El comando `npm run test:oidc:integration` conserva los siete escenarios originales. Establecer `CBC_OIDC_PRUEBAS_FEDERADAS=true` para añadir entrega real y rotación del firmante con el cliente de pruebas configurado, la API de prueba en el puerto 3101 y las credenciales administrativas sintéticas disponibles por variables. El ensayo opcional de fallos usa `CBC_ID_CONTROL_PRUEBAS` con la ruta de un ejecutable local que acepta `postgres-pausa`, `postgres-reanuda`, `keycloak-detiene` y `keycloak-arranca`. Vincular esas operaciones exclusivamente a los contenedores efímeros del ensayo. [Resultados por evento](../reports/FASE_2_0_3_2_B.md)

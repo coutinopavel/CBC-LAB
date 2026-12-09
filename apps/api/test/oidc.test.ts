@@ -110,7 +110,7 @@ test('adaptador OIDC acepta un ID token válido firmado y entrega solo identidad
   const datos = await proveedor.verificar(new URL(config.retorno.href + '?code=ficticio&state=estado'), 'estado', prelogin)
   assert.equal(datos.sujeto, 'identidad-sintetica')
   assert.equal(datos.emisor, config.emisor.href)
-  assert.deepEqual(Object.keys(datos).sort(), ['autenticarHasta', 'emisor', 'sujeto'])
+  assert.deepEqual(Object.keys(datos).sort(), ['autenticarHasta', 'emisor', 'oidc', 'sujeto'])
 })
 
 for (const caso of ['emisor', 'audiencia', 'nonce', 'firma', 'vencido', 'iat', 'azp', 'pkce', 'jwks',

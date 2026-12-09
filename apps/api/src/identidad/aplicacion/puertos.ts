@@ -1,4 +1,4 @@
-import type { IdentidadExterna, Prelogin, SesionAutenticada } from '../dominio/modelo.ts'
+import type { CierreFederado, IdentidadExterna, Prelogin, SesionAutenticada } from '../dominio/modelo.ts'
 
 export interface VinculoActivo {
   id: string
@@ -29,8 +29,13 @@ export interface RepositorioSesiones {
     autenticarHasta: Date
     inactividadSegundos: number
     absolutoSegundos: number
+    federada?: { emisor: string; cliente: string; sujeto: string; sid?: string; origenEn: Date }
   }): Promise<boolean>
   usarSesion(sesionHash: string, inactividadSegundos: number): Promise<SesionAutenticada | undefined>
   revocarSesion(sesionHash: string, csrf: string | undefined): Promise<'revocada' | 'ausente' | 'csrf_invalido'>
   limpiarSesiones(): Promise<number>
+}
+
+export interface RepositorioCierresFederados {
+  revocarFederada(evento: Omit<CierreFederado, 'jti'> & { jtiHash: string }): Promise<'aplicado' | 'duplicado' | 'inconsistente'>
 }

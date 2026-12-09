@@ -39,6 +39,7 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${CBC_ID_ADMIN_USER:?define el usuario administrativo sintético}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${CBC_ID_ADMIN_PASSWORD:?define la contraseña administrativa sintética}
       CBC_ID_WEB_ORIGIN: http://127.0.0.1:3001
+      CBC_ID_BACKCHANNEL_URL: http://host.lima.internal:3001/api/v1/identidad/backchannel-logout
       CBC_ID_OIDC_SECRET: ${CBC_ID_OIDC_SECRET:?define el secreto sintético del cliente OIDC}
       CBC_ID_DEMO_PASSWORD: ${CBC_ID_DEMO_PASSWORD:?define la contraseña del usuario ficticio}
     ports:

@@ -1,3 +1,6 @@
+import { crearCierreFederado } from './identidad/aplicacion/cierreFederado.ts'
+import { rutaCierreFederado } from './identidad/http/cierreFederado.ts'
+import { crearValidadorLogout } from './identidad/infraestructura/logoutToken.ts'
 import { crearAplicacion } from './app.ts'
 import { ErrorConfiguracion, leerConfiguracion } from './configuracion.ts'
 import { leerConfiguracionPostgres } from './postgres/configuracion.ts'
@@ -15,10 +18,14 @@ function iniciar() {
   const postgres = leerConfiguracionPostgres(process.env, 'app')
   const pool = crearPoolPostgres(postgres, () => registrarTecnico({ evento: 'error_postgres' }))
   const repositorios = repositoriosIdentidadPostgres(pool)
-  const identidad = configuracionIdentidad && rutasDeIdentidad(configuracionIdentidad, crearIdentidad(
-    crearProveedorOidc(configuracionIdentidad), repositorios, repositorios, repositorios, configuracionIdentidad,
+  const proveedor = configuracionIdentidad && crearProveedorOidc(configuracionIdentidad)
+  const identidad = configuracionIdentidad && proveedor && rutasDeIdentidad(configuracionIdentidad, crearIdentidad(
+    proveedor, repositorios, repositorios, repositorios, configuracionIdentidad,
   ))
-  const app = crearAplicacion(config, registrarTecnico, () => postgresDisponible(pool), identidad)
+  const cierreFederado = configuracionIdentidad?.cierreFederado && proveedor
+    ? rutaCierreFederado(crearCierreFederado(crearValidadorLogout(configuracionIdentidad, proveedor.obtenerJwks), repositorios), registrarTecnico)
+    : undefined
+  const app = crearAplicacion(config, registrarTecnico, () => postgresDisponible(pool), identidad, cierreFederado)
   const servidor = app.listen(config.puerto, config.host, () => {
     registrarTecnico({ evento: 'api_en_escucha', puerto: config.puerto })
   })

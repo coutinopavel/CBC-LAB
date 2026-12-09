@@ -1,10 +1,12 @@
 import { entero, ErrorConfiguracion } from '../configuracion.ts'
+import { identificadorOidc } from './dominio/modelo.ts'
 
 export const rutasIdentidad = {
   inicio: '/api/v1/identidad/inicio',
   retorno: '/api/v1/identidad/retorno',
   actual: '/api/v1/identidad/actual',
   salida: '/api/v1/identidad/salida',
+  cierreFederado: '/api/v1/identidad/backchannel-logout',
 } as const
 
 export interface ConfiguracionIdentidad {
@@ -20,6 +22,7 @@ export interface ConfiguracionIdentidad {
   timeoutSegundos: number
   destinoInicio: string
   destinoSalida: string
+  cierreFederado?: 'sid' | 'sid_o_sujeto'
 }
 
 function local(url: URL) {
@@ -75,10 +78,18 @@ export function leerConfiguracionIdentidad(entorno: NodeJS.ProcessEnv): Configur
     throw new ErrorConfiguracion('CBC_OIDC_ISSUER', 'requiere un nombre de host distinto del de la aplicación.')
   }
 
+  const cierreFederado = entorno.CBC_OIDC_BACKCHANNEL
+  if (cierreFederado !== undefined && cierreFederado !== 'sid' && cierreFederado !== 'sid_o_sujeto') {
+    throw new ErrorConfiguracion('CBC_OIDC_BACKCHANNEL', 'debe ser sid o sid_o_sujeto.')
+  }
+  const cliente = requerido('CBC_OIDC_CLIENT_ID')
+  if (!identificadorOidc(cliente) || emisor.href.length > 512) {
+    throw new ErrorConfiguracion('CBC_OIDC_CLIENT_ID', 'el identificador o emisor excede el contrato de identidad.')
+  }
   const absolutoSegundos = entero(entorno, 'CBC_OIDC_ABSOLUTE_SECONDS', 28800, 60, 28800)
   return {
-    emisor,
-    cliente: requerido('CBC_OIDC_CLIENT_ID'),
+    emisor, cierreFederado,
+    cliente,
     secreto: requerido('CBC_OIDC_CLIENT_SECRET'),
     retorno,
     origen: origenUrl.origin,
