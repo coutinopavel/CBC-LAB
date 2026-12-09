@@ -17,7 +17,8 @@
     "test:api": "npm run test --workspace @cbc-lab/api",
     "start:api": "npm run start --workspace @cbc-lab/api",
     "migrate:api": "npm run migrate --workspace @cbc-lab/api",
-    "test:api:integration": "npm run test:integration --workspace @cbc-lab/api"
+    "test:api:integration": "npm run test:integration --workspace @cbc-lab/api",
+    "test:oidc:integration": "npm run test:oidc:integration --workspace @cbc-lab/api"
   },
   "dependencies": {
     "lucide-react": "^1.77.0",

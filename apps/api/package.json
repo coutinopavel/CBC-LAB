@@ -14,10 +14,12 @@
     "test": "node --test test/*.test.ts",
     "start": "node --env-file-if-exists=.env dist/server.js",
     "migrate": "node --env-file-if-exists=.env.migraciones scripts/migrar.ts",
-    "test:integration": "node --test test/*.integracion.ts"
+    "test:integration": "node --test test/*.integracion.ts",
+    "test:oidc:integration": "node --test test/identidad.keycloak.ts"
   },
   "dependencies": {
     "express": "5.3.0",
+    "openid-client": "6.9.1",
     "pg": "8.23.1"
   },
   "devDependencies": {

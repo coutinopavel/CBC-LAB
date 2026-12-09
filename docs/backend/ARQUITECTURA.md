@@ -1,6 +1,6 @@
 # Arquitectura propuesta del backend de CBC-LAB
 
-**Estado** Dirección aprobada de monolito modular con Node.js, Express, TypeScript y PostgreSQL. La Fase 2.0.0 incorporó la [fundación local](FUNDACION.md). La Fase 2.0.1 integra [PostgreSQL técnico](POSTGRESQL.md) en el arranque de la API. La Fase 2.0.2 incorpora el [dominio organizacional](ORGANIZACION.md) con consumo interno. La Fase 2.0.3.0 definió el [límite de identidad autenticada](IDENTIDAD.md). La Fase 2.0.3.1-A prepara [Keycloak y su base aislada](KEYCLOAK_LOCAL.md) sin integrarlos en Express. Las capas y contratos operativos siguientes orientan implementaciones posteriores.
+**Estado** Dirección aprobada de monolito modular con Node.js, Express, TypeScript y PostgreSQL. La Fase 2.0.0 incorporó la [fundación local](FUNDACION.md). La Fase 2.0.1 integra [PostgreSQL técnico](POSTGRESQL.md) en el arranque de la API. La Fase 2.0.2 incorpora el [dominio organizacional](ORGANIZACION.md) con consumo interno. La Fase 2.0.3.0 definió el [límite de identidad autenticada](IDENTIDAD.md). La Fase 2.0.3.1-A prepara [Keycloak y su base aislada](KEYCLOAK_LOCAL.md). La Fase 2.0.3.1-B conecta el proveedor a Express y guarda vínculos y sesiones en la base del core con un módulo de [identidad](IDENTIDAD.md). Las capas y contratos operativos siguientes orientan implementaciones posteriores.
 
 ## Arquitectura y dependencias
 
@@ -29,7 +29,7 @@ El navegador conserva su renderer y validación para retroalimentación inmediat
 | Módulo propuesto | Datos y operaciones propias | Dependencias permitidas |
 | --- | --- | --- |
 | Organización | Laboratorios, áreas, usuarios internos, asignaciones y estados administrativos. | Dominio puro. Casos internos mediante puertos de persistencia. |
-| Identidad y acceso | Identidad autenticada, sesiones, roles, permisos y política de acceso. | Vincula la identidad autenticada a un usuario interno y consulta Organización a través de sus contratos. |
+| Identidad y acceso | Identidad federada y sesiones en 2.0.3.1-B. Políticas de acceso en una fase posterior. | El adaptador verifica OIDC y el vínculo mediante las referencias y el estado del usuario interno. El dominio desconoce Express, PostgreSQL y el proveedor. |
 | Equipos | Identidad, sede y área del equipo. | Referencias de Organización. |
 | Plantillas | Identidad estable, publicación y consulta de versiones. | Organización y políticas de acceso para disponibilidad. |
 | Registros y folios | Borrador, estado, revisiones y eventual asignación de folio. | Versiones de Plantillas, ámbito de Organización y política de Identidad. |

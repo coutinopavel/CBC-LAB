@@ -7,6 +7,10 @@ const problemas = {
   ruta_no_encontrada: { estado: 404, titulo: 'Ruta no encontrada', detalle: 'La ruta solicitada no está disponible.' },
   cuerpo_demasiado_grande: { estado: 413, titulo: 'Cuerpo demasiado grande', detalle: 'El cuerpo supera el límite permitido.' },
   formato_no_admitido: { estado: 415, titulo: 'Formato no admitido', detalle: 'Envía JSON sin compresión en UTF-8.' },
+  solicitud_identidad_invalida: { estado: 400, titulo: 'Inicio de sesión inválido', detalle: 'Vuelve a iniciar el proceso de autenticación.' },
+  autenticacion_requerida: { estado: 401, titulo: 'Autenticación requerida', detalle: 'Inicia sesión para continuar.' },
+  solicitud_no_permitida: { estado: 403, titulo: 'Solicitud no permitida', detalle: 'No se pudo verificar el origen o la solicitud.' },
+  identidad_no_disponible: { estado: 503, titulo: 'Identidad no disponible', detalle: 'Inténtalo de nuevo más tarde.' },
   error_interno: { estado: 500, titulo: 'Error interno', detalle: 'No se pudo completar la solicitud.' },
 } as const
 

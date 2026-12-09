@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { performance } from 'node:perf_hooks'
 import express from 'express'
+import type { Router } from 'express'
 import type { ConfiguracionApi } from './configuracion.ts'
 import { manejarErrores, ProblemaHttp } from './problemas.ts'
 import { registrarTecnico } from './registroTecnico.ts'
@@ -10,6 +11,7 @@ export function crearAplicacion(
   configuracion: Pick<ConfiguracionApi, 'limiteJsonBytes'>,
   registrar: Registrar = registrarTecnico,
   comprobarDisponibilidad: () => Promise<boolean> = async () => false,
+  rutasIdentidad?: Router,
 ) {
   const app = express()
   app.disable('x-powered-by')
@@ -60,6 +62,8 @@ export function crearAplicacion(
       estado: disponible ? 'ok' : 'no_disponible',
     })
   })
+
+  if (rutasIdentidad) app.use(rutasIdentidad)
 
   app.use((_solicitud, _respuesta, siguiente) => {
     siguiente(new ProblemaHttp('ruta_no_encontrada'))

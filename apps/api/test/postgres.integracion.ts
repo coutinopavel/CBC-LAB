@@ -78,12 +78,13 @@ test('acota la espera de readiness al saturar el pool y recupera al liberar', as
 
 test('ejecuta migraciones y comprueba su registro y reaplicación idempotente', async () => {
   const pendientes = await aplicarMigraciones(migraciones)
-  assert.ok(pendientes >= 0 && pendientes <= 2)
+  assert.ok(pendientes >= 0 && pendientes <= 3)
   assert.equal(await aplicarMigraciones(migraciones), 0)
   const registro = await migraciones.query('SELECT name FROM cbc_infra.migraciones ORDER BY id')
   assert.deepEqual(registro.rows, [
     { name: '202612080001_infraestructura' },
     { name: '202612080002_organizacion' },
+    { name: '202612090001_identidad' },
   ])
   const version = await app.query('SELECT version FROM cbc_infra.version_infraestructura')
   assert.deepEqual(version.rows, [{ version: 1 }])

@@ -3,12 +3,22 @@ import { ErrorConfiguracion, leerConfiguracion } from './configuracion.ts'
 import { leerConfiguracionPostgres } from './postgres/configuracion.ts'
 import { crearPoolPostgres, postgresDisponible } from './postgres/pool.ts'
 import { registrarTecnico } from './registroTecnico.ts'
+import { crearIdentidad } from './identidad/aplicacion/identidad.ts'
+import { leerConfiguracionIdentidad } from './identidad/configuracion.ts'
+import { rutasDeIdentidad } from './identidad/http/rutas.ts'
+import { crearProveedorOidc } from './identidad/infraestructura/oidc.ts'
+import { repositoriosIdentidadPostgres } from './identidad/infraestructura/postgres.ts'
 
 function iniciar() {
   const config = leerConfiguracion(process.env)
+  const configuracionIdentidad = leerConfiguracionIdentidad(process.env)
   const postgres = leerConfiguracionPostgres(process.env, 'app')
   const pool = crearPoolPostgres(postgres, () => registrarTecnico({ evento: 'error_postgres' }))
-  const app = crearAplicacion(config, registrarTecnico, () => postgresDisponible(pool))
+  const repositorios = repositoriosIdentidadPostgres(pool)
+  const identidad = configuracionIdentidad && rutasDeIdentidad(configuracionIdentidad, crearIdentidad(
+    crearProveedorOidc(configuracionIdentidad), repositorios, repositorios, repositorios, configuracionIdentidad,
+  ))
+  const app = crearAplicacion(config, registrarTecnico, () => postgresDisponible(pool), identidad)
   const servidor = app.listen(config.puerto, config.host, () => {
     registrarTecnico({ evento: 'api_en_escucha', puerto: config.puerto })
   })
