@@ -1,6 +1,6 @@
 # Arquitectura propuesta del backend de CBC-LAB
 
-**Estado** Dirección aprobada de monolito modular con Node.js, Express, TypeScript y PostgreSQL. La Fase 2.0.0 incorporó la [fundación local](FUNDACION.md). La Fase 2.0.1 integra [PostgreSQL técnico](POSTGRESQL.md) en el arranque de la API. La Fase 2.0.2 incorpora el [dominio organizacional](ORGANIZACION.md) con consumo interno. La Fase 2.0.3.0 propone el [límite de identidad autenticada](IDENTIDAD.md). Las capas y contratos operativos siguientes orientan implementaciones posteriores.
+**Estado** Dirección aprobada de monolito modular con Node.js, Express, TypeScript y PostgreSQL. La Fase 2.0.0 incorporó la [fundación local](FUNDACION.md). La Fase 2.0.1 integra [PostgreSQL técnico](POSTGRESQL.md) en el arranque de la API. La Fase 2.0.2 incorpora el [dominio organizacional](ORGANIZACION.md) con consumo interno. La Fase 2.0.3.0 definió el [límite de identidad autenticada](IDENTIDAD.md). La Fase 2.0.3.1-A prepara [Keycloak y su base aislada](KEYCLOAK_LOCAL.md) sin integrarlos en Express. Las capas y contratos operativos siguientes orientan implementaciones posteriores.
 
 ## Arquitectura y dependencias
 

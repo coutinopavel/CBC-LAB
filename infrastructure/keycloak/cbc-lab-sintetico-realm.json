@@ -1,0 +1,54 @@
+{
+  "realm": "cbc-lab-sintetico",
+  "displayName": "CBC-LAB · Identidad sintética",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "loginWithEmailAllowed": false,
+  "rememberMe": false,
+  "bruteForceProtected": true,
+  "clients": [
+    {
+      "clientId": "cbc-lab-web-local",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${CBC_ID_OIDC_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false,
+      "redirectUris": ["${CBC_ID_WEB_ORIGIN}/api/v1/identidad/retorno"],
+      "webOrigins": ["${CBC_ID_WEB_ORIGIN}"],
+      "defaultClientScopes": ["basic"],
+      "optionalClientScopes": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "standard.token.exchange.enabled": "false",
+        "use.refresh.tokens": "false"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "usuario-sintetico",
+      "enabled": true,
+      "firstName": "Usuario",
+      "lastName": "Sintético",
+      "email": "usuario-sintetico@example.invalid",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${CBC_ID_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

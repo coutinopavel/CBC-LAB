@@ -1,0 +1,70 @@
+name: cbc-lab-identidad-dev
+
+services:
+  postgres-identidad:
+    image: postgres:18.7-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
+    environment:
+      POSTGRES_DB: cbc_keycloak
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_PASSWORD: ${CBC_ID_PG_ADMIN_PASSWORD:?define la contraseña administrativa sintética de PostgreSQL}
+      CBC_ID_PG_PASSWORD: ${CBC_ID_PG_PASSWORD:?define la contraseña sintética del rol de Keycloak}
+    command: [postgres, -c, log_min_error_statement=panic]
+    volumes:
+      - ./inicializar.sql:/docker-entrypoint-initdb.d/010-identidad.sql:ro
+      - datos-identidad:/var/lib/postgresql
+    networks: [base-identidad]
+    healthcheck:
+      test: [CMD, pg_isready, -q, -h, 127.0.0.1, -U, cbc_keycloak, -d, cbc_keycloak]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2-3@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
+    command: [start-dev, --import-realm]
+    depends_on:
+      postgres-identidad:
+        condition: service_healthy
+    environment:
+      KC_HOSTNAME: http://127.0.0.1:18080
+      KC_HOSTNAME_STRICT: "true"
+      KC_DB: postgres
+      KC_DB_URL_HOST: postgres-identidad
+      KC_DB_URL_DATABASE: cbc_keycloak
+      KC_DB_SCHEMA: keycloak
+      KC_DB_USERNAME: cbc_keycloak
+      KC_DB_PASSWORD: ${CBC_ID_PG_PASSWORD:?define la contraseña sintética del rol de Keycloak}
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${CBC_ID_ADMIN_USER:?define el usuario administrativo sintético}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${CBC_ID_ADMIN_PASSWORD:?define la contraseña administrativa sintética}
+      CBC_ID_WEB_ORIGIN: http://127.0.0.1:3001
+      CBC_ID_OIDC_SECRET: ${CBC_ID_OIDC_SECRET:?define el secreto sintético del cliente OIDC}
+      CBC_ID_DEMO_PASSWORD: ${CBC_ID_DEMO_PASSWORD:?define la contraseña del usuario ficticio}
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - ./cbc-lab-sintetico-realm.json:/opt/keycloak/data/import/cbc-lab-sintetico-realm.json:ro
+    networks: [web-identidad, base-identidad]
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/9000
+          printf 'HEAD /health/ready HTTP/1.0\r\n\r\n' >&3
+          read -r protocolo estado resto <&3
+          test "$$estado" = 200
+      interval: 5s
+      timeout: 3s
+      start_period: 45s
+      retries: 24
+
+networks:
+  web-identidad: {}
+  base-identidad:
+    internal: true
+
+volumes:
+  datos-identidad:

@@ -1,6 +1,6 @@
 # Arquitectura propuesta de identidad y sesiones
 
-**Estado** Diseño de la Fase 2.0.3.0, pendiente de selección y autorización. La alternativa principal es Keycloak con OIDC, condicionada a sostener su operación. Auth0 es el respaldo administrado. [Evaluación de proveedores](PROVEEDORES_DE_IDENTIDAD.md)
+**Estado** Diseño aprobado de la Fase 2.0.3.0. Se seleccionó Keycloak con OIDC como dirección principal condicionada y Auth0 como respaldo. La Fase 2.0.3.1-A cubre la infraestructura local. La implementación en Express requiere autorización de 2.0.3.1-B. [Evaluación de proveedores](PROVEEDORES_DE_IDENTIDAD.md) · [Infraestructura local](KEYCLOAK_LOCAL.md)
 
 ## Responsabilidades y límites
 
@@ -82,4 +82,4 @@ Todos quedan sujetos a la aprobación de 2.0.3.1. CBC-LAB conserva su convenció
 
 Para llamadas API usar `application/problem+json` con códigos técnicos estables y correlación. Códigos candidatos `solicitud_identidad_invalida` (400), `autenticacion_requerida` (401), `solicitud_no_permitida` (403 por CSRF) e `identidad_no_disponible` (503). En la navegación del callback, mostrar mensaje genérico por la misma condición sin incluir parámetros originales, nombres, emisor, tokens o detalles internos. Limitar intentos con `429` donde corresponda. La autorización de negocio y sus respuestas quedan para 2.0.4. [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html)
 
-[Modelo de amenazas y aceptación](AMENAZAS_IDENTIDAD.md) · [Plan de implementación propuesto](../reports/FASE_2_0_3_0.md#propuesta-para-la-fase-2031)
+[Modelo de amenazas y aceptación](AMENAZAS_IDENTIDAD.md) · [Propuesta de integración en Express](../reports/FASE_2_0_3_1_A.md#propuesta-para-la-fase-2031-b)
