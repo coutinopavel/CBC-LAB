@@ -39,3 +39,7 @@ Diseño documental entregado para revisión. La arquitectura propuesta combina r
 ## Fase 2.0.4.0-R
 
 La revisión de la beta documenta ocho puestos confirmados y treinta perfiles candidatos. Chofer de entregas corresponde únicamente a Periférico e ITESO. La extensión relacional de puestos se propone como dependencia de las concesiones por área u ocupación. La autoridad exclusiva de administración corresponde al superusuario y queda bloqueada para operación hasta validar auditoría persistente. El diseño revisado incluye el modelo físico candidato, las reglas de vigencia y la frontera de revocación. Se cierra como especificación documental. La implementación espera autorización. [Informe](reports/FASE_2_0_4_0_R.md)
+
+## Fases 2.0.4.1, 2.0.4.1-R y cierre 2.0.4.1-C
+
+La persistencia de autorización multi-sede y su corrección ascendente pasaron validación independiente con ocho migraciones, 139 casos de prueba individuales y 149 resultados del runner. La vista de concesiones registra elegibilidad. El evaluador y la administración operativa permanecen pendientes. El desarrollo de 2.0.4.2 requiere autorización expresa y la publicación remota sigue bloqueada. [Informe de cierre](reports/FASE_2_0_4_1_C.md)

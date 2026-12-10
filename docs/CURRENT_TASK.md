@@ -1,11 +1,5 @@
-# Fase 2.0.4.0-R · Cierre de diseño de autorización para la beta
+# Fase 2.0.4.1-C · Cierre de persistencia de autorización
 
-| Ámbito | Estado |
-| --- | --- |
-| Base | Autenticación aprobada para desarrollo sintético local ARM64. La revisión toma el diseño de 2.0.4.0 como antecedente. |
-| Alcance autorizado | Consolidación documental del diseño, catálogo laboral, superusuario, modelo físico candidato, ciclo de permisos, concurrencia, aislamiento y dependencia de auditoría. |
-| Estatus | Diseño consolidable. La implementación de 2.0.4.1 requiere aprobación y autorización expresas. [Informe](reports/FASE_2_0_4_0_R.md) |
-| Límites de beta | Los casos de administración previos a auditoría solo usan fixtures sintéticos. La logística geográfica y Uber Direct quedan fuera de la beta. |
-| Publicación remota | Bloqueada. |
+Alcance autorizado y verificado en esta fase. Reproducción, integración local y validación de la persistencia de 2.0.4.1 y de su corrección 2.0.4.1-R, seguidas de una consolidación local condicionada. [Informe de cierre](reports/FASE_2_0_4_1_C.md)
 
-La autorización de esta fase se limita al diseño y a su commit documental. No habilita administración operativa, migraciones, tablas, endpoints, middleware ni interfaz administrativa.
+La habilitación administrativa sigue condicionada a autoridad del actor y auditoría persistente. La Fase 2.0.4.2 queda pendiente de autorización expresa. La publicación remota continúa bloqueada.

@@ -18,6 +18,7 @@
 | Cierre de autenticación en ARM64 | Aprobado para desarrollo sintético local. Producción, datos reales y publicación requieren decisiones separadas. [Informe de D](reports/FASE_2_0_3_2_D.md) |
 | Administración de accesos en beta | El superusuario de aplicación es la única autoridad administrativa. Los puestos se configuran como datos, sin asignar permisos por su nombre. Activación operativa condicionada a auditoría persistente. [Revisión](reports/FASE_2_0_4_0_R.md) |
 | Arquitectura de autorización en beta | RBAC de ámbito organizacional, guardas tipadas, evaluador en backend y repositorios con ámbito obligatorio. Concesiones vigentes por sede o área, UUID interno y denegación por defecto. Logística geográfica y Uber Direct quedan fuera de la beta. [Cierre](reports/FASE_2_0_4_0_R.md) |
+| Persistencia interna de autorización | El candidato de 2.0.4.1 y 2.0.4.1-R conserva integridad por sede, catálogo y política versionados, vigencia prospectiva y revisiones por concesión. La corrección se aplica de forma ascendente. [Cierre](reports/FASE_2_0_4_1_C.md) |
 
 ## Pendientes o propuestas
 
@@ -34,3 +35,4 @@
 | Extensión organizacional y autoridad reservada | Se propone catálogo relacional de puestos y ocupaciones por ámbito, designación administrativa separada de roles editables, alta inicial, recuperación y protección de la última autoridad. Diseño físico y habilitación pendientes. [Informe](reports/FASE_2_0_4_0_R.md) |
 | HTTPS para un despliegue | El candidato de C conserva un origen de aplicación, un origen Keycloak y un receptor TLS dedicado dentro de una red privada. El truststore del banco conoce su CA sintética. Perímetro, HSTS y renovación de despliegue quedan pendientes. [Informe de C](reports/FASE_2_0_3_2_C.md) |
 | Puntos de restauración y publicación | El punto `50ff237` consolida 1.3.2 localmente. El punto `26d2199` consolida 2.0.0 localmente. El punto `b3e491f` consolida 2.0.1 localmente. El punto `8ad2768` consolida 2.0.2 localmente. Los cambios de 2.0.3.0 permanecen en el árbol de trabajo. [Informe](reports/FASE_2_0_3_0.md) |
+| Administración de permisos de la beta | Separar `cbc_app`, `cbc_aut_admin` provisional y `cbc_migraciones` dentro del monolito. En los futuros casos administrativos, rechazar concesiones retroactivas, conservar revisiones e incluir autoridad de actor, revisión esperada y auditoría atómica. Su implementación requiere autorización. [Administración](backend/ADMINISTRACION_DE_PERMISOS.md) |

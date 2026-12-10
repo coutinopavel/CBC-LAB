@@ -1,3 +1,4 @@
+import { registrarPruebasAutorizacion, registrarPruebasAutorizacionRevision } from './autorizacion.postgres.ts'
 import { registrarPruebasCierreFederado } from './cierreFederado.postgres.ts'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
@@ -18,6 +19,7 @@ const configMigraciones = leerConfiguracionPostgres(variables, 'migraciones')
 const silencio = () => {}
 const app = crearPoolPostgres(configApp, silencio)
 const migraciones = crearPoolPostgres(configMigraciones, silencio)
+const migracionesConcurrentes = crearPoolPostgres({ ...configMigraciones, max: 2 }, silencio)
 const appCierres = crearPoolPostgres({ ...configApp, max: 4 }, silencio)
 
 async function destino(pool: Pool) {
@@ -34,7 +36,7 @@ before(async () => {
 })
 
 after(async () => {
-  await Promise.all([app.end(), migraciones.end(), appCierres.end()])
+  await Promise.all([app.end(), migraciones.end(), appCierres.end(), migracionesConcurrentes.end()])
 })
 
 test('conecta por TCP a PostgreSQL 18 y conserva parámetros como valores literales', async () => {
@@ -80,7 +82,7 @@ test('acota la espera de readiness al saturar el pool y recupera al liberar', as
 
 test('ejecuta migraciones y comprueba su registro y reaplicación idempotente', async () => {
   const pendientes = await aplicarMigraciones(migraciones)
-  assert.ok(pendientes >= 0 && pendientes <= 4)
+  assert.ok(pendientes >= 0 && pendientes <= 8)
   assert.equal(await aplicarMigraciones(migraciones), 0)
   const registro = await migraciones.query('SELECT name FROM cbc_infra.migraciones ORDER BY id')
   assert.deepEqual(registro.rows, [
@@ -88,6 +90,10 @@ test('ejecuta migraciones y comprueba su registro y reaplicación idempotente', 
     { name: '202612080002_organizacion' },
     { name: '202612090001_identidad' },
     { name: '202612090002_cierre_federado' },
+    { name: '202612090003_organizacion_autorizacion' },
+    { name: '202612090004_catalogo_autorizacion' },
+    { name: '202612090005_concesiones_autorizacion' },
+    { name: '202612100001_autorizacion_vigencia_disponibilidad' },
   ])
   const version = await app.query('SELECT version FROM cbc_infra.version_infraestructura')
   assert.deepEqual(version.rows, [{ version: 1 }])
@@ -152,3 +158,7 @@ test('descarta una conexión perdida aun cuando falla ROLLBACK', async (contexto
 registrarPruebasOrganizacion(app, migraciones)
 
 registrarPruebasCierreFederado(appCierres, migraciones)
+
+registrarPruebasAutorizacion(appCierres, migraciones)
+
+registrarPruebasAutorizacionRevision(appCierres, migracionesConcurrentes)

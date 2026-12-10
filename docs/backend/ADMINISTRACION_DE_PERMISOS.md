@@ -42,3 +42,28 @@ El panel en español se integraría en **Administración** del catálogo actual 
 La administración operativa de permisos queda bloqueada hasta disponer de auditoría persistente y verificar sus controles. En las fases previas, los incrementos de administración se limitan a casos de uso internos, fixtures y pruebas sintéticas. No se expondrán panel ni endpoints operativos. Esta condición aplica también a flujos alternos que puedan cambiar concesiones, políticas o la autoridad administrativa.
 
 Cada mutación habilitada deberá registrar UUID del actor administrativo, usuario, rol u otro objeto afectado, acción, estados anterior y posterior, laboratorio y área cuando correspondan, motivo, fecha y hora de servidor, referencia de política e identificador de correlación. La proyección excluirá credenciales, tokens, cookies y datos ajenos al cambio. Se propone guardar la evidencia y efectuar la mutación en la misma frontera transaccional, con reversión si la evidencia requerida falla. El historial de versiones facilita reproducir el estado y el evento administrativo acredita quién lo cambió, cuándo y por qué. [Diseño de auditoría](SEGURIDAD_Y_AUDITORIA.md#evento-de-auditoría)
+
+## Frontera técnica revisada en 2.0.4.1-R
+
+Las funciones actuales protegen integridad de datos pero carecen de una prueba de autoridad de actor. El adaptador está consumido por pruebas y no se monta en el API o la interfaz. El runtime puede ejecutar las primitivas de catálogo, política y concesiones y carece de privilegios directos para editar el historial o la designación reservada. La auditoría funcional y la autoridad verificada siguen siendo condiciones para habilitar administración.
+
+| Alternativa propuesta | Ventaja y costo |
+| --- | --- |
+| Runtime ordinario y rol administrativo limitado `cbc_aut_admin` | Acota el alcance de una credencial ordinaria y permite otorgar las mutaciones al adaptador privilegiado. Requiere pool y credencial separados, custodia, rotación y pruebas de asignación de privilegios. En el mismo proceso, comprometer la composición puede afectar ambos pools |
+| Casos de uso internos y privilegios mínimos en un runtime | Reduce complejidad y centraliza actor, guardas y auditoría en TypeScript. El límite interno es verificable en llamadas normales, pero comparte poder SQL si se compromete el runtime o aparece otro consumidor de la conexión |
+
+Propuesta para revisión: evaluar un rol separado al diseñar el adaptador administrativo, con guardas internas transaccionales en ambas variantes. El rol técnico nunca acredita la autoridad del actor. La separación de credenciales, su despliegue y la habilitación operativa requieren aprobación específica. [Revisión de ACL y dependencias](../reports/FASE_2_0_4_1_R.md)
+
+## Arquitectura objetivo propuesta para la beta
+
+| Rol técnico | Alcance propuesto |
+| --- | --- |
+| `cbc_app` | Runtime ordinario. Consulta de autorización y operaciones ordinarias expresamente permitidas. Las escrituras administrativas de roles, políticas y concesiones salen de esta credencial al incorporar el adaptador administrativo |
+| `cbc_aut_admin` (provisional) | Credencial del futuro adaptador administrativo. Solo escrituras administrativas expresamente autorizadas, con privilegios mínimos, sin facultades generales de administración PostgreSQL ni acceso de usuarios finales |
+| `cbc_migraciones` | Evolución del esquema, migraciones y gestión técnica de los objetos y privilegios autorizados |
+
+Las tres responsabilidades quedan en el monolito modular. Esta fase solo documenta el diseño y conserva las ACL vigentes, que todavía permiten al runtime invocar primitivas internas. La credencial técnica no certifica quién autorizó la operación. Las futuras mutaciones exigirán UUID autenticado, designación vigente de superusuario CBC-LAB, autoridad, revisión esperada, ámbito, motivo y auditoría persistente en la misma transacción que el cambio. Editar roles ordinarios no confiere una designación reservada. La administración operativa permanece bloqueada hasta validar auditoría y comprobación de autoridad.
+
+### Fechas propuestas para administración ordinaria
+
+Se permiten concesiones inmediatas y futuras, expiración programada, revocación inmediata y ratificación explícita. Se rechazan concesiones retroactivas y se prohíbe alterar revisiones históricas. El instante del cambio provendrá del backend confiable o PostgreSQL. El calendario programado, el instante de registro, la elegibilidad y la decisión efectiva tienen significados independientes. Registrar una revisión nunca produce autorización retrospectiva. Esta regla deberá implementarse y probarse antes de habilitar los casos administrativos. [Cierre de persistencia](../reports/FASE_2_0_4_1_C.md)

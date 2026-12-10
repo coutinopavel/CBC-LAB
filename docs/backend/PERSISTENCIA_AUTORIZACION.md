@@ -98,3 +98,25 @@ Esta matriz especifica pruebas futuras con PostgreSQL real en un clúster sinté
 | Privilegios, bootstrap y custodia | Runtime sin DDL y sin modificación prospectiva de la autoridad reservada por el catálogo. Fixtures sintéticos sin claves predeterminadas. Sin rutas públicas, interfaz ni administración operativa. |
 
 Son imprescindibles la integridad por sede, adscripción verificable, vigencia, relación rol–permiso versionada, concesiones explícitas, privilegios de base acotados y casos de concurrencia. Pueden diferirse RLS, exclusiones con extensiones si el protocolo transaccional satisface el alcance, políticas por sede, herencia, cachés, lenguajes dinámicos, ámbitos institucionales y el panel. Validar rendimiento de índices, contención, revisión de elegibilidad al desactivar o reactivar, semántica de recursos compartidos, disposición de datos al restaurar y seguridad de la autoridad administrativa antes de uso real.
+
+## Implementación de persistencia 2.0.4.1
+
+El alcance implementado consta de tres migraciones ascendentes. La extensión organizacional añade puestos, disponibilidad, adscripciones, ocupaciones y generaciones de elegibilidad sin cambiar las claves de usuarios, laboratorios, áreas ni asignaciones existentes. El catálogo y la política guardan instantáneas inmutables para el runtime. La concesión conserva un ámbito estable, revisiones y un puntero transaccional. La disponibilidad confirmada de puestos por sede y las designaciones reservadas solo admiten aprovisionamiento sintético mediante el rol migrador en esta fase. [Implementación y evidencias](../reports/FASE_2_0_4_1.md)
+
+Para concesiones se eligió la coordinación por fila de asignación con comprobación de intervalos en PostgreSQL. El runtime no puede escribir directamente en concesiones, revisiones ni punteros de política. Las primitivas internas de escritura usan funciones con propietario técnico, búsqueda de nombres limitada y permisos explícitos. Las referencias a versión de guardas e implementación se cotejan al activar una política, sin cargar código ejecutable ni evaluar guardas. El historial de revisiones es infraestructura de persistencia y no constituye auditoría funcional.
+
+La consulta de concesiones devuelve candidatas vigentes por usuario y laboratorio, con ámbito y revisión. Comprueba tiempo, estado y generaciones e ignora permisos derivados de puestos. La consulta no resuelve capacidades de políticas ni autoriza recursos de negocio. Las pruebas de escritor concurrente se limitan a concesiones, dependencias y activaciones dentro del módulo. El evaluador y la frontera transaccional con escrituras de negocio corresponden a 2.0.4.2 y 2.0.4.3.
+
+## Corrección candidata de 2.0.4.1-R
+
+La migración ascendente `202612100001_autorizacion_vigencia_disponibilidad.js` preserva las siete anteriores y las revisiones almacenadas. Distingue calendario programado, estado, fecha de revisión y elegibilidad. La ventana que se compara para solapamiento solo considera el tramo prospectivo de revisiones activas elegibles. Ratificar conserva el calendario, con efecto acotado a una nueva revisión. Una suspensión seguida de revocación no ocupa de nuevo su período histórico. Se admiten fechas pasadas como metadato sin vigencia retroactiva. Su tratamiento institucional y el alcance de evidencia histórica requieren decisión posterior.
+
+Para puestos de distribución confirmada se toma también la fila de disponibilidad de la sede y se incluye su generación en la elegibilidad de la concesión cuando depende explícitamente de una ocupación. Retirar y restablecer disponibilidad exige cambiar estado sin destruir la identidad de fila. Se preserva la generación inicial de revisiones anteriores; después de un retiro, volver a estado activo requiere ratificación. Las concesiones independientes conservan su elegibilidad. Se mantiene la distribución confirmada de chofer de entregas cuando se autorice su carga.
+
+La vista sigue representando elegibilidad de concesiones. El futuro evaluador debe consumir el UUID interno autenticado, política común activa compatible, acción soportada y ámbito real del recurso, y reevaluar generaciones y revocación sin mezclar sedes. [Resultados de concurrencia y contrato](../reports/FASE_2_0_4_1_R.md)
+
+## Alcance confirmado en el cierre 2.0.4.1-C
+
+El candidato pasó regresión sobre PostgreSQL y Keycloak reales, instalación limpia y actualización de cuatro a siete a ocho migraciones. La transacción de persistencia usa `READ COMMITTED` y bloqueos explícitos; un nuevo nivel de aislamiento o coordinación con escrituras de negocio requiere validación propia. La vista sigue representando elegibilidad y el evaluador deberá cotejar también política común activa y compatible, actor autenticado, capacidad soportada y ámbito real.
+
+Las fechas programadas se mantienen en el historial. La vigencia operativa no puede empezar antes de la revisión registrada y visible. Para los casos administrativos futuros se propone rechazar altas retroactivas como regla de aplicación, sin alterar los contratos ni las revisiones existentes. [Alcance y pruebas](../reports/FASE_2_0_4_1_C.md)
