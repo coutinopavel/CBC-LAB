@@ -1,12 +1,11 @@
-# Fase 2.0.3.2-D · Cierre integral de autenticación
+# Fase 2.0.4.0-R · Cierre de diseño de autorización para la beta
 
 | Ámbito | Estado |
 | --- | --- |
-| Base de trabajo | Fase C aprobada para Linux ARM64 y consolidada en `d3e2b229d66a6468150cc036b6364d9eb6f0bae0`. |
-| Alcance autorizado | Inventario efectivo, contrato, amenazas, política y operación de sesiones, matriz de preproducción, regresión local y propuesta de integración de autorización. |
-| Criterios comprobados | Copia limpia y árbol principal validados. Se documentaron riesgos de revocación, TLS y requisitos para producción. [Informe de D](reports/FASE_2_0_3_2_D.md) |
-| Consolidación local | Cierre técnico aprobado y consolidado para desarrollo sintético local ARM64. |
+| Base | Autenticación aprobada para desarrollo sintético local ARM64. La revisión toma el diseño de 2.0.4.0 como antecedente. |
+| Alcance autorizado | Consolidación documental del diseño, catálogo laboral, superusuario, modelo físico candidato, ciclo de permisos, concurrencia, aislamiento y dependencia de auditoría. |
+| Estatus | Diseño consolidable. La implementación de 2.0.4.1 requiere aprobación y autorización expresas. [Informe](reports/FASE_2_0_4_0_R.md) |
+| Límites de beta | Los casos de administración previos a auditoría solo usan fixtures sintéticos. La logística geográfica y Uber Direct quedan fuera de la beta. |
 | Publicación remota | Bloqueada. |
-| Continuidad | El diseño de autorización seguirá bajo la autorización independiente de 2.0.4.0. |
 
-El alcance conserva la política de sesiones y el frontend demostrativo. Las asignaciones organizacionales siguen fuera de un sistema de permisos efectivos. [Contrato](backend/IDENTIDAD.md) · [Propuesta](backend/SEGURIDAD_Y_AUDITORIA.md#contrato-de-integración-propuesto-para-204)
+La autorización de esta fase se limita al diseño y a su commit documental. No habilita administración operativa, migraciones, tablas, endpoints, middleware ni interfaz administrativa.

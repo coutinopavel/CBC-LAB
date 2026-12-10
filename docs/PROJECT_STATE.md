@@ -31,3 +31,11 @@ Chromium, Keycloak, Express y PostgreSQL se validaron con HTTPS en Linux ARM64. 
 ## Fase 2.0.3.2-D
 
 El cierre técnico local repitió la aplicación, PostgreSQL, Keycloak y el banco HTTPS en ARM64. El contexto autenticado queda documentado con el UUID interno como actor estable. La revocación depende de la entrega efectiva o de un control local y continúa con expiración acotada. La autorización por sede, la auditoría y un entorno apto para información real siguen pendientes. El cierre de D se aprobó y consolidó para desarrollo sintético local en ARM64. AMD64 nativo, CI remoto y preproducción siguen pendientes. [Informe](reports/FASE_2_0_3_2_D.md)
+
+## Fase 2.0.4.0
+
+Diseño documental entregado para revisión. La arquitectura propuesta combina roles con ámbitos organizacionales y guardas contextuales en el servidor. El UUID autenticado sigue siendo el actor estable. La pertenencia organizacional y el selector de sede aún carecen de efecto sobre permisos. La implementación de autorización y todas sus subfases requieren aprobación expresa. [Informe](reports/FASE_2_0_4_0.md)
+
+## Fase 2.0.4.0-R
+
+La revisión de la beta documenta ocho puestos confirmados y treinta perfiles candidatos. Chofer de entregas corresponde únicamente a Periférico e ITESO. La extensión relacional de puestos se propone como dependencia de las concesiones por área u ocupación. La autoridad exclusiva de administración corresponde al superusuario y queda bloqueada para operación hasta validar auditoría persistente. El diseño revisado incluye el modelo físico candidato, las reglas de vigencia y la frontera de revocación. Se cierra como especificación documental. La implementación espera autorización. [Informe](reports/FASE_2_0_4_0_R.md)

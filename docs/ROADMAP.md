@@ -20,8 +20,15 @@
 | 2.0.3.2 · Validación de seguridad de autenticación | Propuesta | Validar federación, sesión, bajas, recuperación, revocación y seguridad del despliegue. | Implementación verificada y plan de pruebas aprobado. [Amenazas](backend/AMENAZAS_IDENTIDAD.md). |
 | 2.0.3.2-C · Validación HTTPS con navegador | Verificada en Linux ARM64 | TLS saliente, reinicio de Keycloak y pruebas automatizadas con Chromium real. | AMD64 nativo queda pendiente. [Informe de C](reports/FASE_2_0_3_2_C.md) |
 | 2.0.3.2-D · Cierre de autenticación | Cierre técnico aprobado y consolidado localmente para ARM64 | Contrato efectivo, amenazas, operación, preproducción y propuesta de autorización. | [Informe](reports/FASE_2_0_3_2_D.md). Publicación bloqueada. |
-| 2.0.4 · Autorización | Propuesta, pendiente de autorización | Evaluar por actor, acción, recurso y laboratorio. | Validar políticas, decisiones organizacionales y criterios de aislamiento. [Propuesta](backend/SEGURIDAD_Y_AUDITORIA.md#contrato-de-integración-propuesto-para-204) |
-| 2.0.5 · Infraestructura de auditoría | Propuesta | Establecer escritura transaccional y acceso separado. | Política de evidencia y pruebas de reversión. |
+| 2.0.4.0 · Diseño de autorización | Diseño entregado para revisión | Evaluar por actor, acción, recurso y laboratorio. | [Informe y decisiones pendientes](reports/FASE_2_0_4_0.md) |
+| 2.0.4.0-R · Diseño definitivo de autorización beta | Cierre documental | Puestos configurables, ámbitos, superusuario, modelo físico candidato y administración condicionada a auditoría. | [Informe](reports/FASE_2_0_4_0_R.md). Implementación pendiente de autorización. |
+| 2.0.4.1 · Organización y persistencia de permisos | Propuesta | Extensión de puestos y ocupaciones por área, luego roles, permisos, ámbitos y concesiones. | Diseño aprobado y pruebas de integridad, vigencia y privilegios en PostgreSQL. [Especificación](backend/PERSISTENCIA_AUTORIZACION.md) |
+| 2.0.4.2 · Evaluación de políticas | Propuesta | Decisión interna con denegación por defecto. | Persistencia aprobada y pruebas de composición y revocación. |
+| 2.0.4.3 · Integración | Propuesta | Aplicar política en caso de uso, HTTP y repositorio de un recurso piloto. | Evaluador aprobado y adscripción del recurso verificable. |
+| 2.0.4.4 · Casos internos de administración | Propuesta | Preparar los casos de superusuario con fixtures sintéticos. | Sin superficie operativa. Activación condicionada a auditoría persistente verificada. |
+| 2.0.4.5 · Aislamiento multi-sede | Propuesta | Verificar aislamiento transversal, concurrencia y consultas. | Casos PostgreSQL, HTTP y navegador cuando corresponda. |
+| 2.0.4.6 · Cierre técnico | Propuesta | Revisar riesgos y criterios de autorización. | Evidencia de aislamiento. La administración operativa sigue bloqueada. |
+| 2.0.5 · Infraestructura de auditoría | Propuesta | Establecer escritura transaccional, evidencia administrativa y acceso separado. | Política de evidencia y pruebas de reversión. La habilitación operativa requiere aprobación posterior. |
 | 2.1.0 · Persistencia del motor de formatos | Propuesta | Conservar plantillas, versiones y revisiones. | Persistencia aprobada y pruebas de significado histórico. |
 | 2.1.1 · API REST de formatos | Propuesta | Exponer consultas y borradores bajo contratos versionados. | Persistencia y políticas validadas, ETag y pruebas de contrato. |
 | 2.1.2 · Integración frontend-backend | Propuesta | Incorporar el adaptador HTTP del frontend. | API validada, estados de error y pruebas de navegación. |
