@@ -1,0 +1,17 @@
+**
+!package.json
+!package-lock.json
+!apps/
+!apps/api/
+!apps/api/package.json
+!apps/api/src/
+!apps/api/src/**
+!apps/api/scripts/
+!apps/api/scripts/**
+!apps/api/migraciones/
+!apps/api/migraciones/**
+!infrastructure/
+!infrastructure/https-validacion/
+!infrastructure/https-validacion/*.mjs
+!infrastructure/https-validacion/playwright/
+!infrastructure/https-validacion/playwright/package*.json

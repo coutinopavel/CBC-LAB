@@ -1,0 +1,116 @@
+services:
+  postgres:
+    image: postgres:18.7-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
+    command: [postgres, -c, log_min_error_statement=panic]
+    environment:
+      POSTGRES_DB: cbc_lab_pruebas
+      POSTGRES_USER: cbc_admin
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_PASSWORD: ${CBC_PG_ADMIN_PASSWORD:?}
+      CBC_PG_APP_PASSWORD: ${CBC_PG_APP_PASSWORD:?}
+      CBC_PG_MIGRACIONES_PASSWORD: ${CBC_PG_MIGRACIONES_PASSWORD:?}
+    tmpfs: [/var/lib/postgresql]
+    volumes:
+      - ../postgres/inicializar.sql:/docker-entrypoint-initdb.d/010-cbc-lab.sql:ro
+    healthcheck: &salud-pg
+      test: [CMD, pg_isready, -h, 127.0.0.1]
+      interval: 2s
+      timeout: 2s
+      retries: 40
+
+  postgres-identidad:
+    image: postgres:18.7-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
+    command: [postgres, -c, log_min_error_statement=panic]
+    environment:
+      POSTGRES_DB: cbc_keycloak
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_PASSWORD: ${CBC_ID_PG_ADMIN_PASSWORD:?}
+      CBC_ID_PG_PASSWORD: ${CBC_ID_PG_PASSWORD:?}
+    tmpfs: [/var/lib/postgresql]
+    volumes:
+      - ../keycloak/inicializar.sql:/docker-entrypoint-initdb.d/010-identidad.sql:ro
+    healthcheck: *salud-pg
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2-3@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
+    command: [start-dev, --import-realm]
+    depends_on:
+      postgres-identidad:
+        condition: service_healthy
+    environment:
+      KC_HOSTNAME: https://idp.cbc.test:4443
+      KC_PROXY_HEADERS: xforwarded
+      KC_PROXY_TRUSTED_ADDRESSES: 172.31.247.10
+      KC_DB: postgres
+      KC_DB_URL_HOST: postgres-identidad
+      KC_DB_URL_DATABASE: cbc_keycloak
+      KC_DB_SCHEMA: keycloak
+      KC_DB_USERNAME: cbc_keycloak
+      KC_DB_PASSWORD: ${CBC_ID_PG_PASSWORD:?}
+      KC_TRUSTSTORE_PATHS: /confianza/ca.crt
+      KC_TLS_HOSTNAME_VERIFIER: DEFAULT
+      KC_LOG_LEVEL: INFO,org.keycloak.events:off
+      KC_HEALTH_ENABLED: 'true'
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${CBC_ID_ADMIN_USER:?}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${CBC_ID_ADMIN_PASSWORD:?}
+      CBC_ID_WEB_ORIGIN: https://app.cbc.test:3443
+      CBC_ID_BACKCHANNEL_URL: https://app.cbc.test:4444/api/v1/identidad/backchannel-logout
+      CBC_ID_OIDC_SECRET: ${CBC_ID_OIDC_SECRET:?}
+      CBC_ID_DEMO_PASSWORD: ${CBC_ID_DEMO_PASSWORD:?}
+    volumes:
+      - ../keycloak/cbc-lab-sintetico-realm.json:/opt/keycloak/data/import/cbc-lab-sintetico-realm.json:ro
+      - ${CBC_C_CERTS:?}/ca.crt:/confianza/ca.crt:ro
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/9000
+          printf 'HEAD /health/ready HTTP/1.0\r\n\r\n' >&3
+          read -r protocolo estado resto <&3
+          test "$$estado" = 200
+      interval: 3s
+      timeout: 3s
+      start_period: 30s
+      retries: 30
+
+  validacion:
+    build:
+      context: ../..
+      dockerfile: infrastructure/https-validacion/Dockerfile
+    environment:
+      CBC_C_ARCH: ${CBC_C_ARCH:?}
+      NODE_EXTRA_CA_CERTS: /confianza/ca.crt
+      CBC_PG_ENTORNO: pruebas
+      CBC_PG_APP_PASSWORD: ${CBC_PG_APP_PASSWORD:?}
+      CBC_PG_MIGRACIONES_PASSWORD: ${CBC_PG_MIGRACIONES_PASSWORD:?}
+      CBC_OIDC_ISSUER: https://idp.cbc.test:4443/realms/cbc-lab-sintetico
+      CBC_OIDC_ORIGIN: https://app.cbc.test:3443/
+      CBC_OIDC_REDIRECT_URI: https://app.cbc.test:3443/api/v1/identidad/retorno
+      CBC_OIDC_LOGIN_DESTINATION: /cuenta
+      CBC_OIDC_CLIENT_ID: cbc-lab-web-local
+      CBC_OIDC_CLIENT_SECRET: ${CBC_ID_OIDC_SECRET:?}
+      CBC_OIDC_BACKCHANNEL: sid
+      CBC_ID_ADMIN_USER: ${CBC_ID_ADMIN_USER:?}
+      CBC_ID_ADMIN_PASSWORD: ${CBC_ID_ADMIN_PASSWORD:?}
+      CBC_ID_DEMO_PASSWORD: ${CBC_ID_DEMO_PASSWORD:?}
+    volumes:
+      - ${CBC_C_CERTS:?}/ca.crt:/confianza/ca.crt:ro
+      - ${CBC_C_CERTS:?}/servidor.crt:/confianza/servidor.crt:ro
+      - ${CBC_C_CERTS:?}/servidor.key:/confianza/servidor.key:ro
+      - ${CBC_C_CERTS:?}/expirado.crt:/confianza/expirado.crt:ro
+      - ${CBC_C_CERTS:?}/ca-ajena.crt:/confianza/ca-ajena.crt:ro
+      - ${CBC_C_CERTS:?}/nombre-incorrecto.crt:/confianza/nombre-incorrecto.crt:ro
+    tmpfs: [/control:mode=0700]
+    networks:
+      default:
+        ipv4_address: 172.31.247.10
+        aliases: [app.cbc.test, idp.cbc.test, externo.test, nombre-invalido.cbc.test]
+
+networks:
+  default:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.31.247.0/24

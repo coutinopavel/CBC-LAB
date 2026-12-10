@@ -23,3 +23,7 @@ El motor de Formatos de Fase 1.2 quedó consolidado localmente en `431dd64`, con
 - La ejecución de Compose en Docker, la compatibilidad efectiva en ARM64 y AMD64 y la validación remota de CI siguen pendientes. Las diferencias entre otras superficies o versiones de Codex requieren verificación en su entorno respectivo.
 
 Detalles en [estado del frontend](../src/ESTADO_ACTUAL_CBC_LAB.md), [motor de formatos](formatos/MOTOR_DE_FORMATOS.md) y [archivos internos](ARCHIVOS_INTERNOS.md).
+
+## Fase 2.0.3.2-C
+
+Chromium, Keycloak, Express y PostgreSQL se validaron con HTTPS en Linux ARM64. El receptor distingue fallos TLS de respuestas HTTP. El reinicio controlado de Keycloak, la regresión integral y la sanitización cuentan con evidencia reproducible. AMD64 nativo y un perímetro de despliegue quedan pendientes. La autorización de consolidación local cubre C. La publicación remota permanece bloqueada y la Fase D requiere autorización expresa. [Informe](reports/FASE_2_0_3_2_C.md)
