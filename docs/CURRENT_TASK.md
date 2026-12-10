@@ -1,13 +1,12 @@
-# Fase 2.0.3.2-C · Validación HTTPS en Chromium
+# Fase 2.0.3.2-D · Cierre integral de autenticación
 
 | Ámbito | Estado |
 | --- | --- |
-| Base de trabajo | B aprobada y consolidada localmente en `58a470cedd11c1e0ed1cffddc87fa520beac7639`. |
-| Alcance autorizado | Infraestructura sintética local y comprobación con Chromium, Express, PostgreSQL y Keycloak sobre HTTPS. Incluye TLS, OIDC, cookies, CORS, CSRF, revocación y regresión integral. |
-| Criterios de aceptación | Flujo en navegador con confianza TLS comprobada, sesión persistente, protección de cookie y CSRF, revocación local y federada, aislamiento por sesión y evidencia reproducible. |
-| Revisión final | TLS saliente, reinicio real, sanitización y regresión definitiva según los criterios autorizados. [Informe de C](reports/FASE_2_0_3_2_C.md) |
-| Consolidación local | Autorizada para los cambios de C, condicionada a los criterios verificados. |
+| Base de trabajo | Fase C aprobada para Linux ARM64 y consolidada en `d3e2b229d66a6468150cc036b6364d9eb6f0bae0`. |
+| Alcance autorizado | Inventario efectivo, contrato, amenazas, política y operación de sesiones, matriz de preproducción, regresión local y propuesta de integración de autorización. |
+| Criterios comprobados | Copia limpia y árbol principal validados. Se documentaron riesgos de revocación, TLS y requisitos para producción. [Informe de D](reports/FASE_2_0_3_2_D.md) |
+| Consolidación local | Cierre técnico aprobado y consolidado para desarrollo sintético local ARM64. |
 | Publicación remota | Bloqueada. |
-| Fase D | Pendiente de alcance y autorización expresa. |
+| Continuidad | El diseño de autorización seguirá bajo la autorización independiente de 2.0.4.0. |
 
-El alcance conserva el frontend operativo, la reconciliación A.2, los cambios locales preexistentes y la custodia de archivos internos. La sesión actual conserva el cliente sin refresh tokens y la expiración local de respaldo. [Informe de B](reports/FASE_2_0_3_2_B.md)
+El alcance conserva la política de sesiones y el frontend demostrativo. Las asignaciones organizacionales siguen fuera de un sistema de permisos efectivos. [Contrato](backend/IDENTIDAD.md) · [Propuesta](backend/SEGURIDAD_Y_AUDITORIA.md#contrato-de-integración-propuesto-para-204)

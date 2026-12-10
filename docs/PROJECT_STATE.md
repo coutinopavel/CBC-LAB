@@ -26,4 +26,8 @@ Detalles en [estado del frontend](../src/ESTADO_ACTUAL_CBC_LAB.md), [motor de fo
 
 ## Fase 2.0.3.2-C
 
-Chromium, Keycloak, Express y PostgreSQL se validaron con HTTPS en Linux ARM64. El receptor distingue fallos TLS de respuestas HTTP. El reinicio controlado de Keycloak, la regresión integral y la sanitización cuentan con evidencia reproducible. AMD64 nativo y un perímetro de despliegue quedan pendientes. La autorización de consolidación local cubre C. La publicación remota permanece bloqueada y la Fase D requiere autorización expresa. [Informe](reports/FASE_2_0_3_2_C.md)
+Chromium, Keycloak, Express y PostgreSQL se validaron con HTTPS en Linux ARM64. El receptor distingue fallos TLS de respuestas HTTP. El reinicio controlado de Keycloak, la regresión integral y la sanitización cuentan con evidencia reproducible. AMD64 nativo y un perímetro de despliegue quedan pendientes. La autorización de consolidación local cubre C. La publicación remota permanece bloqueada. [Informe](reports/FASE_2_0_3_2_C.md)
+
+## Fase 2.0.3.2-D
+
+El cierre técnico local repitió la aplicación, PostgreSQL, Keycloak y el banco HTTPS en ARM64. El contexto autenticado queda documentado con el UUID interno como actor estable. La revocación depende de la entrega efectiva o de un control local y continúa con expiración acotada. La autorización por sede, la auditoría y un entorno apto para información real siguen pendientes. El cierre de D se aprobó y consolidó para desarrollo sintético local en ARM64. AMD64 nativo, CI remoto y preproducción siguen pendientes. [Informe](reports/FASE_2_0_3_2_D.md)

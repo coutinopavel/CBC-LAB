@@ -19,8 +19,8 @@
 | 2.0.3.1 · Implementación de autenticación | Propuesta | Integrar el proveedor aprobado, vincular identidad y crear sesión web sintética. | Proveedor, dependencias y políticas aprobados. [Plan](reports/FASE_2_0_3_0.md#propuesta-para-la-fase-2031). |
 | 2.0.3.2 · Validación de seguridad de autenticación | Propuesta | Validar federación, sesión, bajas, recuperación, revocación y seguridad del despliegue. | Implementación verificada y plan de pruebas aprobado. [Amenazas](backend/AMENAZAS_IDENTIDAD.md). |
 | 2.0.3.2-C · Validación HTTPS con navegador | Verificada en Linux ARM64 | TLS saliente, reinicio de Keycloak y pruebas automatizadas con Chromium real. | AMD64 nativo queda pendiente. [Informe de C](reports/FASE_2_0_3_2_C.md) |
-| 2.0.3.2-D · Validaciones posteriores de identidad | Pendiente de alcance y autorización | Revisar el entorno de despliegue y la recuperación. | Publicación remota bloqueada. [Amenazas](backend/AMENAZAS_IDENTIDAD.md) |
-| 2.0.4 · Autorización | Propuesta | Aplicar políticas por sede, acción y recurso. | Identidad verificada y pruebas de aislamiento. |
+| 2.0.3.2-D · Cierre de autenticación | Cierre técnico aprobado y consolidado localmente para ARM64 | Contrato efectivo, amenazas, operación, preproducción y propuesta de autorización. | [Informe](reports/FASE_2_0_3_2_D.md). Publicación bloqueada. |
+| 2.0.4 · Autorización | Propuesta, pendiente de autorización | Evaluar por actor, acción, recurso y laboratorio. | Validar políticas, decisiones organizacionales y criterios de aislamiento. [Propuesta](backend/SEGURIDAD_Y_AUDITORIA.md#contrato-de-integración-propuesto-para-204) |
 | 2.0.5 · Infraestructura de auditoría | Propuesta | Establecer escritura transaccional y acceso separado. | Política de evidencia y pruebas de reversión. |
 | 2.1.0 · Persistencia del motor de formatos | Propuesta | Conservar plantillas, versiones y revisiones. | Persistencia aprobada y pruebas de significado histórico. |
 | 2.1.1 · API REST de formatos | Propuesta | Exponer consultas y borradores bajo contratos versionados. | Persistencia y políticas validadas, ETag y pruebas de contrato. |

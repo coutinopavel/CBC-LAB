@@ -15,6 +15,7 @@
 | Infraestructura de Fase 2.0.1 | Fijar PostgreSQL 18.7 multiarch, usar `pg` y `node-pg-migrate`, segregar clústeres y roles y ejecutar solo migraciones ascendentes de infraestructura. Decisiones locales de implementación. [Manual](backend/POSTGRESQL.md) |
 | Core organizacional de Fase 2.0.2 | UUID interno, pertenencia de áreas, asignación única, estados independientes y referencias preservadas. Casos internos sin autenticación y sin rutas operativas. [Modelo y decisiones técnicas](backend/ORGANIZACION.md) |
 | Conservación de documentos | Originales y extracciones permanecen en su ubicación. Los inventarios de exclusión protegen el árbol de desarrollo y el build. [Archivos internos](ARCHIVOS_INTERNOS.md) |
+| Cierre de autenticación en ARM64 | Aprobado para desarrollo sintético local. Producción, datos reales y publicación requieren decisiones separadas. [Informe de D](reports/FASE_2_0_3_2_D.md) |
 
 ## Pendientes o propuestas
 
@@ -27,5 +28,6 @@
 | Proveedor y arquitectura de autenticación | Propuesta 2.0.3.0. Keycloak condicionado a capacidad operativa y Auth0 como respaldo sujeto a contrato. Aprobar proveedor, residencia, SLA, recuperación y administración del IdP. [Matriz](backend/PROVEEDORES_DE_IDENTIDAD.md) |
 | Vinculación y ciclo de sesión | Propuesta 2.0.3.0. Conservar UUID y vincular por emisor y sujeto. Aprobar alta, MFA, baja, expiración y revocación con sesión web del lado servidor. La vigencia efectiva de asignaciones corresponde a autorización. [Diseño](backend/IDENTIDAD.md) |
 | Integración operativa | Autenticación, políticas de acceso, auditoría, folios, migraciones de negocio y vínculo con trazabilidad real siguen pendientes de aprobación. [Informe](reports/FASE_1_3_2.md) |
+| Frontera futura de autorización | La Fase D propone resolver decisiones en servidor a partir del UUID autenticado, la acción, el recurso y su laboratorio. Asignaciones y políticas necesitan validación organizacional para 2.0.4. [Propuesta](backend/SEGURIDAD_Y_AUDITORIA.md#contrato-de-integración-propuesto-para-204) |
 | HTTPS para un despliegue | El candidato de C conserva un origen de aplicación, un origen Keycloak y un receptor TLS dedicado dentro de una red privada. El truststore del banco conoce su CA sintética. Perímetro, HSTS y renovación de despliegue quedan pendientes. [Informe de C](reports/FASE_2_0_3_2_C.md) |
 | Puntos de restauración y publicación | El punto `50ff237` consolida 1.3.2 localmente. El punto `26d2199` consolida 2.0.0 localmente. El punto `b3e491f` consolida 2.0.1 localmente. El punto `8ad2768` consolida 2.0.2 localmente. Los cambios de 2.0.3.0 permanecen en el árbol de trabajo. [Informe](reports/FASE_2_0_3_0.md) |

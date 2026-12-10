@@ -1,10 +1,10 @@
 # Identidad, autorización y auditoría
 
-**Estado** Diseño conceptual. El selector de sede y el responsable ficticio del piloto sirven a la interfaz demostrativa.
+**Estado** Autenticación validada en el piloto sintético ARM64. Autorización y auditoría permanecen como diseño. El selector de sede y el responsable ficticio sirven a la interfaz demostrativa.
 
 ## Identidad y acceso del lado servidor
 
-La Fase 2.0.3.0 desarrolla las propuestas de [identidad y sesiones](IDENTIDAD.md) y su [modelo de amenazas](AMENAZAS_IDENTIDAD.md). La selección del proveedor y los controles de autorización y auditoría requieren autorizaciones independientes.
+Consulta el [contrato de identidad y sesiones](IDENTIDAD.md) y su [modelo de amenazas](AMENAZAS_IDENTIDAD.md). La autorización de negocio y la auditoría requieren autorizaciones independientes.
 
 Preferir un proveedor de identidad administrado y estándares de federación si la organización dispone de uno. Evaluar sesión de servidor mediante cookie `HttpOnly`, `Secure` y política `SameSite` explícita para despliegue en el mismo origen. Aplicar protección CSRF a mutaciones con cookie. Si se autoriza un cliente separado, evaluar tokens de corta duración, audiencias, revocación y rotación. Definir autenticación reforzada para funciones privilegiadas según riesgo y política institucional.
 
@@ -36,3 +36,19 @@ Las escrituras críticas agregan un evento en la misma transacción que la revis
 Proteger el historial con permisos de solo inserción para la aplicación, lectura separada y cambios administrativos bajo control. Evaluar almacenamiento externo con retención e integridad verificable si se exige evidencia reforzada. Definir quién puede leer valores, qué se conserva, cómo se detectan modificaciones y cómo se audita la propia administración. Cualquier afirmación de cumplimiento requiere revisión independiente.
 
 **Aceptación y rechazo futuros.** Un actor de dos sedes solo obtiene los permisos asignados en cada una. Una solicitud que cambia de sede en la ruta sin membresía se rechaza sin revelar existencia. Una edición admitida conserva un evento y su revisión aun tras reintentar. Si la auditoría obligatoria falla, el registro permanece en su revisión previa. Un usuario de captura carece de acceso a los detalles de auditoría.
+
+## Contrato de integración propuesto para 2.0.4
+
+En el servidor HTTP, la autenticación consume la cookie y resuelve el contexto interno `actor.usuarioId`. El caso de uso debe recibir ese UUID desde el servidor. La acción se determina por el caso de uso y el recurso y su laboratorio se resuelven con datos del servidor. Para un alta, el laboratorio solicitado se valida y se usa para acotar la escritura. En listados, el filtro por laboratorios permitidos debe aplicarse en la consulta antes de paginar. Cambiar el selector, una ruta, un ID o una cabecera nunca proporciona un permiso. La visibilidad del módulo solo orienta la interfaz.
+
+| Entrada conceptual | Quién la aporta |
+| --- | --- |
+| Actor | Contexto de Express verificado, con UUID interno. El estado vigente se comprueba en autenticación y debe considerarse en decisiones sensibles. |
+| Acción | Acción de dominio determinada por el caso de uso, no por claims OIDC ni por una etiqueta enviada por el cliente. |
+| Recurso | Entidad o conjunto consultado mediante un repositorio con proyección mínima. |
+| Laboratorio | Adscripción canónica del recurso. Una sede pedida por el navegador es una entrada que se contrasta con esa adscripción. |
+| Asignación organizacional | Relación persistente consultada en servidor. Su sola existencia carece de efecto autorizante hasta que una política aprobada la interprete. |
+
+La propuesta es una frontera de aplicación centralizada que resuelva una decisión de permitir o denegar por defecto. Casos sin regla, sede indeterminada o relación ausente deberán denegarse. Un fallo de infraestructura impedirá ejecutar la operación. El repositorio aplicará también el alcance en lectura y escritura. Para mutaciones sensibles, la Fase 2.0.4 deberá definir cómo mantener consistente la relación entre la comprobación y el cambio de estado. La operación futura de auditoría podrá recibir el resultado, el actor y la correlación técnica sin copiar cookies, CSRF, SID, subject ni tokens.
+
+Requieren confirmación institucional el catálogo de acciones y recursos, alcance de una asignación, delegación, personas con varias sedes, recursos compartidos, acceso de emergencia, tratamiento de la existencia de recursos en denegaciones y responsables de alta, bajas y permisos. Los nombres de roles, matrices y pruebas detalladas se definirán tras esa aprobación. Criterios propuestos para 2.0.4 incluyen negar sin política, comprobar alcance por recurso en lectura y escritura, impedir acceso entre laboratorios con IDs alterados y preservar mínimo privilegio en actores de varias sedes. Esta propuesta carece de efecto autorizante para iniciar 2.0.4. [Contrato efectivo](IDENTIDAD.md#contexto-autenticado-efectivo)
