@@ -13,7 +13,7 @@ const pasado = fecha('2000-01-01T00:00:00Z')
 const futuro = fecha('2090-01-01T00:00:00Z')
 const posterior = fecha('2091-01-01T00:00:00Z')
 
-async function insertarOrganizacion(pool: Pool) {
+export async function insertarOrganizacion(pool: Pool) {
   const sede = randomUUID()
   const otraSede = randomUUID()
   const area = randomUUID()
@@ -33,7 +33,7 @@ async function insertarOrganizacion(pool: Pool) {
   return { sede, otraSede, area, otraArea, actor, otroActor, asignacion, otraAsignacion, asignacionOtraSede }
 }
 
-async function bloqueoObservable(migrador: Pool, bloqueado: PoolClient, por: PoolClient) {
+export async function bloqueoObservable(migrador: Pool, bloqueado: PoolClient, por: PoolClient) {
   const pid = (await bloqueado.query<{ id: number }>('SELECT pg_backend_pid() AS id')).rows[0]!.id
   const bloqueador = (await por.query<{ id: number }>('SELECT pg_backend_pid() AS id')).rows[0]!.id
   return async () => {

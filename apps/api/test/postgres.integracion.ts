@@ -1,3 +1,4 @@
+import { registrarPruebasEvaluador } from './evaluador.postgres.ts'
 import { registrarPruebasAutorizacion, registrarPruebasAutorizacionRevision } from './autorizacion.postgres.ts'
 import { registrarPruebasCierreFederado } from './cierreFederado.postgres.ts'
 import assert from 'node:assert/strict'
@@ -162,3 +163,5 @@ registrarPruebasCierreFederado(appCierres, migraciones)
 registrarPruebasAutorizacion(appCierres, migraciones)
 
 registrarPruebasAutorizacionRevision(appCierres, migracionesConcurrentes)
+
+registrarPruebasEvaluador(appCierres, migracionesConcurrentes)

@@ -25,7 +25,8 @@
 | 2.0.4.1 · Organización y persistencia de permisos | Verificada para cierre local | Persistencia multi-sede con concesiones explícitas, políticas versionadas y separación de puestos. | [Cierre](reports/FASE_2_0_4_1_C.md) |
 | 2.0.4.1-R · Corrección de persistencia y concurrencia | Verificada para cierre local | Vigencia prospectiva, disponibilidad de puestos y concurrencia determinista. | [Cierre](reports/FASE_2_0_4_1_C.md) |
 | 2.0.4.1-C · Revisión final de autorización | Validación local completada | Integración de persistencia sin evaluador ni administración operativa. | [Informe](reports/FASE_2_0_4_1_C.md). Publicación bloqueada. |
-| 2.0.4.2 · Evaluación de políticas | Propuesta pendiente de autorización | Decisión por actor, acción, recurso, laboratorio y área aplicable, con denegación por defecto. | [Prerrequisitos](reports/FASE_2_0_4_1_C.md#preparación-de-2042). |
+| 2.0.4.2 · Evaluación de políticas | Aprobación técnica local | Decisión interna multi-sede por actor, acción, recurso y ámbito con denegación por defecto. | [Implementación](reports/FASE_2_0_4_2.md) · [Cierre](reports/FASE_2_0_4_2_C.md) |
+| 2.0.4.2-C · Cierre del evaluador | Validado para consolidación local | Matriz de ámbitos de la beta, perfiles explícitos y regresión real de autorización. | [Evidencia](reports/FASE_2_0_4_2_C.md). Publicación bloqueada. |
 | 2.0.4.3 · Integración | Propuesta | Aplicar política en caso de uso, HTTP y repositorio de un recurso piloto. | Evaluador aprobado y adscripción del recurso verificable. |
 | 2.0.4.4 · Casos internos de administración | Propuesta | Preparar los casos de superusuario con fixtures sintéticos. | Sin superficie operativa. Activación condicionada a auditoría persistente verificada. |
 | 2.0.4.5 · Aislamiento multi-sede | Propuesta | Verificar aislamiento transversal, concurrencia y consultas. | Casos PostgreSQL, HTTP y navegador cuando corresponda. |

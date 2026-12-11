@@ -42,4 +42,8 @@ La revisión de la beta documenta ocho puestos confirmados y treinta perfiles ca
 
 ## Fases 2.0.4.1, 2.0.4.1-R y cierre 2.0.4.1-C
 
-La persistencia de autorización multi-sede y su corrección ascendente pasaron validación independiente con ocho migraciones, 139 casos de prueba individuales y 149 resultados del runner. La vista de concesiones registra elegibilidad. El evaluador y la administración operativa permanecen pendientes. El desarrollo de 2.0.4.2 requiere autorización expresa y la publicación remota sigue bloqueada. [Informe de cierre](reports/FASE_2_0_4_1_C.md)
+La persistencia de autorización multi-sede y su corrección ascendente pasaron validación independiente con ocho migraciones, 139 casos de prueba individuales y 149 resultados del runner. La vista de concesiones registra elegibilidad. Al cierre de 2.0.4.1-C quedaron pendientes el evaluador y la administración operativa y la publicación remota sigue bloqueada. [Informe de cierre](reports/FASE_2_0_4_1_C.md)
+
+## Fases 2.0.4.2 y 2.0.4.2-C
+
+El evaluador RBAC interno y su validación de perfiles se entregan con 191 casos individuales y 202 resultados satisfactorios. La regla técnica de ámbitos queda aprobada para la beta. El evaluador usa una instantánea PostgreSQL por decisión y guardas tipadas. El caso de uso que proteja una escritura deberá coordinar autorización y recurso dentro de la frontera aprobada en 2.0.4.3. Su desarrollo y la publicación remota requieren autorización expresa. [Informe de cierre](reports/FASE_2_0_4_2_C.md)

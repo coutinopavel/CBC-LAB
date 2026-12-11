@@ -1,5 +1,5 @@
-# Fase 2.0.4.1-C · Cierre de persistencia de autorización
+# Fase 2.0.4.2-C · Cierre del evaluador RBAC multi-sede
 
-Alcance autorizado y verificado en esta fase. Reproducción, integración local y validación de la persistencia de 2.0.4.1 y de su corrección 2.0.4.1-R, seguidas de una consolidación local condicionada. [Informe de cierre](reports/FASE_2_0_4_1_C.md)
+Alcance autorizado. Aprobar la matriz técnica de la beta, validar la composición de perfiles y repetir la regresión del candidato antes de su consolidación local. [Informe de cierre](reports/FASE_2_0_4_2_C.md)
 
-La habilitación administrativa sigue condicionada a autoridad del actor y auditoría persistente. La Fase 2.0.4.2 queda pendiente de autorización expresa. La publicación remota continúa bloqueada.
+La integración con recursos reales, endpoints y escrituras de negocio corresponde a 2.0.4.3 y requiere autorización expresa. La administración operativa permanece bloqueada y la publicación remota sigue pendiente.
