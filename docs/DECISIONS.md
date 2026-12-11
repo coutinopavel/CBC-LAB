@@ -20,6 +20,7 @@
 | Arquitectura de autorización en beta | RBAC de ámbito organizacional, guardas tipadas, evaluador en backend y repositorios con ámbito obligatorio. Concesiones vigentes por sede o área, UUID interno y denegación por defecto. Logística geográfica y Uber Direct quedan fuera de la beta. [Cierre](reports/FASE_2_0_4_0_R.md) |
 | Persistencia interna de autorización | El candidato de 2.0.4.1 y 2.0.4.1-R conserva integridad por sede, catálogo y política versionados, vigencia prospectiva y revisiones por concesión. La corrección se aplica de forma ascendente. [Cierre](reports/FASE_2_0_4_1_C.md) |
 | Matriz técnica del evaluador RBAC para la beta | Los permisos exclusivos de sede requieren ámbito de sede. Los exclusivos de área requieren el área exacta. Los permisos para ambos ámbitos pueden usar la sede para sus áreas activas. La capacidad y el ámbito deben proceder de una misma concesión. Los perfiles declaran explícitamente si requieren guardas. La matriz institucional y la coordinación con escrituras quedan pendientes. [Cierre](reports/FASE_2_0_4_2_C.md) |
+| Frontera transaccional de 2.0.4.3 | El caso de uso autentica al actor y coordina recurso y dependencias antes de reevaluar. PostgreSQL comprueba la vigencia de los soportes al iniciar la escritura. La rutina acota bloqueos. La credencial técnica conserva UPDATE solo en contenido del piloto y las ACL históricas. La administración operativa permanece bloqueada. [Cierre](reports/FASE_2_0_4_3_C.md). |
 
 ## Pendientes o propuestas
 

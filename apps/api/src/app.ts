@@ -13,6 +13,7 @@ export function crearAplicacion(
   comprobarDisponibilidad: () => Promise<boolean> = async () => false,
   rutasIdentidad?: Router,
   cierreFederado?: Router,
+  rutasDemo?: Router,
 ) {
   const app = express()
   app.disable('x-powered-by')
@@ -67,6 +68,7 @@ export function crearAplicacion(
   })
 
   if (rutasIdentidad) app.use(rutasIdentidad)
+  if (rutasDemo) app.use(rutasDemo)
 
   app.use((_solicitud, _respuesta, siguiente) => {
     siguiente(new ProblemaHttp('ruta_no_encontrada'))

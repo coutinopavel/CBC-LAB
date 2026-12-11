@@ -56,3 +56,7 @@ Requieren confirmación institucional el catálogo de acciones y recursos, alcan
 ## Evidencia administrativa antes de habilitar la beta
 
 La fase 2.0.4 puede preparar casos de uso internos con fixtures sintéticos. La administración operativa de permisos, incluida cualquier vía alternativa que cambie acceso, queda bloqueada hasta validar la auditoría administrativa persistente de 2.0.5 y autorizar su habilitación. Cada mutación debe conservar actor, objeto, acción, estado anterior y posterior, ámbito, motivo, tiempo, versión de política y correlación. Si no puede persistirse la evidencia obligatoria, se debe revertir el cambio. [Autoridad y habilitación](ADMINISTRACION_DE_PERMISOS.md#condición-de-habilitación-y-evidencia)
+
+## Autorización obsoleta en escrituras sintéticas
+
+El piloto 2.0.4.3 toma bloqueos compartidos que coordinan la revocación, activación de política y bajas de dependencias. La escritura vuelve a comprobar las concesiones concretas ya evaluadas al inicio de su sentencia. El derecho adicional de ejecución se limita a la rutina del piloto y carece de privilegios directos de modificación en las tablas de autorización. El backend autentica al actor antes de invocarla. Una conexión técnica comprometida aún puede generar contención; los presupuestos del adaptador solo protegen las transacciones que lo usan. [Protocolo y límites](AUTORIZACION_TRANSACCIONAL.md)

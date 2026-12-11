@@ -19,7 +19,7 @@ function fallo(error: unknown) {
   return new ProblemaHttp(error instanceof ErrorIdentidad ? error.codigo : 'identidad_no_disponible')
 }
 
-function exigirAutenticacion(identidad: IdentidadAplicacion, nombreCookie: string): RequestHandler {
+export function exigirAutenticacion(identidad: IdentidadAplicacion, nombreCookie: string): RequestHandler {
   return async (solicitud, respuesta, siguiente) => {
     let autenticada: SesionAutenticada
     try {

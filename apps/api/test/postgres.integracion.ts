@@ -1,3 +1,4 @@
+import { registrarPruebasDemo } from './demo.postgres.ts'
 import { registrarPruebasEvaluador } from './evaluador.postgres.ts'
 import { registrarPruebasAutorizacion, registrarPruebasAutorizacionRevision } from './autorizacion.postgres.ts'
 import { registrarPruebasCierreFederado } from './cierreFederado.postgres.ts'
@@ -83,7 +84,7 @@ test('acota la espera de readiness al saturar el pool y recupera al liberar', as
 
 test('ejecuta migraciones y comprueba su registro y reaplicación idempotente', async () => {
   const pendientes = await aplicarMigraciones(migraciones)
-  assert.ok(pendientes >= 0 && pendientes <= 8)
+  assert.ok(pendientes >= 0 && pendientes <= 9)
   assert.equal(await aplicarMigraciones(migraciones), 0)
   const registro = await migraciones.query('SELECT name FROM cbc_infra.migraciones ORDER BY id')
   assert.deepEqual(registro.rows, [
@@ -95,6 +96,7 @@ test('ejecuta migraciones y comprueba su registro y reaplicación idempotente', 
     { name: '202612090004_catalogo_autorizacion' },
     { name: '202612090005_concesiones_autorizacion' },
     { name: '202612100001_autorizacion_vigencia_disponibilidad' },
+    { name: '202612110001_demo_autorizacion' },
   ])
   const version = await app.query('SELECT version FROM cbc_infra.version_infraestructura')
   assert.deepEqual(version.rows, [{ version: 1 }])
@@ -165,3 +167,5 @@ registrarPruebasAutorizacion(appCierres, migraciones)
 registrarPruebasAutorizacionRevision(appCierres, migracionesConcurrentes)
 
 registrarPruebasEvaluador(appCierres, migracionesConcurrentes)
+
+registrarPruebasDemo(appCierres, migracionesConcurrentes)

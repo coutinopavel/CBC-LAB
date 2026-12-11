@@ -42,3 +42,12 @@ export function leerConfiguracion(entorno: Readonly<NodeJS.ProcessEnv>): Configu
     esperaCierreMs: entero(entorno, 'CBC_API_SHUTDOWN_TIMEOUT_MS', 5000, 100, 30000),
   }
 }
+
+export function habilitarDemoAutorizacion(entorno: Readonly<NodeJS.ProcessEnv>, identidadSegura: boolean): boolean {
+  const valor = entorno.CBC_DEMO_AUTORIZACION
+  if (valor === undefined || valor === 'false') return false
+  if (valor !== 'true' || (entorno.NODE_ENV !== 'development' && entorno.NODE_ENV !== 'test') || !identidadSegura) {
+    throw new ErrorConfiguracion('CBC_DEMO_AUTORIZACION', 'requiere development o test e identidad con HTTPS.')
+  }
+  return true
+}

@@ -47,3 +47,7 @@ La persistencia de autorización multi-sede y su corrección ascendente pasaron 
 ## Fases 2.0.4.2 y 2.0.4.2-C
 
 El evaluador RBAC interno y su validación de perfiles se entregan con 191 casos individuales y 202 resultados satisfactorios. La regla técnica de ámbitos queda aprobada para la beta. El evaluador usa una instantánea PostgreSQL por decisión y guardas tipadas. El caso de uso que proteja una escritura deberá coordinar autorización y recurso dentro de la frontera aprobada en 2.0.4.3. Su desarrollo y la publicación remota requieren autorización expresa. [Informe de cierre](reports/FASE_2_0_4_2_C.md)
+
+## Fase 2.0.4.3
+
+La Fase 2.0.4.3-C verificó la reproducción del piloto, las nueve migraciones, la conservación de ACL, la concurrencia y la integración segura con PostgreSQL, Keycloak y Chromium HTTPS en Linux ARM64. El alcance permanece sintético y local. La administración operativa y la publicación remota siguen bloqueadas. [Cierre y evidencias](reports/FASE_2_0_4_3_C.md)

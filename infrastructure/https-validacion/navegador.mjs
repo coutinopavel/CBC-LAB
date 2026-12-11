@@ -6,6 +6,7 @@ import { createInterface } from 'node:readline'
 import { setTimeout as esperar } from 'node:timers/promises'
 import { chromium } from '/opt/navegador/node_modules/playwright/index.mjs'
 import { Pool } from 'pg'
+import { comprobarDemoHttps, prepararDemoHttps } from './demo.mjs'
 import { aplicarMigraciones } from '../../apps/api/scripts/migraciones.ts'
 import { aplicacion, proveedor, externo, origenFederado, identidad, receptor, entregas, callbacks, fallosTlsFederado, cierresTlsSinHttp, retornosDiferidos, iniciarInfraestructura } from './proxy.mjs'
 
@@ -56,7 +57,7 @@ async function hasta(comprobar, limite = 10000, intervalo = 25) {
 
 function iniciarApi() {
   api = spawn(process.execPath, ['apps/api/src/server.ts'], {
-    stdio: ['ignore', 'pipe', 'pipe'], env: process.env,
+    stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, NODE_ENV:'test', CBC_DEMO_AUTORIZACION:'true' },
   })
   const clavesTecnicas = new Set(['evento', 'idCorrelacion', 'metodo', 'estado', 'duracionMs', 'codigo', 'motivo', 'mensaje', 'puerto'])
   api.stderr.on('data', () => { registroApiInvalido = true })
@@ -309,6 +310,17 @@ try {
     verificar((await http.locator('body').innerText()).trim() === 'false', 'cookie Secure no transmitida por HTTP')
     await http.close()
     return { totalA: capturaA.total, totalB: capturaB.total, retornoA: capturaA.creacion, retornoB: capturaB.creacion, consulta: consulta.ms }
+  })
+
+  await escenario('Piloto RBAC HTTPS en Chromium con sesión, ámbito, origen y CSRF', async () => {
+    const datos = await prepararDemoHttps(pool,uid)
+    const sesionActual = await consultar(capturaA.pagina)
+    const anonimo = await navegador.newContext()
+    try {
+      await comprobarDemoHttps(capturaA.pagina,anonimo,aplicacion,datos,sesionActual.datos.csrf)
+    } finally {
+      await anonimo.close()
+    }
   })
 
   await escenario('Recarga, pestaña, historial, reinicio de API y contenido mixto', async () => {

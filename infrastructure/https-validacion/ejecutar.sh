@@ -19,7 +19,7 @@ mkdir "$candidato" "$raiz/material"
 base=$(git -C "$repo" rev-parse HEAD)
 git -C "$repo" archive "$base" package.json package-lock.json apps/api infrastructure/postgres infrastructure/keycloak | tar -xf - -C "$candidato"
 mkdir "$candidato/infrastructure/https-validacion"
-for ruta in Dockerfile Dockerfile.dockerignore README.md compose.yaml comprobar-registros.py comprobar-registros.test.py ejecutar.sh navegador.mjs preparar.sh proxy.mjs; do
+for ruta in demo.mjs Dockerfile Dockerfile.dockerignore README.md compose.yaml comprobar-registros.py comprobar-registros.test.py ejecutar.sh navegador.mjs preparar.sh proxy.mjs; do
   cp "$repo/infrastructure/https-validacion/$ruta" "$candidato/infrastructure/https-validacion/"
 done
 mkdir "$candidato/infrastructure/https-validacion/playwright"

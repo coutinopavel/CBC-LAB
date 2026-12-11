@@ -11,6 +11,10 @@ const problemas = {
   autenticacion_requerida: { estado: 401, titulo: 'Autenticación requerida', detalle: 'Inicia sesión para continuar.' },
   solicitud_no_permitida: { estado: 403, titulo: 'Solicitud no permitida', detalle: 'No se pudo verificar el origen o la solicitud.' },
   identidad_no_disponible: { estado: 503, titulo: 'Identidad no disponible', detalle: 'Inténtalo de nuevo más tarde.' },
+  recurso_no_encontrado: { estado: 404, titulo: 'Recurso no encontrado', detalle: 'El recurso solicitado no está disponible.' },
+  precondicion_requerida: { estado: 428, titulo: 'Precondición requerida', detalle: 'Incluye la revisión vigente.' },
+  revision_obsoleta: { estado: 412, titulo: 'Revisión obsoleta', detalle: 'Vuelve a consultar el recurso.' },
+  demo_no_disponible: { estado: 503, titulo: 'Operación no disponible', detalle: 'Inténtalo de nuevo más tarde.' },
   error_interno: { estado: 500, titulo: 'Error interno', detalle: 'No se pudo completar la solicitud.' },
 } as const
 

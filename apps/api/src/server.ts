@@ -1,8 +1,11 @@
+import { crearPilotoAutorizacion } from './autorizacion/demo/aplicacion.ts'
+import { rutasDemoAutorizacion } from './autorizacion/demo/http.ts'
+import { crearAlmacenDemoPostgres } from './autorizacion/demo/postgres.ts'
 import { crearCierreFederado } from './identidad/aplicacion/cierreFederado.ts'
 import { rutaCierreFederado } from './identidad/http/cierreFederado.ts'
 import { crearValidadorLogout } from './identidad/infraestructura/logoutToken.ts'
 import { crearAplicacion } from './app.ts'
-import { ErrorConfiguracion, leerConfiguracion } from './configuracion.ts'
+import { ErrorConfiguracion, habilitarDemoAutorizacion, leerConfiguracion } from './configuracion.ts'
 import { leerConfiguracionPostgres } from './postgres/configuracion.ts'
 import { crearPoolPostgres, postgresDisponible } from './postgres/pool.ts'
 import { registrarTecnico } from './registroTecnico.ts'
@@ -15,17 +18,22 @@ import { repositoriosIdentidadPostgres } from './identidad/infraestructura/postg
 function iniciar() {
   const config = leerConfiguracion(process.env)
   const configuracionIdentidad = leerConfiguracionIdentidad(process.env)
+  const demo = habilitarDemoAutorizacion(process.env, configuracionIdentidad?.seguro === true)
   const postgres = leerConfiguracionPostgres(process.env, 'app')
   const pool = crearPoolPostgres(postgres, () => registrarTecnico({ evento: 'error_postgres' }))
   const repositorios = repositoriosIdentidadPostgres(pool)
   const proveedor = configuracionIdentidad && crearProveedorOidc(configuracionIdentidad)
-  const identidad = configuracionIdentidad && proveedor && rutasDeIdentidad(configuracionIdentidad, crearIdentidad(
+  const identidad = configuracionIdentidad && proveedor && crearIdentidad(
     proveedor, repositorios, repositorios, repositorios, configuracionIdentidad,
-  ))
+  )
+  const rutasIdentidad = configuracionIdentidad && identidad && rutasDeIdentidad(configuracionIdentidad, identidad)
+  const rutasDemo = demo && identidad && configuracionIdentidad
+    ? rutasDemoAutorizacion(identidad, configuracionIdentidad.origen, crearPilotoAutorizacion(crearAlmacenDemoPostgres(pool)))
+    : undefined
   const cierreFederado = configuracionIdentidad?.cierreFederado && proveedor
     ? rutaCierreFederado(crearCierreFederado(crearValidadorLogout(configuracionIdentidad, proveedor.obtenerJwks), repositorios), registrarTecnico)
     : undefined
-  const app = crearAplicacion(config, registrarTecnico, () => postgresDisponible(pool), identidad, cierreFederado)
+  const app = crearAplicacion(config, registrarTecnico, () => postgresDisponible(pool), rutasIdentidad, cierreFederado, rutasDemo)
   const servidor = app.listen(config.puerto, config.host, () => {
     registrarTecnico({ evento: 'api_en_escucha', puerto: config.puerto })
   })
