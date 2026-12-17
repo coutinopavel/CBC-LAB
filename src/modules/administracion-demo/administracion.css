@@ -1,0 +1,252 @@
+.admin-pagina,
+.admin-panel {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.admin-panel,
+.admin-tabla,
+.admin-filtros {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  min-width: 0;
+}
+
+.admin-fila,
+.admin-etiquetas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.admin-fila h2 {
+  flex: 1 1 14rem;
+}
+
+.admin-accion {
+  justify-self: start;
+}
+
+.admin-secundario {
+  color: var(--color-navy-950);
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+}
+
+.admin-secundario:hover {
+  background: var(--color-blue-soft);
+}
+
+.admin-pagina .button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.admin-volver {
+  margin-bottom: var(--space-5);
+  background: rgb(255 255 255 / 9%);
+}
+
+.admin-indicadores,
+.admin-tarjetas,
+.admin-filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.admin-indicadores {
+  margin: 0;
+}
+
+.admin-indicadores > div,
+.admin-tarjeta {
+  padding: var(--space-5);
+}
+
+.admin-indicadores dt,
+.admin-tarjeta p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.admin-indicadores dd {
+  margin: var(--space-2) 0 0;
+  color: var(--color-navy-950);
+  font-size: var(--font-size-xl);
+  font-weight: 750;
+}
+
+.admin-tarjeta {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+.admin-tarjeta:hover {
+  border-color: var(--color-blue);
+}
+
+.admin-tarjeta__icono {
+  width: max-content;
+  display: grid;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--color-navy-950);
+  background: var(--color-blue-soft);
+}
+
+.admin-tarjeta p,
+.admin-nota {
+  margin: 0;
+}
+
+.admin-nota {
+  padding: var(--space-3);
+  color: var(--color-navy-950);
+  background: var(--color-blue-soft);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.admin-filtros label,
+.admin-buscar {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.admin-buscar {
+  width: min(100%, 22rem);
+}
+
+.admin-filtros input,
+.admin-filtros select,
+.admin-buscar input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-brand-gray);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.admin-tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.admin-tabla caption {
+  padding-block-end: var(--space-3);
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+.admin-tabla th,
+.admin-tabla td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.admin-tabla thead {
+  color: var(--color-navy-950);
+  background: var(--color-surface-accent);
+}
+
+.admin-tabla tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.admin-tabla .status-badge {
+  white-space: normal;
+}
+
+.admin-estado-modulos,
+.admin-tabla th small {
+  display: block;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.admin-detalle {
+  margin: 0;
+}
+
+.admin-detalle div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-detalle dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.admin-etiquetas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-etiquetas li {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-accent);
+}
+
+.admin-revision {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+}
+
+@media (max-width: 48rem) {
+  .admin-tabla table,
+  .admin-tabla tbody,
+  .admin-tabla caption {
+    display: block;
+  }
+
+  .admin-tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .admin-tabla tbody tr {
+    display: grid;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .admin-tabla tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .admin-tabla td,
+  .admin-tabla th {
+    padding: var(--space-1) 0;
+    border: 0;
+  }
+
+  .admin-tabla td[data-campo]::before {
+    content: attr(data-campo) " · ";
+    color: var(--color-text-muted);
+    font-weight: 650;
+  }
+}

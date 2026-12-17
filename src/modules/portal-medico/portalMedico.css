@@ -1,0 +1,170 @@
+.portal-medico-acceso__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+  color: var(--color-navy-950);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.portal-medico-acceso__demo dl,
+.portal-medico__resumen {
+  margin: 0;
+}
+
+.portal-medico-acceso__demo dl {
+  margin-block: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface-subtle);
+  border-radius: var(--radius-md);
+}
+
+.portal-medico-acceso__demo dl div,
+.portal-medico__resumen div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.portal-medico-acceso__demo dd,
+.portal-medico__resumen dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.portal-medico-secundario {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-navy-950);
+}
+
+.portal-medico-secundario:hover {
+  background: var(--color-blue-soft);
+}
+
+.portal-medico {
+  min-height: 100svh;
+}
+
+.portal-medico__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-3) max(var(--space-4), calc((100% - 72rem) / 2));
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.portal-medico__cabecera nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.portal-medico__cabecera nav a {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-navy-950);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.portal-medico__cabecera nav a:hover,
+.portal-medico__cabecera nav a[aria-current="page"] {
+  background: var(--color-blue-soft);
+}
+
+.portal-medico__contenido {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  width: min(100%, 72rem + 2rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2.5rem) var(--space-4);
+}
+
+.portal-medico__nota,
+.portal-medico__estado {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-blue-soft);
+  color: var(--color-navy-950);
+  font-size: var(--font-size-sm);
+}
+
+.portal-medico__vacio,
+.portal-medico__captura {
+  display: grid;
+  gap: var(--space-3);
+  width: min(100%, 36rem);
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.portal-medico__vacio svg,
+.portal-medico__volver {
+  color: var(--color-navy-950);
+}
+
+.portal-medico__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.portal-medico__captura label {
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.portal-medico__captura input,
+.portal-medico__captura select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-brand-gray);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.portal-medico__acciones,
+.portal-medico__pedido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.portal-medico__pedido {
+  padding: var(--space-4);
+  justify-content: space-between;
+}
+
+.portal-medico__pedido p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.portal-medico__pedidos {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portal-medico__resumen div {
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}

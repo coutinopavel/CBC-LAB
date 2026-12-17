@@ -1,18 +1,27 @@
 import type { KeyboardEvent, RefObject } from 'react'
-import { X } from 'lucide-react'
+import { ArrowLeft, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { findNavigationItemByPath, navigationGroups, sidebarId } from '../../app/config/navigation.ts'
+import { findNavigationItemByPath, navigationGroups, sidebarId, type NavigationGroup } from '../../app/config/navigation.ts'
 import { Brand } from './Brand.tsx'
 
 interface SidebarProps {
+  activoAdministrativo?: string
+  gruposAdministrativos?: NavigationGroup[]
+  modulosVisibles: readonly string[]
   isMobile: boolean
   closeButtonRef: RefObject<HTMLButtonElement | null>
   isOpen: boolean
   onClose: () => void
 }
 
-export function Sidebar({ isMobile, isOpen, closeButtonRef, onClose }: SidebarProps) {
-  const activeItem = findNavigationItemByPath(useLocation().pathname)
+export function Sidebar({ activoAdministrativo, gruposAdministrativos, modulosVisibles, isMobile, isOpen, closeButtonRef, onClose }: SidebarProps) {
+  const { pathname } = useLocation()
+  const activeId = activoAdministrativo ?? findNavigationItemByPath(pathname)?.id
+
+  const grupos = gruposAdministrativos ?? navigationGroups.map((grupo) => ({
+    ...grupo,
+    items: grupo.items.filter(({ id }) => id === 'dashboard' || modulosVisibles.includes(id)),
+  })).filter(({ items }) => items.length > 0)
 
   function handleMenuKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.key === 'Escape') {
@@ -62,14 +71,19 @@ export function Sidebar({ isMobile, isOpen, closeButtonRef, onClose }: SidebarPr
           )}
         </div>
 
-        <nav className="sidebar__navigation">
-          {navigationGroups.map((group) => (
+        <nav className="sidebar__navigation" aria-label={gruposAdministrativos ? 'Navegación administrativa' : undefined}>
+          {gruposAdministrativos && (
+            <Link className="navigation-link admin-volver" to="/" onClick={onClose}>
+              <ArrowLeft size={18} aria-hidden="true" /> Volver al área operativa
+            </Link>
+          )}
+          {grupos.map((group) => (
             <div className="navigation-group" key={group.label}>
               <p className="navigation-group__label">{group.label}</p>
               <ul className="navigation-list">
                 {group.items.map((item) => {
                   const Icon = item.icon
-                  const isActive = item === activeItem
+                  const isActive = item.id === activeId
                   return (
                     <li key={item.id}>
                       <Link

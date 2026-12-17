@@ -15,14 +15,14 @@ const formattedDate = new Intl.DateTimeFormat('es-MX', {
 }).format(new Date())
 
 export function DashboardPage() {
-  const { selectedSite } = useOutletContext<AppOutletContext>()
+  const { selectedSite, perfil, modulosVisibles } = useOutletContext<AppOutletContext>()
 
   return (
     <div className="dashboard-page">
       <PageHeader
         eyebrow="Vista general"
         title="Dashboard"
-        description="Panorama visual del entorno CBC-LAB con información exclusivamente demostrativa."
+        description="Resumen de las operaciones de laboratorio con información demostrativa."
         meta={
           <>
             <span className="context-chip"><CircleCheck size={16} />{selectedSite}</span>
@@ -31,6 +31,7 @@ export function DashboardPage() {
         }
       />
 
+      {perfil.administrador && <>
       <section aria-labelledby="indicators-title">
         <div className="section-heading">
           <div><p className="eyebrow">Resumen</p><h2 id="indicators-title">Indicadores generales</h2></div>
@@ -70,12 +71,14 @@ export function DashboardPage() {
         </aside>
       </div>
 
+      </>}
+
       <section className="panel quick-access-panel" aria-labelledby="quick-access-title">
         <div className="panel__header">
           <div><p className="eyebrow">Navegación</p><h2 id="quick-access-title">Accesos rápidos</h2></div>
           <span className="panel__hint">Áreas frecuentes</span>
         </div>
-        <QuickAccess />
+        <QuickAccess visibles={modulosVisibles} mostrarTodos={!perfil.administrador} />
       </section>
     </div>
   )

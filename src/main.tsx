@@ -6,6 +6,7 @@ import './styles/global.css'
 import './styles/layout.css'
 import './styles/dashboard.css'
 import './styles/module.css'
+import './styles/acceso.css'
 
 const rootElement = document.getElementById('root')
 

@@ -10,7 +10,7 @@ export function ModulePlaceholderPage({ moduleItem }: { moduleItem: NavigationIt
   return (
     <div className="module-page">
       <PageHeader
-        eyebrow="Módulo CBC-LAB"
+        eyebrow="Módulo de laboratorio"
         title={moduleItem.label}
         description={moduleItem.description}
         meta={<StatusBadge tone="info">En desarrollo</StatusBadge>}

@@ -60,3 +60,7 @@ La fase 2.0.4 puede preparar casos de uso internos con fixtures sintéticos. La 
 ## Autorización obsoleta en escrituras sintéticas
 
 El piloto 2.0.4.3 toma bloqueos compartidos que coordinan la revocación, activación de política y bajas de dependencias. La escritura vuelve a comprobar las concesiones concretas ya evaluadas al inicio de su sentencia. El derecho adicional de ejecución se limita a la rutina del piloto y carece de privilegios directos de modificación en las tablas de autorización. El backend autentica al actor antes de invocarla. Una conexión técnica comprometida aún puede generar contención; los presupuestos del adaptador solo protegen las transacciones que lo usan. [Protocolo y límites](AUTORIZACION_TRANSACCIONAL.md)
+
+## Evidencia administrativa candidata de 2.0.4.4-A
+
+El contrato propuesto enlaza actor y revisión de designación, ámbito, cambio y revisiones de política y catálogo con un identificador de solicitud. El éxito requiere que la mutación y su evidencia confirmen juntas en PostgreSQL. Se propone mantener los diagnósticos técnicos y las denegaciones fuera del registro de cambios confirmados. Retención, lectura, restauración y habilitación operativa requieren aprobación. [Contrato y amenazas](../reports/FASE_2_0_4_4_A.md#evidencia-administrativa) · [Frontera transaccional](CONCURRENCIA_ADMINISTRATIVA.md)

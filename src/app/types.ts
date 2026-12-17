@@ -1,12 +1,14 @@
-export const sites = ['Puerto Vallarta', 'ITESO', 'Periférico', 'Tijuana'] as const
+import type { PerfilDemo } from './acceso/perfilesDemo.ts'
+
+export const sites = ['Sede 1', 'Sede 2', 'Sede 3', 'Sede 4'] as const
 
 export type SiteName = (typeof sites)[number]
 
 export const siteIds: Record<SiteName, string> = {
-  'Puerto Vallarta': 'puerto-vallarta',
-  ITESO: 'iteso',
-  Periférico: 'periferico',
-  Tijuana: 'tijuana',
+  'Sede 1': 'puerto-vallarta',
+  'Sede 2': 'iteso',
+  'Sede 3': 'periferico',
+  'Sede 4': 'tijuana',
 }
 
 export const defaultSite: SiteName = sites[0]
@@ -16,6 +18,8 @@ export function isSiteName(value: string): value is SiteName {
 }
 
 export interface AppOutletContext {
+  perfil: PerfilDemo
+  modulosVisibles: readonly string[]
   selectedSite: SiteName
-  registrarConfirmacionSede: (confirmar: () => boolean) => () => void
+  registrarConfirmacionSede: (confirmar: (accion: 'sede' | 'salida') => boolean) => () => void
 }

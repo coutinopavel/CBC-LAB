@@ -2,7 +2,7 @@
   "versionEsquema": 1,
   "plantilla": {
     "idInterno": "demo-trazabilidad-001",
-    "nombre": "CBC-LAB DEMO — Registro de trazabilidad",
+    "nombre": "DEMO — Registro de trazabilidad",
     "descripcion": "Captura eventos ficticios y observaciones generales en un borrador de demostración.",
     "categoria": "Trazabilidad sintética",
     "versionEspecificacion": 1,

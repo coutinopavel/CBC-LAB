@@ -1,5 +1,5 @@
-# Fase 2.0.4.3-C · Cierre de la autorización transaccional multi-sede
+# Fase 2.0.4.4-A · Diseño de administración interna de permisos
 
-Alcance autorizado. Revisar, reproducir, validar e integrar el piloto sintético. Consolidación local condicionada a las evidencias de aceptación. [Informe de cierre](reports/FASE_2_0_4_3_C.md)
+Alcance autorizado. Diseñar autoridad reservada, casos de uso, privilegios, concurrencia, continuidad administrativa, evidencia y pruebas futuras. Entregar documentación y expediente privado sanitizado. [Informe](reports/FASE_2_0_4_4_A.md)
 
-La preparación de la Fase 2.0.4.4 es documental. Su implementación, la administración operativa y la publicación remota requieren autorización expresa.
+Diseño entregado para revisión. 2.0.4.4-B, cambios funcionales, commits y publicación requieren autorización expresa.

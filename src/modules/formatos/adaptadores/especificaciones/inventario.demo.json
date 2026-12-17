@@ -2,7 +2,7 @@
   "versionEsquema": 1,
   "plantilla": {
     "idInterno": "demo-inventario",
-    "nombre": "CBC-LAB DEMO — Registro de inventario",
+    "nombre": "DEMO — Registro de inventario",
     "descripcion": "Registra artículos y ubicaciones inventados en una tabla de demostración.",
     "categoria": "Inventario sintético",
     "versionEspecificacion": 1,

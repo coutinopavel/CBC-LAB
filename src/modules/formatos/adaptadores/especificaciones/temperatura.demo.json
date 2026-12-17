@@ -2,7 +2,7 @@
   "versionEsquema": 1,
   "plantilla": {
     "idInterno": "demo-temperatura",
-    "nombre": "CBC-LAB DEMO — Registro de temperatura",
+    "nombre": "DEMO — Registro de temperatura",
     "descripcion": "Captura una lectura de un equipo ficticio y registra una observación si corresponde.",
     "categoria": "Monitoreo sintético",
     "versionEspecificacion": 1,

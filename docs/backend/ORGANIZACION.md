@@ -109,3 +109,7 @@ La siguiente lista es una propuesta para revisión de la beta. Su inclusión no 
 - Médico Externo.
 
 Médico Externo se reserva para el futuro portal médico, con identidad, alcance y reglas propios por definir. Su inclusión no presupone vínculo laboral ni acceso como usuario interno. La decisión de puestos, áreas y perfiles de los candidatos sigue pendiente.
+
+### Persistencia 2.0.4.1
+
+La extensión añade `organizacion_puestos`, `organizacion_puestos_sedes`, `organizacion_adscripciones` y `organizacion_ocupaciones`. Las adscripciones y ocupaciones reutilizan la asignación existente mediante FK compuestas; un área de otra sede no cumple la referencia. La disponibilidad de un puesto confirmado se verifica al registrar o activar una ocupación. Las pruebas ejercitan el catálogo con puestos ficticios. Esta fase no carga puestos institucionales ni trabajadores reales. La ocupación y las sugerencias de rol siguen sin crear concesiones. [Evidencia de persistencia](../reports/FASE_2_0_4_1.md)

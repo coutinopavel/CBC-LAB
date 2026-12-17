@@ -67,3 +67,7 @@ Las tres responsabilidades quedan en el monolito modular. Esta fase solo documen
 ### Fechas propuestas para administración ordinaria
 
 Se permiten concesiones inmediatas y futuras, expiración programada, revocación inmediata y ratificación explícita. Se rechazan concesiones retroactivas y se prohíbe alterar revisiones históricas. El instante del cambio provendrá del backend confiable o PostgreSQL. El calendario programado, el instante de registro, la elegibilidad y la decisión efectiva tienen significados independientes. Registrar una revisión nunca produce autorización retrospectiva. Esta regla deberá implementarse y probarse antes de habilitar los casos administrativos. [Cierre de persistencia](../reports/FASE_2_0_4_1_C.md)
+
+## Diseño detallado de 2.0.4.4-A
+
+El diseño candidato agrega una fuente reservada de autoridad, un contexto reforzado de corta duración, recuperación controlada y coordinación del último titular. El expediente contiene los contratos de cada acto, la matriz de privilegios y las pruebas propuestas. La vista del panel anterior conserva alcance conceptual. La implementación requiere aprobación expresa. [Autoridad](AUTORIDAD_ADMINISTRATIVA.md) · [Privilegios](PRIVILEGIOS_ADMINISTRATIVOS.md) · [Concurrencia](CONCURRENCIA_ADMINISTRATIVA.md) · [Informe](../reports/FASE_2_0_4_4_A.md)

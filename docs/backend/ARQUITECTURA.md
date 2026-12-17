@@ -35,6 +35,7 @@ El navegador conserva su renderer y validación para retroalimentación inmediat
 | Registros y folios | Borrador, estado, revisiones y eventual asignación de folio. | Versiones de Plantillas, ámbito de Organización y política de Identidad. |
 | Auditoría | Recibe eventos trazables y aplica política de consulta y retención. | Recibe identificadores y proyecciones en contratos de evento. Carece de dependencia en las implementaciones de los módulos emisores. |
 | Trazabilidad operativa futura | Lotes, unidades, contenedores y movimientos, si el dominio los confirma. | Referencias explícitas y contratos estables. Los formularios no son el inventario operativo. |
+| Logística futura | Entregas, intentos de despacho, custodia, evidencias e incidencias. El seguimiento geográfico se limita a entregas activas autorizadas. | Contratos de pedidos, lotes y registros, autorización y auditoría. Adaptadores independientes para choferes propios y proveedores externos desde el backend. [Diseño conceptual](LOGISTICA_Y_TRAZABILIDAD_GEOGRAFICA.md) |
 
 Las dependencias integran casos de uso mediante puertos públicos. La coordinación entre módulos utiliza una unidad transaccional compartida cuando sus invariantes deben confirmarse juntos. Cada módulo controla escrituras de sus propios datos. La consulta de auditoría y sus permisos se diseñan como un caso de uso independiente.
 

@@ -40,8 +40,10 @@ function FormatosSede({ titulo, selectedSite, registrarConfirmacionSede, reposit
 
   useLayoutEffect(() => {
     if (!pendiente && !ocupado) return
-    return registrarConfirmacionSede(() => !ocupado && window.confirm(
-      'Hay cambios sin guardar. ¿Quieres descartarlos y cambiar de sede? Si cancelas, seguirás editando en la sede actual.',
+    return registrarConfirmacionSede((accion) => !ocupado && window.confirm(
+      accion === 'salida'
+        ? 'Hay cambios sin guardar. ¿Quieres descartarlos y cerrar sesión?'
+        : 'Hay cambios sin guardar. ¿Quieres descartarlos y cambiar de sede? Si cancelas, seguirás editando en la sede actual.',
     ))
   }, [pendiente, ocupado, registrarConfirmacionSede])
 

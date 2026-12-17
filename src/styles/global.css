@@ -61,7 +61,7 @@ h2 {
 }
 
 :focus-visible {
-  outline: 0.1875rem solid color-mix(in srgb, var(--color-focus) 60%, transparent);
+  outline: 0.1875rem solid var(--color-focus);
   outline-offset: 0.125rem;
 }
 
@@ -103,7 +103,7 @@ h2 {
   gap: var(--space-2);
   min-height: 2.125rem;
   padding: 0 var(--space-3);
-  border: 1px solid #c8e0dd;
+  border: 1px solid var(--color-border-accent);
   border-radius: 999px;
   color: var(--color-teal);
   background: var(--color-teal-soft);
@@ -159,7 +159,7 @@ h2 {
   white-space: nowrap;
 }
 
-.status-badge--neutral { color: var(--color-text-soft); background: #eef1f2; }
+.status-badge--neutral { color: var(--color-text-soft); background: var(--color-surface-neutral); }
 .status-badge--success { color: var(--color-green); background: var(--color-green-soft); }
 .status-badge--warning { color: var(--color-amber); background: var(--color-amber-soft); }
 .status-badge--danger { color: var(--color-red); background: var(--color-red-soft); }
@@ -182,11 +182,11 @@ h2 {
 
 .button--primary {
   color: #fff;
-  background: var(--color-navy-900);
+  background: var(--color-blue);
 }
 
 .button--primary:hover {
-  background: var(--color-navy-800);
+  background: var(--color-blue-hover);
 }
 
 .empty-page {

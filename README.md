@@ -1,4 +1,4 @@
-# CBC-LAB
+# Gestión de Laboratorio
 
 Prototipo web en español para la gestión de operaciones de laboratorio. Incluye un motor demostrativo con tres plantillas sintéticas y una API local de salud.
 

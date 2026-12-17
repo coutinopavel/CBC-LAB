@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { administradorDemo } from '../../../app/acceso/perfilesDemo.ts'
 import { AppLayout } from '../../../app/layouts/AppLayout.tsx'
 import { RepositorioEnMemoria } from '../adaptadores/RepositorioEnMemoria.ts'
 import { FormatosPage } from './FormatosPage.tsx'
@@ -22,8 +23,8 @@ function renderizar(repositorio = new RepositorioEnMemoria()) {
   render(
     <MemoryRouter initialEntries={['/modulos/formatos']}>
       <Routes>
-        <Route element={<AppLayout />}>
-          <Route path="/modulos/formatos" element={<FormatosPage titulo="Formatos CBC-LAB" repositorio={repositorio} />} />
+        <Route element={<AppLayout perfil={administradorDemo} modulosVisibles={administradorDemo.modulos} onSalir={() => {}} />}>
+          <Route path="/modulos/formatos" element={<FormatosPage titulo="Formatos digitales" repositorio={repositorio} />} />
         </Route>
       </Routes>
     </MemoryRouter>,
@@ -52,7 +53,7 @@ it('valida, guarda, consulta y edita un borrador asociado a su versión y sede',
   await user.click(screen.getByRole('checkbox', { name: 'Agregar una observación' }))
   expect(screen.queryByRole('textbox', { name: 'Observación de la lectura' })).toBeNull()
   await user.click(screen.getByRole('button', { name: 'Guardar borrador' }))
-  await screen.findByText('Borrador guardado temporalmente en Puerto Vallarta.')
+  await screen.findByText('Borrador guardado temporalmente en Sede 1.')
   const [registro] = await repo.listar('puerto-vallarta')
   expect(registro).toMatchObject({ plantilla: { idInterno: 'demo-temperatura', versionEspecificacion: 1 }, revision: 1 })
   expect(registro.valores.campos).toMatchObject({ temperatura: 0.5, notar: false })
@@ -65,7 +66,7 @@ it('valida, guarda, consulta y edita un borrador asociado a su versión y sede',
   await user.clear(lectura)
   await user.type(lectura, '5')
   await user.click(screen.getByRole('button', { name: 'Guardar borrador' }))
-  await screen.findByText('Borrador guardado temporalmente en Puerto Vallarta.')
+  await screen.findByText('Borrador guardado temporalmente en Sede 1.')
   expect(await repo.consultar(registro.idRegistro)).toMatchObject({ revision: 2, valores: { campos: { temperatura: 5 } } })
 })
 
@@ -94,7 +95,7 @@ it('renderiza inventario con una tabla accesible y un grupo repetible editables 
   await user.click(screen.getByRole('button', { name: 'Agregar fila a Ubicaciones adicionales' }))
   await user.type(screen.getByRole('textbox', { name: 'Ubicación ficticia, fila 1' }), 'Zona imaginaria')
   await user.click(screen.getByRole('button', { name: 'Guardar borrador' }))
-  await screen.findByText('Borrador guardado temporalmente en Puerto Vallarta.')
+  await screen.findByText('Borrador guardado temporalmente en Sede 1.')
   const [registro] = await repo.listar('puerto-vallarta')
   expect(registro.valores.filasPorBloque.articulos[0].valores).toMatchObject({ cantidad: 0, marcas: ['azul', 'verde'] })
   expect(registro.valores.filasPorBloque.ubicaciones[0].valores).toEqual({ ubicacion: 'Zona imaginaria' })
@@ -106,20 +107,20 @@ it('permite cancelar o confirmar un cambio de sede y filtra los borradores por s
   const repo = renderizar()
   await completarTemperatura(user)
   const sede = screen.getByRole<HTMLSelectElement>('combobox', { name: 'Sede' })
-  await user.selectOptions(sede, 'Tijuana')
-  expect(sede.value).toBe('Puerto Vallarta')
+  await user.selectOptions(sede, 'Sede 4')
+  expect(sede.value).toBe('Sede 1')
   expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Temperatura (°C)' }).value).toBe('0,5')
   await user.click(screen.getByRole('button', { name: 'Guardar borrador' }))
-  await screen.findByText('Borrador guardado temporalmente en Puerto Vallarta.')
+  await screen.findByText('Borrador guardado temporalmente en Sede 1.')
   await user.type(screen.getByRole('textbox', { name: 'Temperatura (°C)' }), '2')
-  await user.selectOptions(sede, 'Tijuana')
-  expect(sede.value).toBe('Tijuana')
-  const lista = within(screen.getByRole('region', { name: 'Borradores de Tijuana' }))
+  await user.selectOptions(sede, 'Sede 4')
+  expect(sede.value).toBe('Sede 4')
+  const lista = within(screen.getByRole('region', { name: 'Borradores de Sede 4' }))
   await lista.findByText('Esta sede todavía no tiene borradores sintéticos.')
   expect(await repo.listar('tijuana')).toEqual([])
   expect((await repo.listar('puerto-vallarta'))[0].valores.campos.temperatura).toBe(0.5)
   expect(confirmacion).toHaveBeenCalledTimes(2)
-  await user.selectOptions(sede, 'Puerto Vallarta')
+  await user.selectOptions(sede, 'Sede 1')
   expect(await screen.findByRole('button', { name: /Editar borrador de .*temperatura/i })).toBeDefined()
 })
 
@@ -133,7 +134,7 @@ it('conserva los valores si falla el guardado y permite volver a intentar', asyn
   expect((await screen.findByRole('alert')).textContent).toContain('Conservamos tus cambios')
   expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Temperatura (°C)' }).value).toBe('0,5')
   await user.click(screen.getByRole('button', { name: 'Guardar borrador' }))
-  await screen.findByText('Borrador guardado temporalmente en Puerto Vallarta.')
+  await screen.findByText('Borrador guardado temporalmente en Sede 1.')
 })
 
 it('integra el piloto con tres plantillas y guarda y reabre un borrador con su folio sintético', async () => {
@@ -143,7 +144,7 @@ it('integra el piloto con tres plantillas y guarda y reabre un borrador con su f
   const crear = screen.getByRole('button', { name: /Crear registro a partir de .*trazabilidad/i })
   crear.focus()
   await user.keyboard('{Enter}')
-  expect(screen.getByRole('heading', { name: 'CBC-LAB DEMO — Registro de trazabilidad' })).toBeDefined()
+  expect(screen.getByRole('heading', { name: 'DEMO — Registro de trazabilidad' })).toBeDefined()
   expect(screen.getByText('DEMO-TRAZABILIDAD-001')).toBeDefined()
   expect(screen.getByText(/Especificación v1/)).toBeDefined()
   expect(screen.getByText('Pendiente de confirmación')).toBeDefined()
@@ -160,7 +161,7 @@ it('integra el piloto con tres plantillas y guarda y reabre un borrador con su f
   await user.type(screen.getByRole('textbox', { name: 'Destino de la unidad, fila 1' }), 'Destino sintético')
   await user.type(screen.getByRole('textbox', { name: 'Observaciones del registro' }), 'Primera línea{Enter}Segunda línea')
   await user.click(screen.getByRole('button', { name: 'Guardar borrador' }))
-  await screen.findByText('Borrador guardado temporalmente en Puerto Vallarta.')
+  await screen.findByText('Borrador guardado temporalmente en Sede 1.')
   const folio = 'DEMO-registro-ficticio-001'
   expect(screen.getByText(folio)).toBeDefined()
   const [original] = await repo.listar('puerto-vallarta')
@@ -180,7 +181,7 @@ it('integra el piloto con tres plantillas y guarda y reabre un borrador con su f
   await user.clear(screen.getByRole('textbox', { name: 'Destino de la unidad, fila 1' }))
   await user.type(screen.getByRole('textbox', { name: 'Destino de la unidad, fila 1' }), 'Destino editado')
   await user.click(screen.getByRole('button', { name: 'Guardar borrador' }))
-  await screen.findByText('Borrador guardado temporalmente en Puerto Vallarta.')
+  await screen.findByText('Borrador guardado temporalmente en Sede 1.')
   const actualizado = await repo.consultar(original.idRegistro)
   expect(actualizado?.revision).toBe(2)
   expect(actualizado?.valores.filasPorBloque.eventos).toMatchObject([{
@@ -197,18 +198,18 @@ it('mantiene el borrador del piloto en su sede al cancelar o confirmar un cambio
   const observaciones = screen.getByRole('textbox', { name: 'Observaciones del registro' })
   await user.type(observaciones, 'Borrador sintético')
   await user.click(screen.getByRole('button', { name: 'Guardar borrador' }))
-  await screen.findByText('Borrador guardado temporalmente en Puerto Vallarta.')
+  await screen.findByText('Borrador guardado temporalmente en Sede 1.')
   await user.type(observaciones, ' sin guardar')
   const sede = screen.getByRole<HTMLSelectElement>('combobox', { name: 'Sede' })
-  await user.selectOptions(sede, 'Tijuana')
-  expect(sede.value).toBe('Puerto Vallarta')
+  await user.selectOptions(sede, 'Sede 4')
+  expect(sede.value).toBe('Sede 1')
   expect((observaciones as HTMLTextAreaElement).value).toBe('Borrador sintético sin guardar')
 
-  await user.selectOptions(sede, 'Tijuana')
-  const lista = within(screen.getByRole('region', { name: 'Borradores de Tijuana' }))
+  await user.selectOptions(sede, 'Sede 4')
+  const lista = within(screen.getByRole('region', { name: 'Borradores de Sede 4' }))
   await lista.findByText('Esta sede todavía no tiene borradores sintéticos.')
   expect(await repo.listar('tijuana')).toEqual([])
-  await user.selectOptions(sede, 'Puerto Vallarta')
+  await user.selectOptions(sede, 'Sede 1')
   await user.click(await screen.findByRole('button', { name: /Editar borrador de .*trazabilidad/i }))
   expect(screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Observaciones del registro' }).value).toBe('Borrador sintético')
   expect(confirmar).toHaveBeenCalledTimes(2)

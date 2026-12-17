@@ -1,0 +1,81 @@
+{
+  "id": "CBC-FOR-LAB-005-02",
+  "titulo": "REGISTRO DE DESTINO FINAL DE CRIOVIALES DE CMM DE ACONDICIONAMIENTO",
+  "codigoDocumento": "CBC-FOR-LAB-003-02",
+  "version": "20-may-2025",
+  "encabezado": [
+    {
+      "etiqueta": "Código",
+      "valor": "CBC-FOR-LAB-003-02"
+    },
+    {
+      "etiqueta": "F. de aprobación",
+      "valor": "20-may-2025"
+    },
+    {
+      "etiqueta": "No. y F. de revisión",
+      "valor": "EMISIÓN"
+    },
+    {
+      "etiqueta": "Folio",
+      "valor": "/"
+    }
+  ],
+  "secciones": [
+    {
+      "titulo": "REGISTRO DE CONTROL INTERNO BAJA CMM DOSIFICACIÓN",
+      "campos": [
+        {
+          "id": "ID_CRIOVIAL",
+          "etiqueta": "ID CRIOVIAL",
+          "tipo": "texto",
+          "obligatorio": null,
+          "opciones": [],
+          "notas": "No se especifica si es obligatorio."
+        },
+        {
+          "id": "NO_DE_CRIOCAJA",
+          "etiqueta": "NO° DE CRIOCAJA",
+          "tipo": "numero",
+          "obligatorio": null,
+          "opciones": [],
+          "notas": "No se especifica si es obligatorio."
+        },
+        {
+          "id": "RESPONSABLE",
+          "etiqueta": "RESPONSABLE",
+          "tipo": "texto",
+          "obligatorio": null,
+          "opciones": [],
+          "notas": "No se especifica si es obligatorio."
+        },
+        {
+          "id": "FECHA_DES CONGELACIÓN",
+          "etiqueta": "FECHA DESCONGELACIÓN",
+          "tipo": "fecha",
+          "obligatorio": null,
+          "opciones": [],
+          "notas": "No se especifica si es obligatorio."
+        },
+        {
+          "id": "DESTINO_FINAL",
+          "etiqueta": "DESTINO FINAL",
+          "tipo": "texto",
+          "obligatorio": null,
+          "opciones": [],
+          "notas": "No se especifica si es obligatorio."
+        }
+      ]
+    },
+    {
+      "titulo": "Observaciones",
+      "campos": []
+    }
+  ],
+  "dudas": [
+    "La sigla CMM no está definida en el documento.",
+    "No se especifica si el campo 'ID CRIOVIAL' es único o si se puede repetir.",
+    "No se especifica si el campo 'NO° DE CRIOCAJA' es un número de serie o un identificador interno.",
+    "No se define claramente el uso de la sección de 'Observaciones'."
+  ]
+}
